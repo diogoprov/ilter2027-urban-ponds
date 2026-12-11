@@ -49,6 +49,8 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
     `figures/web/anim_trajectories.gif` (illustration; one effort-matched 2021-22 draw), and observed richness per pond on the
     OSM map → `figures/web/anim_richness.gif` (2021-22 = median of the 999 effort-matched draws of 02), and the monthly
     climate anomaly series 2014–2024 with the survey windows → `figures/web/climate_series.{png,pdf}`.
+15. `analysis/15_spatial_null_urban.R` – association of temporal change with urban cover against spatial surrogates of
+    urban cover (comdynamite::env_surrogates, parametric and variogram; Viladomat et al. 2014) and free permutations.
 
 Poster: `manuscript/poster/poster_ilter2027.typ` (A0 portrait, Typst), compiled from the project root with
 `quarto typst compile --root . manuscript/poster/poster_ilter2027.typ`; logos in `manuscript/poster/logos/`.
@@ -119,9 +121,14 @@ Snapshot; the files in `data/derived/` are the record. Intervals for 2021-22 are
 - After removing each species' monthly mean (log scale), species fluctuate independently (VR = 1.04, null 0.50–1.69, p = 0.41): neither synchronous nor compensatory.
 - By hydrological year: Aug 2014–Jul 2015 VR 1.08 and Aug 2015–Jul 2016 (strong El Niño year) VR 1.18, both within the null; Aug 2016–Jul 2017 VR 2.18 (p = 0.012), possibly inflated by effort (four 3-night months that year, with higher mean anomaly).
 - Community stability (mean/sd of monthly totals) 1.86 vs mean species-level 0.77.
+- Spatial null (15; 12 core ponds, 999 surrogates per method): urban cover has no spatial structure among the core ponds
+  (Spearman cor(|Δurban|, distance) = −0.01). Spearman ρ with urban cover: D 2018→2023 +0.13 (p = 0.61–0.71),
+  trajectory path −0.36 (p = 0.20–0.25), richness gain −0.37 (p = 0.12–0.21); the same under spatial surrogates and free
+  permutations. env_surrogates was validated on 280–400 sites, so with 12 ponds this is a robustness check.
 
 **Interpretation (ours)**
 - Only the 2018-19 → 2021-22 change clearly exceeds what repeated sampling within one season produces; later change is within or near that baseline.
 - Richness gains persist at equal coverage, but beta_C did not change, so the apparent homogenization is largely a sampling-size effect; the residual homogenization comes from widespread species colonising less urban ponds.
 - 2023-24 was an extreme hot and dry season, yet it did not produce the largest compositional change. Season, observer and protocol remain confounded, so none of this is a test of ENSO or climate effects.
+- Temporal change is not associated with urban cover, and this does not depend on how the null treats space.
 - In the nearby constant-protocol series, species did not fluctuate together beyond phenology, and the 2015-16 El Niño year did not raise synchrony; this supports, but does not test, stability of these pond communities to a single extreme season.

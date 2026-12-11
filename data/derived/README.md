@@ -38,5 +38,7 @@ Pond key everywhere is `marcos` (Marcos Severgnini's pond numbering, P01–P26).
 | `drivers_effects.csv`, `drivers_diagnostics.csv` | 10 | one beta-binomial GLMM per covariate: standardised slope (median, 95% CI, P > 0); per-fit R-hat, ESS, divergences |
 | `species_change_size.csv` | 10 | per taxon: core ponds occupied 2018 and 2023, `occ_change`, median SVL (mm, Leandro), ecopart contributions |
 | `model_D_*` | 09 | brms fit (`.rds`), fixed effects, diagnostics, expected D per pair, contrasts, fitted curves |
+| `spatial_null_urban.csv` | 15 | per `response` (D_2018_2023, path, rich_gain) × `method` (parametric, variogram, free): Spearman `rho_obs` with urban cover, 95% null interval `null_lo`, `null_hi`, two-sided `p`, `n_null` (999) |
+| `spatial_null_urban_draws.csv` | 15 | null Spearman `rho` per `method` × `draw` × `response` |
 | `synchrony_saovicente.csv` | 12 | São Vicente 2014–2017: `scale` (raw counts or deseasonalized log(x+1)), `window`, `n_months`, `n_species`, `metric` (VR, phi_Loreau, Gross), `observed`, cyclic-shift null `null_median`, `null_lo`, `null_hi` (95%), one-sided `p_greater`, `p_less` (9999 permutations); `community_stability` and `mean_species_stability` on the full raw row only (else NA) |
 | `synchrony_saovicente_monthly.csv` | 12 | per month × species (16 species in ≥ 6 months): `ym`, `hyd_year` (Aug–Jul, starting year), `cal_month`, `n_nights` (effort, 2–3), `abund` (sum over nights, 5 ponds pooled), `anom` (log(x+1) minus the species' mean for that calendar month); July 2017 absent (not sampled, not filled) |

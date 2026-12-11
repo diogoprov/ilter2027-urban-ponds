@@ -107,3 +107,15 @@
 - 2018-19 and 2023-24 richness are the full surveys; 2021-22 is the median S over the 999 effort-matched draws of 02,
   because Marcos's full visit set would inflate richness. Shown as raw counts (median 6 / 8 / 9 per pond); the
   coverage-standardized comparison stays in 05 / P4, which has only 2018-19 and 2023-24 (counts).
+
+## 2026-12-11 17:27 America/Campo_Grande — comdynamite null: spatial surrogates, not a temporal null
+
+- DBP asked to include the comdynamite null. comdynamite has no null model for temporal change in composition; its
+  nulls are spatial (torus, rigid, patch permutations; env_surrogates), phylogenetic, or trait-based. The one that fits
+  these data is env_surrogates, used to test temporal change (D 2018→2023, ecotraj path, richness gain) against urban
+  cover with its spatial autocorrelation kept. The temporal null of the analysis stays the Khattar partition (06).
+- Dropped 07's net change 2018→2023 as a response: it equals √D, so its rank correlation repeats D's.
+- Result: urban cover is not spatially structured among the 12 core ponds (cor(|Δurban|, distance) = −0.01), so the
+  premise that free permutations would be too liberal did not hold; all three nulls give the same answer (no
+  association, p ≥ 0.12). Validation of env_surrogates covers 280–400 sites, not 12, so this is a robustness check.
+- Trait null (community_index with SVL) not run: only 28 of 189 pond × species presences have a measured individual.

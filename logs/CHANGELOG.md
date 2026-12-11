@@ -69,3 +69,9 @@
 - `analysis/14_animations.R` stage 4 writes `figures/web/climate_series.{png,pdf}` (monthly rain and Tmax anomalies,
   2014-01 to 2024-06, survey windows shaded with arrows); added to `website/figures.qmd`.
 - Richness GIF: labels are now character (switch once per transition, no counting through decimals), 2 s per season.
+
+## 2026-12-11 17:27 America/Campo_Grande — spatial null for change × urban cover
+
+- Added `analysis/15_spatial_null_urban.R` → `data/derived/spatial_null_urban{,_draws}.csv`; run log in
+  `logs/runs/15_spatial_null_urban.log`.
+- renv: comdynamite 0.17.0.9000 from GitHub diogoprov/comdynamite@4faf557.

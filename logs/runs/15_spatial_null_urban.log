@@ -1,0 +1,17 @@
+2026-12-11 17:24:57 -04 | 📦 comdynamite 0.17.0.9000 
+2026-12-11 17:24:58 -04 | 📥 Ponds: 12 | NA per column: marcos=0 D_2018_2023=0 rich_gain=0 path=0 leandro=0 urb_2022=0 x=0 y=0 
+2026-12-11 17:24:58 -04 | 📏 Pond distances (km): min 1.74 | median 12.4 | max 26.58 
+2026-12-11 17:24:58 -04 | 🧭 cor(|Δurban|, distance): observed -0.01 | parametric 0.14 | variogram 0.21 | free 0 
+# A tibble: 9 × 7
+  response    method     rho_obs null_lo null_hi     p n_null
+  <chr>       <fct>        <dbl>   <dbl>   <dbl> <dbl>  <int>
+1 D_2018_2023 parametric   0.127  -0.537   0.527 0.678    999
+2 D_2018_2023 variogram    0.127  -0.495   0.512 0.61     999
+3 D_2018_2023 free         0.127  -0.53    0.562 0.711    999
+4 path        parametric  -0.363  -0.533   0.515 0.2      999
+5 path        variogram   -0.363  -0.49    0.547 0.196    999
+6 path        free        -0.363  -0.589   0.561 0.246    999
+7 rich_gain   parametric  -0.373  -0.499   0.484 0.135    999
+8 rich_gain   variogram   -0.373  -0.47    0.51  0.123    999
+9 rich_gain   free        -0.373  -0.556   0.595 0.213    999
+2026-12-11 17:24:58 -04 | 💾 spatial_null_urban.csv, spatial_null_urban_draws.csv ( 8991 rows ) 
