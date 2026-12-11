@@ -1,6 +1,7 @@
 # 14_animations.R
 # ==============================================================================
-# 🐸 Purpose: animated figures for the poster website (reached by QR code).
+# 🐸 Purpose: figures made only for the poster website (reached by QR code):
+#    two animations and one static climate series.
 #    anim_trajectories.gif : the 12 core ponds moving through composition space
 #      (PCoA of √Sørensen, the trajectory space of 07_trajectories.R) from
 #      2018-19 to 2021-22 to 2023-24, coloured by urban cover, with fading trails.
@@ -14,7 +15,12 @@
 #      coverage; the coverage-standardized comparison is in 05 / poster P4.
 # Inputs : data/derived/trajectory_pcoa.csv, temporal_beta_draws.csv,
 #          pond_covariates.csv, data/raw/leandro_2023/ponds_coord.txt
-# Outputs: figures/web/anim_trajectories.gif, figures/web/anim_richness.gif
+#    climate_series.png : monthly rain and maximum-temperature anomalies (vs the
+#      same calendar month in 1991–2020), Jan 2014 – Jun 2024, with the survey
+#      windows of the three seasons and of São Vicente shaded and labelled.
+#          data/raw/climate/{chirps3_daily_ponds,nasapower_daily_campo_grande}_1991_2024.csv,
+#          data/derived/climate_season.csv
+# Outputs: figures/web/anim_trajectories.gif, anim_richness.gif, climate_series.{png,pdf}
 # ==============================================================================
 
 # ⚙️ Settings ----
@@ -29,6 +35,7 @@ basemap    <- "OpenStreetMap"   # same tiles as P1 (13_poster_figures.R), no API
 map_fade   <- 0.45
 map_buffer <- 1500              # m around the ponds
 crs_utm    <- 31981             # SIRGAS 2000 / UTM 21S
+enso_txt   <- c("2018-19" = "2018-19\nweak El Niño", "2021-22" = "2021-22\nLa Niña", "2023-24" = "2023-24\nstrong El Niño")
 season_lab <- c("2018-19" = "2018-19 · weak El Niño", "2021-22" = "2021-22 · La Niña", "2023-24" = "2023-24 · strong El Niño")
 
 suppressPackageStartupMessages({
@@ -86,7 +93,10 @@ rich <- bind_rows(
     group_by(marcos) |> summarise(S = median(S2), .groups = "drop") |> mutate(season = "2021-22"),
   core |> transmute(marcos, season = "2023-24", S = S2)
 ) |>
-  mutate(season_lab = factor(season_lab[season], levels = season_lab))
+  mutate(season_lab = factor(season_lab[season], levels = season_lab),
+         # character label: gganimate swaps text once mid-transition instead of counting through decimals
+         # (2021-22 medians can be x.5; shown rounded, the point size keeps the exact median)
+         S_lab = as.character(round(S)))
 stamp("🐸 Richness rows:", nrow(rich), "| ponds:", n_distinct(rich$marcos), "| NA:", sum(is.na(rich$S)),
       "| median S by season:", paste(tapply(rich$S, rich$season, median), collapse = " / "))
 stopifnot(nrow(rich) == 3 * nrow(core), !anyNA(rich$S))
@@ -116,7 +126,7 @@ names(tiles) <- c("red", "green", "blue")
 pr <- ggplot(rich_xy, aes(x, y, group = marcos)) +
   geom_spatraster_rgb(data = tiles, maxcell = Inf) +
   geom_point(aes(size = S, fill = S), shape = 21, colour = "grey15", stroke = 0.6, alpha = 0.95) +
-  geom_text(aes(label = round(S)), size = 4, fontface = "bold", nudge_x = 650, hjust = 0) +
+  geom_text(aes(label = S_lab), size = 4, fontface = "bold", nudge_x = 650, hjust = 0) +
   scale_fill_gradient(low = "#fde0c5", high = "#b4370f", limits = range(rich$S), name = "Species\nrichness") +
   scale_size_area(max_size = 14, limits = c(0, max(rich$S)), guide = "none") +
   coord_sf(crs = crs_utm, datum = NA, expand = FALSE) +
@@ -126,10 +136,80 @@ pr <- ggplot(rich_xy, aes(x, y, group = marcos)) +
         plot.caption = element_text(hjust = 0, colour = "grey35"), plot.margin = margin(10, 10, 10, 10)) +
   labs(title = "{closest_state}",
        caption = paste0("Observed species richness in the 12 ponds sampled in all three seasons.\n2021-22: median over 999 effort-matched draws. Map tiles ", get_credit(basemap))) +
-  transition_states(season_lab, transition_length = 2, state_length = 3, wrap = FALSE) +
+  transition_states(season_lab, transition_length = 1, state_length = 4, wrap = FALSE) +
   ease_aes("cubic-in-out")
-anim_r <- animate(pr, nframes = n_frames, fps = fps, width = 820, height = 1000, res = res_dpi,
+anim_r <- animate(pr, nframes = 160, fps = fps, width = 820, height = 1000, res = res_dpi,
                   renderer = gifski_renderer(loop = TRUE), end_pause = 20)
 gif_r <- file.path(out, "anim_richness.gif")
 anim_save(gif_r, anim_r)
 stamp("💾", gif_r, sprintf("(%.1f MB)", file.size(gif_r) / 1e6))
+
+# 4. 🌦️ Climate series with survey windows ----
+# ==============================================================================
+series_from <- as.Date("2014-01-01")   # starts before the São Vicente series
+rawc <- here("data", "raw", "climate")
+# City rain = mean over the 20 ponds of the monthly CHIRPS v3 totals (as in 08_climate.R); a month with any NA day stays NA
+chirps <- read_csv(file.path(rawc, "chirps3_daily_ponds_1991_2024.csv"), show_col_types = FALSE,
+                   col_types = cols(date = col_date(), pond = col_character(), pr = col_double())) |>
+  mutate(pr = if_else(pr < 0, NA_real_, pr))
+rain_m <- chirps |>
+  group_by(pond, month = floor_date(date, "month")) |>
+  summarise(pr = sum(pr), .groups = "drop") |>
+  group_by(month) |>
+  summarise(value = mean(pr, na.rm = TRUE), .groups = "drop")
+tmax_m <- read_csv(file.path(rawc, "nasapower_daily_campo_grande_1991_2024.csv"), show_col_types = FALSE) |>
+  group_by(month = floor_date(as.Date(YYYYMMDD), "month")) |>
+  summarise(value = mean(T2M_MAX), n_days = n(), .groups = "drop")
+stamp("🌦️ Months: rain", nrow(rain_m), "(NA", sum(is.na(rain_m$value)), ") | Tmax", nrow(tmax_m),
+      "(NA", sum(is.na(tmax_m$value)), ") | last month:", format(max(tmax_m$month)))
+# Anomaly against the same calendar month in 1991–2020
+anom <- bind_rows(rain_m |> mutate(var = "rain"), tmax_m |> select(month, value) |> mutate(var = "tmax")) |>
+  group_by(var, m = month(month)) |>
+  mutate(normal = mean(value[year(month) %in% 1991:2020], na.rm = TRUE)) |>
+  ungroup() |>
+  mutate(anomaly = value - normal) |>
+  filter(month >= series_from) |>
+  group_by(var) |>
+  arrange(month, .by_group = TRUE) |>
+  mutate(roll = as.numeric(stats::filter(anomaly, rep(1 / 6, 6), sides = 2))) |>  # centred 6-month running mean
+  ungroup() |>
+  mutate(var = factor(var, levels = c("rain", "tmax"),
+                      labels = c("Rain anomaly (mm per month)", "Max. temperature anomaly (°C)")),
+         sign = if_else(anomaly >= 0, "above", "below"))
+
+win <- read_csv(here("data", "derived", "climate_season.csv"), show_col_types = FALSE) |>
+  distinct(season, survey_start, survey_end) |>
+  transmute(lab = enso_txt[season], start = survey_start, end = survey_end, col = season) |>
+  bind_rows(tibble(lab = "São Vicente\nmonthly 2014–17", start = as.Date("2014-08-01"), end = as.Date("2017-08-31"), col = "ref"))
+win_cols <- c("2018-19" = "#f47230", "2021-22" = "#257de0", "2023-24" = "#00b894", ref = "grey60")
+
+# Diverging job: dry/cool below zero vs wet/hot above; the pair differs per panel, neutral grey zero line.
+bar_cols <- c("Rain anomaly (mm per month).above" = "#257de0", "Rain anomaly (mm per month).below" = "#b07a3b",
+              "Max. temperature anomaly (°C).above" = "#ec4647", "Max. temperature anomaly (°C).below" = "#257de0")
+top <- anom |> group_by(var) |> summarise(top = max(anomaly, na.rm = TRUE))
+arrows_df <- win |> mutate(x = start + (end - start) / 2) |> crossing(top |> filter(str_detect(var, "Rain")))
+pc <- ggplot(anom, aes(month, anomaly)) +
+  geom_rect(data = win, aes(xmin = start, xmax = end, ymin = -Inf, ymax = Inf, fill = col),
+            inherit.aes = FALSE, alpha = 0.18) +
+  geom_hline(yintercept = 0, colour = "grey50", linewidth = 0.4) +
+  geom_col(aes(fill = interaction(var, sign, sep = ".")), width = 24) +
+  geom_line(aes(y = roll), colour = "grey15", linewidth = 0.8, na.rm = TRUE) +
+  geom_segment(data = arrows_df, aes(x = x, xend = x, y = top * 1.55, yend = top * 1.1),
+               arrow = arrow(length = unit(2.5, "mm"), type = "closed"), linewidth = 0.7, colour = "grey20",
+               inherit.aes = FALSE) +
+  geom_label(data = arrows_df, aes(x = x, y = top * 1.6, label = lab), vjust = 0, size = 3.3, lineheight = 0.9,
+             linewidth = 0, fill = "white", inherit.aes = FALSE) +
+  facet_wrap(~var, ncol = 1, scales = "free_y") +
+  scale_fill_manual(values = c(win_cols, bar_cols), guide = "none") +   # one fill scale: window shades + bar signs
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.35))) +
+  scale_x_date(date_breaks = "1 year", date_labels = "%Y", expand = expansion(mult = 0.01)) +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
+        strip.text = element_text(face = "bold", hjust = 0), plot.title = element_text(face = "bold"),
+        plot.title.position = "plot", plot.caption = element_text(hjust = 0, colour = "grey35")) +
+  labs(x = NULL, y = NULL, title = "Survey windows on the 2014–2024 climate record of Campo Grande",
+       caption = paste("Bars: monthly anomaly against the same calendar month in 1991–2020; line: centred 6-month running mean.",
+                       "Rain: CHIRPS v3, mean of the 20 ponds; temperature: NASA POWER. Shaded: survey windows.", sep = "\n"))
+ggsave(file.path(out, "climate_series.png"), pc, width = 30, height = 17, units = "cm", dpi = 200, bg = "white")
+ggsave(file.path(out, "climate_series.pdf"), pc, width = 30, height = 17, units = "cm", device = cairo_pdf)
+stamp("💾 climate_series (png, pdf)")

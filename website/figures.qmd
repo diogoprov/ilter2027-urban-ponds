@@ -8,6 +8,10 @@ title: "Figures"
 ## Climate context
 ![Season weather as standardized anomalies against 1991–2020 (CHIRPS v3 rain, NASA POWER temperature and humidity). Notice that 2023-24 was the driest and hottest season of the record.](../figures/poster/P2_climate.png)
 
+### The surveys on the climate record
+
+![Monthly anomalies of rain (top) and maximum temperature (bottom) in Campo Grande from January 2014 to June 2024, against the same calendar month in 1991–2020; the black line is a centred 6-month running mean, and the shaded bands and arrows mark when each survey took place. Notice that the 2023-24 survey fell in a run of months 4.3–5.4 °C hotter than normal (October to March) with below-normal rain, whereas the 2021-22 survey was about 1 °C above normal, and the São Vicente monthly series (2014–2017) spans the 2015-16 El Niño. Rain: CHIRPS v3, mean of the 20 ponds; temperature: NASA POWER.](../figures/web/climate_series.png){fig-alt="Monthly rain and maximum temperature anomalies 2014–2024 with survey windows shaded"}
+
 ## Change against a within-season baseline
 ![Sørensen dissimilarity between two disjoint sets of visits to the same pond in 2021-22 (grey) and between seasons (blue). Only the 2018-19 to 2021-22 interval exceeds the baseline.](../figures/poster/P3_baseline.png)
 

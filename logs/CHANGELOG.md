@@ -63,3 +63,9 @@
 
 - `analysis/14_animations.R` stage 3 writes `figures/web/anim_richness.gif` (12 core ponds on the OSM map, observed
   richness per season); added to `website/index.qmd`.
+
+## 2026-12-11 17:25 America/Campo_Grande — climate series figure; slower richness GIF
+
+- `analysis/14_animations.R` stage 4 writes `figures/web/climate_series.{png,pdf}` (monthly rain and Tmax anomalies,
+  2014-01 to 2024-06, survey windows shaded with arrows); added to `website/figures.qmd`.
+- Richness GIF: labels are now character (switch once per transition, no counting through decimals), 2 s per season.
