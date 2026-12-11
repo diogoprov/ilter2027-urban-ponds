@@ -43,3 +43,7 @@
 - Added Quarto website: `_quarto.yml`, `website/{index,figures,methods}.qmd`, rendered to `docs/`.
 - `analysis/13_poster_figures.R`: P1 on an OpenStreetMap basemap; tile cache `data/derived/basemap_tiles/` git-ignored.
 - renv: added maptiles, tidyterra, gganimate, gifski.
+
+## 2026-12-11 17:00 America/Campo_Grande — affiliations filled
+
+- Affiliations from DBP added to the poster header, `manuscript/abstract_ilter2027.md`, and `website/index.qmd`: 1 UFMS Instituto de Biociências (DBP, MAG); 2 University of Massachusetts Dartmouth (CCG); 3 UEMS (MRS); 4 UFG (LBCM).

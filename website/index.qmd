@@ -3,7 +3,9 @@ title: "Temporal beta diversity of pond anurans in a Neotropical city"
 subtitle: "ILTER 2027 Open Science Meeting · Session 19, Ecology for cities · preliminary results"
 ---
 
-**Diogo B. Provete, Carolina C. Ganci, Marcos R. Severgnini, Leandro B. C. Menezes, and Maurício Almeida-Gomes**
+**Diogo B. Provete^1^, Carolina C. Ganci^2^, Marcos R. Severgnini^3^, Leandro B. C. Menezes^4^, and Maurício Almeida-Gomes^1^**
+
+^1^Instituto de Biociências, Universidade Federal de Mato Grosso do Sul, Campo Grande, Brazil; ^2^University of Massachusetts Dartmouth, USA; ^3^Universidade Estadual de Mato Grosso do Sul, Brazil; ^4^Universidade Federal de Goiás, Brazil
 
 Urban pond frog communities in Campo Grande, central Brazil, changed between seasons little more than repeated sampling within one season would predict, and the extreme 2023-24 El Niño did not produce the largest change.
 

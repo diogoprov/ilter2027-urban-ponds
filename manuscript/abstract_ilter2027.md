@@ -7,9 +7,13 @@ output:
 
 **Title:** Temporal beta diversity of pond-breeding frogs in a Neotropical city across an extreme hot and dry El Niño season
 
-**Authors (APA; order of middle authors and affiliations to confirm):** Provete, D. B., Ganci, C. C., Severgnini, M. R., Menezes, L. B. C., & Almeida-Gomes, M.
+**Authors (APA; order of middle authors to confirm):** Provete, D. B., Ganci, C. C., Severgnini, M. R., Menezes, L. B. C., & Almeida-Gomes, M.
 
-**Affiliations:** Instituto de Biociências, Universidade Federal de Mato Grosso do Sul, Campo Grande, Brazil
+**Affiliations:**
+Provete, D. B. and Almeida-Gomes, M.: Instituto de Biociências, Universidade Federal de Mato Grosso do Sul, Campo Grande, Brazil.
+Ganci, C. C.: University of Massachusetts Dartmouth, Dartmouth, MA, USA.
+Severgnini, M. R.: Universidade Estadual de Mato Grosso do Sul, Brazil.
+Menezes, L. B. C.: Universidade Federal de Goiás, Brazil.
 
 **Session:** 19 (ecology for cities).
 

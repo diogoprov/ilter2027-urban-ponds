@@ -27,9 +27,10 @@
   [
     #text(size: 74pt, weight: "bold", fill: accent)[Temporal beta diversity of pond anurans in a Neotropical city across an extreme hot and dry El Niño season]
     #v(8mm)
-    #text(size: 38pt)[Diogo B. Provete#super[1], Carolina C. Ganci, Marcos R. Severgnini, Leandro B. C. Menezes, Maurício Almeida-Gomes]
+    #text(size: 38pt)[Diogo B. Provete#super[1], Carolina C. Ganci#super[2], Marcos R. Severgnini#super[3], Leandro B. C. Menezes#super[4], Maurício Almeida-Gomes#super[1]]
     #v(3mm)
-    #text(size: 28pt, fill: luma(80))[#super[1]\[Affiliations to confirm\] · \[contact e-mail\] · Session 19, Ecology for cities]
+    #text(size: 28pt, fill: luma(80))[#super[1]Instituto de Biociências, Universidade Federal de Mato Grosso do Sul, Campo Grande, Brazil · #super[2]University of Massachusetts Dartmouth, USA · #super[3]Universidade Estadual de Mato Grosso do Sul, Brazil · #super[4]Universidade Federal de Goiás, Brazil \
+ \[contact e-mail\] · Session 19, Ecology for cities]
   ],
   stack(dir: ttb, spacing: 8mm, logo("lsb_horizontal_en.png", 90mm), logo("ufms.png", 80mm)),
 )
