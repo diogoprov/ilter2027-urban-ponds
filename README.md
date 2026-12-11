@@ -69,16 +69,36 @@ renv/, renv.lock package environment
 
 ## Preliminary results (run 2026-12-11; 12 core ponds unless stated)
 
-Snapshot; the files in `data/derived/` are the record.
+Snapshot; the files in `data/derived/` are the record. Intervals for 2021-22 are 95% ranges over effort-matched draws.
 
-- Richness per pond rose across seasons: 6.4 (2018-19), 8.0 [6.9–8.9] (2021-22, 2 visits), 9.2 (2023-24).
-- Temporal Sørensen D: El Niño → La Niña 0.45 [0.40–0.51]; La Niña → El Niño 0.32 [0.27–0.37];
-  El Niño → El Niño 0.43. Gains (C) exceeded losses (B) in every pair (C 0.19–0.31 vs B 0.11–0.15).
-  The two El Niño seasons were not more similar to each other than to the La Niña season, so the prediction that composition tracks ENSO phase is not supported.
-- Few ponds changed more than expected by chance (TBI, p < 0.05 in most draws): 0, 1 and 2 of 12 ponds.
-- Spatial beta was high and similar in all seasons (multi-site βSOR 0.78–0.82, mostly turnover).
-  Season explained ~5% of compositional variation (PERMANOVA within ponds, median p = 0.07); no difference in dispersion (PERMDISP median p = 0.26).
-- GLMM: no effect of urban cover on temporal D in any pair (95% intervals of slopes include 0);
-  P(El Niño→El Niño D < La Niña→El Niño D) = 0.07. Diagnostics: max R-hat 1.01, min bulk ESS 929, 1 divergence in 80,000 draws.
-- Interpretation (ours): the dominance of gains and the rising richness are more consistent with differences
-  in effort and observer between surveys than with an ENSO signal; this cannot be separated with these data.
+**Composition change between seasons (02, 04)**
+- Temporal Sørensen D: 2018-19 → 2021-22 0.45 [0.40–0.51]; 2021-22 → 2023-24 0.32 [0.27–0.37]; 2018-19 → 2023-24 0.43.
+  Gains (C 0.19–0.31) exceeded losses (B 0.11–0.15) in every pair. The two El Niño seasons were not more similar to each other.
+- Within-season baseline (two disjoint 2-visit samples of 2021-22, 18 ponds): median D 0.25 (random visits), 0.35 (early vs late visits).
+  Only 2018-19 → 2021-22 exceeded each pond's own baseline in most ponds (11 of 12, median excess 0.17, sign test p = 0.006);
+  2018-19 → 2023-24: 9 of 12 (excess 0.09, p = 0.07); 2021-22 → 2023-24: 11 of 18 (excess 0.03, p = 0.21).
+- TBI: 0, 1 and 2 of 12 ponds changed more than expected by chance.
+
+**Diversity at equal coverage (05)**
+- Gamma (pond incidence, 94.5% coverage), q = 0: 18.8 [14.6–23.1] (2018-19), 23.6 [21.5–27.7] (2021-22), 22.0 [17.9–26.0] (2023-24); same ranking for q = 1 and 2.
+- Alpha per pond (abundance, 93.6% coverage, 11 ponds with counts in 2018-19 and 2023-24): richness 6.7 → 8.3, 9 of 11 ponds increased (Wilcoxon p = 0.07; q = 1 and 2 similar).
+- beta_C was identical in both seasons (1.94 vs 1.94), although raw Whittaker β fell from 2.75 to 2.43: the apparent spatial homogenization disappears at equal coverage.
+
+**Homogenization and space–time partition (03, 06, 07)**
+- Spatial β high and stable (multi-site βSOR 0.78–0.82, mostly turnover); PERMANOVA season R² ≈ 0.05 (median p = 0.07); PERMDISP median p = 0.26.
+- ecopart (Whittaker's β, P/A): 2018-19 → 2021-22 no net change (+0.10 [−0.21, 0.45]); 2021-22 → 2023-24 homogenization (−0.55 [−0.90, −0.24]); 2018-19 → 2023-24 −0.45, driven by colonization of widespread species (colonization homogenization −1.18). Homogenization concentrated in the less urban half of the ponds (2021-22 → 2023-24: −0.53 vs −0.05).
+- Khattar et al. partition (P/A): space×time 65% of BDtotal, space 32%, time 4%; time contributed more than under a null that shuffles seasons within ponds (SES = +3.9), consistent with directional change.
+- Trajectories (√Sørensen): segment 1 longer than segment 2 (0.66 vs 0.54); straightness 0.54 (out-and-back through 2021-22); path length weakly lower in more urban ponds (ρ = −0.32 [−0.67, 0.06]).
+
+**Climate (08; z vs the same window in 1991–2020)**
+- 2023-24 was the driest (CHIRPS v3 rain, Sep to last survey month, z = −2.1, lowest of 1991–2020) and hottest season (mean Tmax z = +4.5; 139 hot days vs 24 normal; RH z = −2.9; NASA POWER). 2018-19 near normal; 2021-22 slightly dry (z = −0.8) and warm (Tmax z = +1.1).
+- Pond-level rain varies only 2–3% within a season (ponds share 0.05° cells); its change does not track D (all p > 0.18).
+
+**Drivers (09, 10; beta-binomial GLMMs, 12 ponds)**
+- No pond covariate has a 95% interval excluding zero (urban cover, landscape heat, area, floating vegetation, fish, rain change); fish −0.24 [−0.55, 0.06] and floating vegetation +0.22 [−0.11, 0.55] are the strongest. Diagnostics: R-hat ≤ 1.01, bulk ESS ≥ 787, no divergences; PPCs adequate (`figures/si_ppcheck_drivers.png`, `si_ppcheck_model_D.png`).
+- Species that gained ponds from 2018-19 to 2023-24 tend to be small (occupancy change vs log SVL ρ = −0.35, p = 0.09, 24 taxa); *Pseudis platensis* was lost from the core ponds.
+
+**Interpretation (ours)**
+- Only the 2018-19 → 2021-22 change clearly exceeds what repeated sampling within one season produces; later change is within or near that baseline.
+- Richness gains persist at equal coverage, but beta_C did not change, so the apparent homogenization is largely a sampling-size effect; the residual homogenization comes from widespread species colonising less urban ponds.
+- 2023-24 was an extreme hot and dry season, yet it did not produce the largest compositional change. Season, observer and protocol remain confounded, so none of this is a test of ENSO or climate effects.
