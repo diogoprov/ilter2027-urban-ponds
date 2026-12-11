@@ -135,3 +135,18 @@
   0.3 emptied half the pilot. With these, all 13 observed statistics fall inside the pilot's 90% range.
 - The availability step is written in the script, not in comdynamite; to move to the package (see below).
 - Not run yet: the 10,000-simulation table (≈ 1.5 min), abc_fit, recovery, and posterior predictive checks.
+
+## 2026-12-11 17:41 America/Campo_Grande — ABC: what the three surveys can and cannot inform
+
+- Full table run after DBP's go-ahead. 3,234 of 10,000 simulations left a core pond empty (NA dissimilarity) and were
+  dropped, because no core pond was empty in the field; this conditions the table on non-empty ponds.
+- Parameters are interpreted only if recovered (R² ≥ 0.3 on 300 pseudo-observations): availability (0.72), emigration
+  (0.53), competition (0.51), and extirpation (0.33). Coverage of 90% intervals was 0.86–0.94.
+- Not identifiable: climate effect on the niche axis (R² 0.13), body-size allometry of emigration (−0.09), kernel
+  scale, phylogenetic signal, niche breadth, and per-individual detection. So this ABC cannot say whether the rain
+  anomalies drove the change; the posterior of clim_effect is the prior.
+- Posterior extirpation (0.078, 90% 0.017–0.095) sits against the prior's upper limit (0.1), which was cut from 0.3 in
+  the pilot. The prior constrains this estimate; widening it needs a way to keep core ponds occupied (e.g. conditioning
+  in the simulator rather than dropping rows).
+- The posterior predictive check re-used table rows on the fitted statistics, so it is weak; a check with new
+  simulations and held-out statistics is pending.

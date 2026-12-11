@@ -58,7 +58,7 @@ prior <- list(                       # uniform priors
   extirpation   = c(0, 0.1)          # probability that a local population is lost in a season (0.3 emptied half the pilot)
 )
 n_pilot    <- 200        # pilot simulations (timing, coverage of the observed statistics)
-run_table  <- FALSE      # ⚠️ full reference table; set TRUE only after confirming the plan
+run_table  <- TRUE       # full reference table (confirmed by DBP 2026-12-11)
 n_table    <- 10000
 workers    <- 12         # of 18 cores
 seed       <- 20261211

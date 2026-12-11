@@ -1,0 +1,91 @@
+# 17_abc_fit.R
+# ==============================================================================
+# 🐸 Purpose: fit the random-forest ABC (comdynamite::abc_fit) on the reference table of
+#    16_abc_setup.R and check it in the order that decides what can be interpreted:
+#    (1) recovery on pseudo-observations from the prior (R², coverage of 90% intervals),
+#    (2) whether the observation lies inside the simulated statistics (abc_diagnose),
+#    (3) the posterior, (4) posterior predictive checks on the statistics, by re-using
+#    rows of the table (abc_ppc without simulate). Only parameters with recovery R² ≥
+#    r2_min are reported as informative; the others are left at "prior not updated".
+# Inputs : data/derived/abc_table.rds, data/derived/abc_observed_stats.csv
+# Outputs: data/derived/abc_recovery.csv, abc_posterior.csv, abc_diagnose.csv, abc_ppc.csv,
+#          abc_importance.csv; run log logs/runs/17_abc_fit.log
+# ==============================================================================
+
+# ⚙️ Settings ----
+# ==============================================================================
+ntree    <- 500
+ncores   <- 12
+n_test   <- 300      # pseudo-observations for recovery
+level    <- 0.9      # credible interval
+r2_min   <- 0.3      # below this, the statistics barely narrow the prior
+n_ppc    <- 500
+seed     <- 20261212
+
+suppressPackageStartupMessages({
+  library(tidyverse)
+  library(comdynamite)
+  library(here)
+})
+options(comdynamite.cite = FALSE)
+stamp <- function(...) cat(format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z", tz = "America/Campo_Grande"), "|", ..., "\n")
+der <- here("data", "derived")
+
+# 1. 📥 Table and observation ----
+# ==============================================================================
+tab <- as.data.frame(readRDS(file.path(der, "abc_table.rds")))
+observed <- read_csv(file.path(der, "abc_observed_stats.csv"), show_col_types = FALSE) |> deframe()
+stats  <- names(observed)
+params <- setdiff(names(tab), stats)
+params <- params[sapply(tab[params], is.numeric)]
+# Simulations where a core pond ended empty give NA dissimilarities; they cannot be compared with
+# the observation (no core pond was empty in the field), so they are dropped, and counted.
+ok <- complete.cases(tab[c(params, stats)]) & apply(is.finite(as.matrix(tab[stats])), 1, all)
+stamp("📥 Table:", nrow(tab), "simulations |", sum(!ok), "dropped (NA statistics) |", sum(ok), "kept")
+stamp("   parameters:", paste(params, collapse = ", "))
+tab <- tab[ok, c(params, stats)]
+
+# 2. 🔁 Recovery ----
+# ==============================================================================
+rec <- abc_recovery(tab, parameters = params, statistics = stats, n_test = n_test, level = level,
+                    ntree = ntree, ncores = ncores, seed = seed)
+print(rec, digits = 2)
+write_csv(as_tibble(rec, rownames = "parameter"), file.path(der, "abc_recovery.csv"))
+
+# 3. 🌲 Fit and diagnose the observation ----
+# ==============================================================================
+fit <- abc_fit(tab, parameters = params, statistics = stats, ntree = ntree, ncores = ncores)
+dia <- abc_diagnose(fit, observed)
+print(dia[c("parameter", "n_positive", "ess", "n_outside", "outside")], digits = 2)
+write_csv(dia |> mutate(outside = map_chr(outside, \(v) paste(v, collapse = ";"))), file.path(der, "abc_diagnose.csv"))
+
+# 4. 📈 Posterior ----
+# ==============================================================================
+post <- predict(fit, observed, level = level, ncores = ncores)
+post <- as_tibble(post)
+rec_r2 <- as_tibble(rec) |> select(parameter, r2, coverage)
+post <- post |>
+  left_join(rec_r2, by = "parameter") |>
+  mutate(informative = r2 >= r2_min,
+         prior_low = map_dbl(parameter, \(p) min(tab[[p]])),
+         prior_high = map_dbl(parameter, \(p) max(tab[[p]])))
+print(post, n = Inf, width = Inf)
+write_csv(post, file.path(der, "abc_posterior.csv"))
+imp <- abc_importance(fit)
+write_csv(as_tibble(imp), file.path(der, "abc_importance.csv"))
+
+# 5. 🔍 Posterior predictive checks ----
+# ⚠️ Without `simulate`, abc_ppc re-uses rows of the table, and the statistics checked are the ones
+# the forests were fitted on: this is a weak check (it can only flag statistics the model cannot reach
+# near the posterior), not an out-of-sample test.
+# ==============================================================================
+ppc <- abc_ppc(fit, observed, tab, statistics = stats, n = n_ppc, seed = seed)
+print(ppc, digits = 3)
+write_csv(as_tibble(ppc), file.path(der, "abc_ppc.csv"))
+stamp("🔍 PPC: statistics with p < 0.05:", paste(ppc$statistic[ppc$p < 0.05], collapse = ", "))
+# RUN LOG 2026-12-11 17:40 America/Campo_Grande: 10000 simulations, 3234 dropped (empty core ponds), 6766 kept.
+#   Recovery R² ≥ 0.3: avail 0.72, log_dispersal 0.53, inter_max 0.51, extirpation 0.33; coverage 0.86–0.94.
+#   Not identifiable (R² < 0.14): clim_effect, b_size, log_kernel, lambda, sigma_mean, log_detect.
+#   Posterior (median, 90%): avail 0.71 (0.43–0.95); log10 emigration −1.80 (−3.20 to −0.92);
+#   inter_max 0.15 (0.02–0.35); extirpation 0.078 (0.017–0.095), against the prior's upper limit 0.1.
+#   Observation inside the table for all statistics; ESS 71–182. PPC (table rows): no p < 0.05. Possibly stale.

@@ -81,3 +81,11 @@
 - Added `analysis/16_abc_setup.R` → `data/derived/{crc_species,abc_season_climate,abc_observed_stats,abc_pilot_table}.csv`;
   run log `logs/runs/16_abc_setup_pilot.log`. Full table not run.
 - `website/methods.qmd`: spatial null paragraph and Viladomat et al. (2014) reference (checked on Crossref).
+
+## 2026-12-11 17:41 America/Campo_Grande — full ABC table and fit
+
+- `analysis/16_abc_setup.R`: `run_table = TRUE` → `data/derived/abc_table.rds`; log `logs/runs/16_abc_setup.log`.
+- Added `analysis/17_abc_fit.R` → `data/derived/abc_{recovery,diagnose,posterior,importance,ppc}.csv`;
+  log `logs/runs/17_abc_fit.log`. Added abcrf 2.0 to renv (needed by abc_fit).
+- Opened comdynamite issues #270–#274 (availability, unequal visits, temporal incidence statistics, temporal null,
+  trait SE).

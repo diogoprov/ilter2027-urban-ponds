@@ -41,6 +41,12 @@ Pond key everywhere is `marcos` (Marcos Severgnini's pond numbering, P01–P26).
 | `crc_species.csv` | 16 | snout–vent length (CRC, mm) per species from Leandro's measured individuals in Campo Grande: `n`, `crc_mean`, `crc_se` (SD/√n), `se_source` ("observed", or imputed as the median SE/mean of species with n ≥ 5 when n = 1), `in_pool` (species in the regional pool of `comdynamite::anurans`) |
 | `abc_season_climate.csv` | 16 | per breeding season (`season_year` = Sep of year y to Apr of y+1, 1991–2023): city-mean CHIRPS v3 rain `rain` (mm), `n_days`, `z` against seasons 1991–2019 |
 | `abc_observed_stats.csv` | 16 | observed ABC statistics (12 core ponds, presence/absence, pool species only): mean richness `S_*`, gamma `G_*`, mean Sørensen `D_*` per pair of seasons, within-season baseline `D_base` (from 04), `r_hydro`, community mean CRC `crc_18`, `crc_23`; 2021-22 values are medians over the 999 effort-matched draws |
+| `abc_table.rds` | 16 | full ABC reference table (10,000 simulations; `mc_abc_table`) |
+| `abc_recovery.csv` | 17 | per parameter: `n` pseudo-observations, `r2`, `bias` and `width` (fractions of the prior range), `coverage` of 90% intervals and its SE |
+| `abc_diagnose.csv` | 17 | per parameter: simulations with positive weight, `ess`, `khat`, statistics outside the table's central 99% |
+| `abc_posterior.csv` | 17 | per parameter: posterior median `estimate`, 90% `low`/`high`, `mean`, recovery `r2`/`coverage`, `informative` (r2 ≥ 0.3), prior range from the table |
+| `abc_importance.csv` | 17 | importance of each statistic for each parameter's forest |
+| `abc_ppc.csv` | 17 | posterior predictive check per statistic (re-used table rows): observed, median, 5%/95%, two-sided `p` |
 | `abc_pilot_table.csv` | 16 | pilot ABC table: one row per simulation, prior draws and simulated statistics (NA where core ponds were empty) |
 | `spatial_null_urban.csv` | 15 | per `response` (D_2018_2023, path, rich_gain) × `method` (parametric, variogram, free): Spearman `rho_obs` with urban cover, 95% null interval `null_lo`, `null_hi`, two-sided `p`, `n_null` (999) |
 | `spatial_null_urban_draws.csv` | 15 | null Spearman `rho` per `method` × `draw` × `response` |

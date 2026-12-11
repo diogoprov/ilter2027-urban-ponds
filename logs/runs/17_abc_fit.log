@@ -1,0 +1,64 @@
+2026-12-11 17:38:59 -04 | 📥 Table: 10000 simulations | 3234 dropped (NA statistics) | 6766 kept 
+2026-12-11 17:38:59 -04 |    parameters: log_dispersal, log_kernel, sigma_mean, lambda, inter_max, clim_effect, b_size, log_detect, avail, extirpation 
+       parameter   n     r2    bias coverage coverage_se width
+1  log_dispersal 300  0.533  0.0167     0.89       0.018  0.55
+2     log_kernel 300 -0.112 -0.0082     0.90       0.017  0.85
+3     sigma_mean 300  0.124  0.0174     0.88       0.019  0.79
+4         lambda 300 -0.077  0.0127     0.93       0.014  0.89
+5      inter_max 300  0.507  0.0260     0.88       0.019  0.58
+6    clim_effect 300  0.133  0.0089     0.88       0.019  0.85
+7         b_size 300 -0.092 -0.0133     0.89       0.018  0.89
+8     log_detect 300  0.136 -0.0208     0.91       0.017  0.81
+9          avail 300  0.722 -0.0132     0.94       0.014  0.46
+10   extirpation 300  0.332 -0.0033     0.86       0.020  0.79
+       parameter n_positive ess n_outside outside
+1  log_dispersal        388 106         0        
+2     log_kernel        409  95         0        
+3     sigma_mean        418 121         0        
+4         lambda        484 164         0        
+5      inter_max        356 130         0        
+6    clim_effect        384 119         0        
+7         b_size        463 180         0        
+8     log_detect        396 109         0        
+9          avail        386 103         0        
+10   extirpation        349  76         0        
+# A tibble: 10 × 11
+   observation parameter     estimate      low    high    mean      r2 coverage
+         <int> <chr>            <dbl>    <dbl>   <dbl>   <dbl>   <dbl>    <dbl>
+ 1           1 log_dispersal  -1.80    -3.20   -0.921  -1.90    0.533     0.893
+ 2           1 log_kernel      0.227   -0.259   1.23    0.388  -0.112     0.9  
+ 3           1 sigma_mean     60.4     18.1    97.0    58.7     0.124     0.88 
+ 4           1 lambda          0.574    0.0372  0.948   0.521  -0.0774    0.933
+ 5           1 inter_max       0.146    0.0218  0.349   0.160   0.507     0.883
+ 6           1 clim_effect     1.85   -24.6    28.3     1.29    0.133     0.883
+ 7           1 b_size         -0.0982  -0.947   0.936  -0.0516 -0.0918    0.89 
+ 8           1 log_detect     -1.32    -1.87   -0.232  -1.13    0.136     0.907
+ 9           1 avail           0.705    0.433   0.945   0.692   0.722     0.94 
+10           1 extirpation     0.0780   0.0174  0.0945  0.0687  0.332     0.863
+   informative    prior_low prior_high
+   <lgl>              <dbl>      <dbl>
+ 1 TRUE         -3.99          -0.523 
+ 2 FALSE        -0.300          1.30  
+ 3 FALSE         5.04         100.0   
+ 4 FALSE         0.0000405      1.000 
+ 5 TRUE          0.000102       1.000 
+ 6 FALSE       -30.0           30.0   
+ 7 FALSE        -1.000          1.000 
+ 8 FALSE        -2.00          -0.0974
+ 9 TRUE          0.100          0.999 
+10 TRUE          0.00000475     0.1000
+   statistic observed median    low   high     p   n
+1       S_18    6.167  8.833  4.579 13.583 0.268 500
+2       S_21    7.583  7.583  4.083 12.087 0.956 500
+3       S_23    8.917  7.417  3.658 11.087 0.408 500
+4       G_18   18.000 19.000 10.000 25.050 0.956 500
+5       G_21   23.000 19.000 10.000 25.000 0.220 500
+6       G_23   22.000 19.000 10.000 25.000 0.408 500
+7    D_18_21    0.439  0.377  0.185  0.507 0.440 500
+8    D_21_23    0.311  0.371  0.176  0.548 0.400 500
+9    D_18_23    0.426  0.412  0.211  0.535 0.932 500
+10    D_base    0.282  0.301  0.100  0.522 0.720 500
+11   r_hydro    0.346  0.263 -0.145  0.521 0.636 500
+12    crc_18   56.531 50.232 34.210 67.924 0.616 500
+13    crc_23   47.049 47.226 33.861 65.624 0.988 500
+2026-12-11 17:39:40 -04 | 🔍 PPC: statistics with p < 0.05:  

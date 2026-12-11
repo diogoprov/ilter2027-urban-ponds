@@ -1,0 +1,28 @@
+2026-12-11 17:36:30 -04 | 📦 comdynamite 0.17.0.9000 
+2026-12-11 17:36:30 -04 | 🗺️ Ponds: 20 | core: 12 | pool species: 53 | hydrology range: 0–82 
+2026-12-11 17:36:30 -04 | 📏 CRC species: 27 | n = 1 (SE imputed): 4 | relative SE used: 0.019 | pool species without CRC (emigration not scaled): 26 of 53 
+2026-12-11 17:36:31 -04 | 🌧️ Seasons: 33 | z 2018, 2021, 2023: -0.08, -0.83, -2.16 | days per season: 243/242 
+2026-12-11 17:36:31 -04 | 👀 Taxa left out (not in pool/tree): Elachistocleis_spp, Adenomera_diptyx 
+2026-12-11 17:36:31 -04 | 👀 Observed (2021-22 = median of 999 draws; baseline from 12 core ponds): 
+   S_18    S_21    S_23    G_18    G_21    G_23 D_18_21 D_21_23 D_18_23  D_base 
+  6.167   7.583   8.917  18.000  23.000  22.000   0.439   0.311   0.426   0.282 
+r_hydro  crc_18  crc_23 
+  0.346  56.531  47.049 
+# A tibble: 13 × 7
+   statistic observed sim_q05 sim_q50 sim_q95 sim_na inside_90
+   <chr>        <dbl>   <dbl>   <dbl>   <dbl>  <dbl> <lgl>    
+ 1 S_18         6.17    0       2.38   15.6        0 TRUE     
+ 2 S_21         7.58    0       1.92   14.8        0 TRUE     
+ 3 S_23         8.92    0       1.83   14.3        0 TRUE     
+ 4 G_18        18       0       6      25.2        0 TRUE     
+ 5 G_21        23       0       6      24.2        0 TRUE     
+ 6 G_23        22       0       6      24.2        0 TRUE     
+ 7 D_18_21      0.439   0.076   0.345   0.84      60 TRUE     
+ 8 D_21_23      0.311   0.053   0.353   0.911     60 TRUE     
+ 9 D_18_23      0.426   0.101   0.371   0.96      60 TRUE     
+10 D_base       0.282   0.011   0.349   0.808     60 TRUE     
+11 r_hydro      0.346  -0.271   0.099   0.459     60 TRUE     
+12 crc_18      56.5    26.7    44.2    80.5       66 TRUE     
+13 crc_23      47.0    26.8    43.5    80.6       68 TRUE     
+2026-12-11 17:36:33 -04 | 🚦 Pilot: 200 simulations in 2 s with 12 workers → estimated 1.5 min for 10000 
+2026-12-11 17:37:48 -04 | 💾 abc_table.rds: 10000 simulations 
