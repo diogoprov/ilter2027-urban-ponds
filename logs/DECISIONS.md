@@ -73,3 +73,11 @@
 - Used instead the monthly constant-protocol series of Severgnini et al. (2024; FigShare 10.6084/m9.figshare.24470161.v2), 5 peri-urban ponds ~0.4 km from P17_cg, Aug 2014 – Aug 2017, spanning the 2015-16 El Niño. It is a reference series, not a test of change in our ponds.
 - Month = unit (nights summed; each pond surveyed once a month over 2–3 nights). Ponds are pooled because pond × night is not in the public data, so spatial (metacommunity) synchrony is not possible.
 - Synchrony reported on raw counts and on deseasonalized log(x+1) anomalies, because phenology alone makes species synchronous. Species recorded in < 6 months excluded (16 of 28 kept, 97% of individuals). Null: independent cyclic shifts (codyn's), 9999 permutations. codyn::synchrony drops values ≤ 0, so anomaly-scale metrics use the same formulas coded in the script, verified against codyn on the raw scale (differences < 1e-14).
+
+## 2026-12-11 16:40 America/Campo_Grande — poster figures: print-size, one theme, points-only map
+
+- Poster size is not set by ILTER; figures are drawn for one column of an A0 portrait poster (25 cm wide, base 24 pt) and must be re-exported if the format differs (`col_w_cm`, `base_pt` in Settings).
+- Map uses pond points only (no basemap or municipal outline) to avoid a new dependency (geobr); scale bar drawn manually in SIRGAS 2000 / UTM 21S.
+- Captions removed from images; they belong in the poster text. Season colours kept from 11_figures.R (validated; two below 3:1 contrast, so seasons also carry shape and text).
+- P4 urban split drops 2018 → 2023 (no uncertainty interval) and is titled as differentiation then homogenization, because less urban ponds differentiated in 2018 → 2021 (+0.31 [0.02, 0.63]) and homogenized in 2021 → 2023 (−0.52 [−0.84, −0.24]).
+- P1 shows 20 Leandro ponds; 2 lack urban cover (no Marcos/MapBiomas match) and are drawn grey.

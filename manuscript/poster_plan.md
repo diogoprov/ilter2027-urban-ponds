@@ -45,6 +45,12 @@ Out of the poster (SI via QR): fig1 (per-pond B/C), fig2 (multi-site beta), fig3
 6. P5 (new): coefficient plot (median, 95% CrI) of the six standardized covariates.
 7. P6: drop panel A of fig9, shorten labels ("Raw counts", "Phenology removed", and the three years).
 
+## Status (2026-12-11)
+
+Figures P1–P6 done in `figures/poster/` (PDF vector + PNG 300 dpi, 25 cm wide) by `analysis/13_poster_figures.R`,
+assuming A0 portrait and a points-only map. P4 shows 2018 → 2021 and 2021 → 2023 only: the 2018 → 2023 urban split
+has no interval (single surveys at both ends). Next: poster layout (text blocks, header, QR).
+
 ## Open decisions for DBP
 
 - Poster size and orientation; institutional logos and funding acknowledgement text.

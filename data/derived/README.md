@@ -11,7 +11,7 @@ Pond key everywhere is `marcos` (Marcos Severgnini's pond numbering, P01–P26).
 | `marcos_draws.rds` | 01 | list of 999 matrices (19 ponds × 32 taxa, 0/1), each from 2 random visits per pond (seed 20261211) |
 | `pond_covariates.csv` | 01 | IDs, `urb_2018`, `urb_2021`, `urb_2022`: % urban cover within 500 m (MapBiomas C9); pond environment from Leandro (one survey, 2023-24): `area` (m²), `prof` (depth, cm), `float_veg` (%), `hydroperiod` (permanente/temporaria), `fish` (yes/no), `mean_heat`, `mean_temp`, `tvariance_temporal` (landscape thermal metrics; units and sources undocumented in Leandro's files, to confirm). No NA. |
 | `abund_long.csv` | 01 | `marcos`, `taxon`, `abund` (individuals), `season`: 2018-19 (Carol, Table S2, summed over 3 visits, marked individuals) and 2023-24 (Leandro). No counts exist for 2021-22. |
-| `marcos_visits.csv` | 01 | `marcos`, `date`, `taxon`, `pa` (0/1): Marcos's per-visit detections, Jul 2021–Jun 2022. |
+| `marcos_visits.csv` | 01 | `marcos`, `date`, `taxon`, `pa` (0/1): Marcos's per-visit detections, 22 Nov 2021 – 13 Apr 2022 (dates in the file; corrected 2026-12-11 from "Jul 2021–Jun 2022"). |
 | `leandro_dated.csv` | 01 | `leandro`, `marcos`, `date`, `taxon`: 2023-24 detections with a date, from measured individuals only (113 pond × taxon; 61 presences have no dated record). |
 | `temporal_beta_draws.csv` | 02 | per `pair` × `marcos` × `draw`: `a` shared, `b` lost, `c` gained taxa; `S1`, `S2` richness; `D`, `B`, `C`; `beta_sim`, `beta_sne`. Pair 2018→2023 has only draw 1 (no Marcos data). |
 | `temporal_beta_summary.csv` | 02 | median and 2.5/97.5% quantiles over draws per pair × pond × stat |

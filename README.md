@@ -42,6 +42,8 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
 11. `analysis/11_figures.R` – poster figures fig1–fig8.
 12. `analysis/12_synchrony_saovicente.R` – species synchrony (variance ratio, Loreau, Gross; codyn) and community
     stability in the São Vicente monthly series 2014–2017 (Severgnini et al. 2024), raw and deseasonalized; writes fig9.
+13. `analysis/13_poster_figures.R` – final poster figures P1–P6 at print size (one A0 column, 25 cm wide) into
+    `figures/poster/`; layout and rationale in `manuscript/poster_plan.md`.
 
 Run logs are in `logs/runs/`. Packages are pinned with `renv` (`renv.lock`; run `renv::restore()`);
 ecopart and cmdstanr come from GitHub/Stan repositories. The project is a git repository (no remote).
@@ -52,7 +54,7 @@ ecopart and cmdstanr come from GitHub/Stan repositories. The project is a git re
 data/raw/        read-only copies of the source files (SHA256SUMS); see data/raw/README.md
 data/derived/    everything the scripts write; see data/derived/README.md
 analysis/        numbered scripts
-figures/         poster figures (png 300 dpi + pdf) and SI diagnostics
+figures/         working figures fig1–fig9 (png 300 dpi + pdf), SI diagnostics; figures/poster/ = final P1–P6
 logs/            CHANGELOG.md, DECISIONS.md, runs/ (console logs)
 archive/         retired files
 manuscript/      ILTER 2027 abstract draft (abstract_ilter2027.md)

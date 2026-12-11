@@ -29,3 +29,8 @@
 - Added `data/raw/saovicente_2014_17/` (FigShare files of Severgnini et al. 2024; read-only; SHA256SUMS and data/raw/README.md updated).
 - Added `analysis/12_synchrony_saovicente.R` → `data/derived/synchrony_saovicente*.csv`, `figures/fig9_synchrony_saovicente.{png,pdf}`.
 - renv: added codyn 2.0.6.
+
+## 2026-12-11 16:40 America/Campo_Grande — poster figures script added
+
+- Added `analysis/13_poster_figures.R` → `figures/poster/P1_design … P6_synchrony` (.pdf, .png). Working figures fig1–fig9 unchanged.
+- `data/derived/README.md`: corrected the date range of `marcos_visits.csv`.
