@@ -21,3 +21,22 @@ Pond IDs differ in each dataset; `data/derived/crosswalk.csv` links them by coor
 - `nasapower_daily_campo_grande_1991_2024.csv`: NASA POWER daily (MERRA-2-based meteorology, ~0.5° × 0.625°) at the centroid of the 20 Campo Grande ponds (mean lon/lat of `leandro_2023/ponds_coord.txt`, WGS84: −54.616, −20.456), 1991-01-01 to 2024-06-30. Fields: `YYYYMMDD` (date), `T2M_MAX`, `T2M_MIN`, `T2M` (°C, 2 m), `PRECTOTCORR` (mm/day), `RH2M` (%), plus `LON`, `LAT`, `YEAR`, `MM`, `DD`, `DOY`. POWER nodata is −999; none present. 12,235 days, no NA.
 - `chirps3_daily_ponds_1991_2024.csv`: CHIRPS v3 daily precipitation, Earth Engine asset `UCSB-CHC/CHIRPS/V3/DAILY_RNL` (0.05°, ~5.6 km; pentad totals partitioned into days with ERA5), value of the cell under each pond (`analysis/00_fetch_chirps3_gee.py`, EE project `leandrocgr`). Fields: `date`, `pond` (Leandro's ID, `Pxx_cg`), `pr` (mm/day; empty = NA, none present). 244,700 rows = 12,235 days × 20 ponds. Ponds in the same cell share values (within-season CV of pond totals 2–3%).
 - `chirps3_parts/`: the same data as monthly checkpoint files (`YYYY-MM.csv`), kept so a rerun resumes.
+
+## saovicente_2014_17/ (downloaded 2026-12-11 from FigShare; read-only)
+
+Public data and code of Severgnini, de Oliveira, Valério & Provete (2024) *Ecology and Evolution* 14: e70628
+(doi:10.1002/ece3.70628); dataset doi:10.6084/m9.figshare.24470161.v2 (all `.txt` and `.Rmd` files; MD5
+matched FigShare's supplied checksums). Same files are in the authors' local folder
+`Box/Meus Artigos/[2022] - artigo Marcos/Analise_final_figshare.zip`.
+
+- Site: São Vicente Institute, peri-urban Campo Grande; 5 ponds (A–E, `siste_loc.txt`, WGS84 lon/lat),
+  ~0.4 km from our pond P17_cg. Not part of the 2018/2021/2023 pond set.
+- Design: monthly visual and acoustic encounter surveys, Aug 2014 – Aug 2017, 2 h per pond per month spread
+  over 2–3 nights (1–3 ponds per night); 79 sampling nights; July 2017 not sampled.
+- `spe_turn.txt`: counts per sampling night (`year`, `month`, `date` dd/mm/yyyy, then 28 species codes),
+  **all 5 ponds pooled**; pond identity per night is not in the public data. No NA.
+- `dados_r.txt`: per night richness, abundance and weather (temp °C, prec mm, hum %, phot = photoperiod, min).
+- `comp_by_pond.txt`: totals per species × pond over the whole period; `spe_year.txt`: totals per calendar
+  year with number of samples; `spe_comp_inext3d.txt`: per-month matrix; `tree_pibic.nex` not downloaded.
+- Species codes follow the authors' abbreviations (e.g. `Lpod` = *Leptodactylus podicipinus*).
+- Used by `analysis/12_synchrony_saovicente.R`.

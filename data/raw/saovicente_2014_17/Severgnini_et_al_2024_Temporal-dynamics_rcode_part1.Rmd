@@ -1,0 +1,919 @@
+---
+title: Temporal dynamics of species richness and composition in a peri-urban tropical
+  frog community in central Brazil
+author: 'Marcos R. Severgnini, Mônica M. de Oliveira, Luciana M. Valério, Diogo B.
+  Provete '
+date: "2024-06-07"
+output:
+  html_document: 
+    toc: yes
+---
+```{r}
+R.Version()$version.string;R.Version()$platform
+```
+```{r}
+rm(list=ls())
+```
+
+# Loading packages
+
+```{r message=FALSE, warning=FALSE}
+library(MASS)
+library(vcd)
+library(usdm)
+library(GGally)
+library(tidyverse)
+library(AER)
+library(sjPlot)
+library(gridExtra)
+library(gamlss)
+library(vegan)
+library(bbmle)
+library(mgcv)
+library(lme4)
+library(itsadug)
+library(lubridate)
+library(adespatial)
+library(codyn)
+library(ggridges)
+library(mvabund)
+library(iNEXT)
+library(ecoCopula)
+library(ggalt)
+library(gratia)
+library(devtools)
+#install_github("KaiHsiangHu/iNEXT.3D")
+library(iNEXT.3D)
+library(phytools)
+library(ape)
+library(dplyr)
+library(ggplot2)
+library(reshape2)
+library(ggpubr)
+library(gg.gap)
+source("fig_1_or_3.txt") #importing function
+source("fig_1_or_3_CI.txt") #importing function
+source("fig_1_or_3_CI_PD.txt")#importing function
+library(broom)
+library(DHARMa)
+```
+
+## Packages and versions
+
+```{r}
+installed.packages()[names(sessionInfo()$otherPkgs), "Version"]
+```
+
+
+# Importing data
+
+```{r}
+saz <-read.table("dados_r.txt", header = T)
+head(saz);str(saz)
+saz$date <- as.Date(saz$date, "%d/%m/%Y")
+saz$year <- as.factor(saz$year)
+saz$month <- as.factor(saz$month) 
+```
+# Standardizing data (%, C°, mm, h)
+
+```{r}
+dados_pad <- decostand(saz[,c(6,7,8,9)], "standardize")
+head(dados_pad)
+str(dados_pad)
+dados_pad
+```
+
+# Replacing data
+
+```{r}
+saz[,6] <- dados_pad[,1]
+saz[,7] <- dados_pad[,2]
+saz[,8] <- dados_pad[,3]
+saz[,9] <- dados_pad[,4]
+```
+
+#Exploring data (distribution)
+
+```{r}
+df <- saz %>%
+  dplyr::select(date, rich, abu) %>%
+  gather(key = "variable", value = "value", -date)
+head(df)
+
+df_var <- saz %>%
+  dplyr::select(date, temp, hum, prec, phot) %>%
+  gather(key = "variable", value = "value", -date)
+head(df_var)
+```
+
+# Exploring Predictor and Response Variables
+
+## Abundance and richness
+
+```{r}
+ggplot(df, aes(x = date, y = value)) + 
+  geom_line(aes(color = variable), linewidth = 2.2) +
+  theme_minimal()+
+  scale_x_date(date_breaks = "1 month",labels = function(x)
+    if_else(is.na(lag(x)) | !year(lag(x)) == year(x),
+            paste(month(x, label =TRUE), "\n", year(x)),
+            paste(month(x, label = TRUE))))+
+  scale_color_manual(values = c("#00AFBB", "#E7B800")) +
+  theme_bw()+
+  theme(panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())
+```
+
+## Abundance and richness split
+
+```{r, warning=FALSE}
+qplot(date, value, data = df, geom = "line", group = variable, col=variable) +
+  geom_line(linewidth = 3) +
+  facet_grid(variable ~ ., scale = "free_y") +
+  scale_x_date(date_breaks = "1 month",labels = function(x)
+    if_else(is.na(lag(x)) | !year(lag(x)) == year(x),
+            paste(month(x, label =TRUE), "\n", year(x)),
+            paste(month(x, label = TRUE))))+
+  theme_bw()+
+  theme(panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
+        legend.position = "none")
+```
+
+# Humidity, photoperiod, precipitation, and temperature
+
+```{r, warning=FALSE}
+qplot(date, value, data = df_var, geom = "line", group = variable, col=variable) +
+  geom_line(linewidth = 3) +
+  facet_grid(variable ~ ., scale = "free_y") +
+  scale_x_date(date_breaks = "1 month",labels = function(x)
+    if_else(is.na(lag(x)) | !year(lag(x)) == year(x),
+            paste(month(x, label =TRUE), "\n", year(x)),
+            paste(month(x, label = TRUE))))+
+  theme_bw()+
+  theme(panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
+        legend.position = "none")
+```
+
+# Exploring data correlation 
+
+```{r}
+ggpairs(saz[,6:9])#correlation pattern between predictor variables
+
+vifstep(saz[,6:9])#but there is no collinearity problem!
+```
+
+# Histogram of the response variables (Abundance and Richness)
+
+```{r}
+ggplot(saz, aes(abu))+
+  geom_density(fill="red")+ #Abundance
+  theme_bw()
+
+ggplot(saz, aes(rich))+
+  geom_density(fill="red")+ #Richness
+  theme_bw()
+```
+
+## Abundance for each year
+
+```{r}
+Year <- saz$year
+Year <- fct_rev(as.factor(Year))
+ggplot(saz, aes(x = abu, y = Year, fill = Year)) +
+  geom_density_ridges() +
+  theme_ridges() + 
+  theme(legend.position = "none")
+```
+
+## Richness for each year
+
+```{r}
+ggplot(saz, aes(x = rich, y = Year, fill = Year)) +
+  geom_density_ridges() +
+  theme_ridges() + 
+  theme(legend.position = "none")
+```
+
+# Histogram of the predictors variables vs abundance and richness
+
+## Abundance
+
+```{r}
+ggplot(saz, aes(date, abu))+
+  geom_point()+
+  scale_x_date(date_labels = "%b-%y", date_breaks = "1 month")+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme(legend.position = "bottom")+
+  theme_bw()
+
+a1 <- ggplot(saz, aes(temp, abu))+
+  geom_point()+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme_bw()
+
+a2 <- ggplot(saz, aes(prec, abu))+
+  geom_point()+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme_bw()
+
+a3 <- ggplot(saz, aes(hum, abu))+
+  geom_point()+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme_bw()
+
+a4 <- ggplot(saz, aes(phot, abu))+
+  geom_point()+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme_bw()
+
+grid.arrange(a1, a2, a3, a4, nrow=2, top="abu")
+```
+
+## Richness
+
+```{r}
+ggplot(saz, aes(date, rich))+
+  geom_point()+
+  scale_x_date(date_labels = "%b-%y", date_breaks = "1 month")+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme(legend.position = "bottom")+
+  theme_bw()
+
+r1 <- ggplot(saz, aes(temp, rich))+
+  geom_point()+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme_bw()
+
+r2 <- ggplot(saz, aes(prec, rich))+
+  geom_point()+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme_bw()
+
+r3 <- ggplot(saz, aes(hum, rich))+
+  geom_point()+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme_bw()
+
+r4 <- ggplot(saz, aes(phot, rich))+
+  geom_point()+
+  stat_smooth(method = "loess", formula = "y ~ x")+
+  theme_bw()
+
+grid.arrange(r1, r2, r3, r4, nrow=2, top="rich")
+```
+
+# Distribution plot 
+
+```{r, warning=FALSE}
+Ord_plot(saz$abu)#nbinomial
+Ord_plot(saz$rich)#poisson
+distplot(saz$abu, type = "nb")
+distplot(saz$rich, type = "poisson")
+```
+
+# Generalized additive mixed model (GAMM)
+
+## Model selection (corARMA) in sequence > Date/Month/Year
+
+# Abundance
+
+## 1
+
+```{r message=FALSE, warning=FALSE}
+mod1 <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                   correlation = corARMA(form = ~ 1| date, p=1), family = negbin(3), data=saz)
+
+mod1b <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| month, p=1), family = negbin(2), data=saz) #smallest AIC
+mod1c <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1|  year, p=1), family = negbin(3), data=saz) 
+
+ICtab(mod1$lme, mod1b$lme, mod1c$lme, weights = TRUE, type = "AICc", nobs=79) 
+```
+
+## 2
+
+```{r 2, message=FALSE, warning=FALSE}
+mod2 <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                   correlation = corARMA(form = ~ 1| date, p=2, q=1), family = negbin(3), data=saz)
+
+mod2b <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| month, p=2, q=1), family = negbin(2), data=saz) #smallest AIC
+mod2c <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| year, p=2, q=1), family = negbin(2), data=saz)
+
+bbmle::ICtab(mod2b$lme, mod2c$lme, weights = TRUE, nobs=79)
+```
+
+## 3
+
+```{r message=FALSE, warning=FALSE}
+mod3 <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                   correlation = corARMA(form = ~ 1| date, p=2, q=2), family = negbin(3), data=saz) 
+mod3b <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| month, p=2, q=2), family = negbin(15), data=saz)
+mod3c <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| year, p=2, q=2), family = negbin(1), data=saz) #smallest AIC
+
+bbmle::ICtab(mod3$lme, mod3b$lme, mod3c$lme, weights = TRUE, nobs=79)
+```
+
+
+# Model analysis (abundance)
+
+```{r message=FALSE, warning=FALSE}
+bbmle::ICtab(mod1b$lme, mod2b$lme, mod3c$lme, weights = TRUE, nobs=79)
+
+anova(mod1b$gam) ##1b
+
+summary(mod1b$gam)
+```
+
+# Richness
+
+## 4
+
+```{r message=FALSE, warning=FALSE}
+mod4 <- mgcv::gamm (rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| date, p=1), family = Tweedie(p=1.2), data=saz)
+mod4b <- mgcv::gamm (rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                     correlation = corARMA(form = ~ 1|  month, p=1), family = Tweedie(p=1.1), data=saz) 
+mod4c <- mgcv::gamm (rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                     correlation = corARMA(form = ~ 1| year, p=1),  family = Tweedie(p=1.1), data=saz)#Smallest AIC
+
+bbmle::ICtab(mod4$lme, mod4b$lme, mod4c$lme, type = "AICc", weights = TRUE, nobs=79)
+```
+
+## 5
+
+```{r message=FALSE, warning=FALSE}
+mod5 <- mgcv::gamm(rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                   correlation = corARMA(form = ~ 1| date, p=2, q=1), family=Tweedie(p=1.2), data=saz)
+mod5b <- mgcv::gamm(rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| month, p=2, q=1), family=Tweedie(p=1.1), data=saz) 
+mod5c <- mgcv::gamm(rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| year, p=2, q=1), family = Tweedie(p=1.1), data=saz) #Smallest AIC
+
+bbmle::ICtab(mod5$lme, mod5b$lme, mod5c$lme, weights = TRUE, nobs=79)
+```
+
+## 6
+
+```{r message=FALSE, warning=FALSE}
+mod6 <- mgcv::gamm(rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                   correlation = corARMA(form = ~ 1| date, p=2, q=2), family = Tweedie(p=1.2), data=saz)
+mod6b <- mgcv::gamm(rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| month, p=2, q=2), family = Tweedie(p=1.4), data=saz) 
+mod6c <- mgcv::gamm(rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| year, p=2, q=2), family = Tweedie(p=1.3), data=saz) #Smallest AIC
+
+bbmle::ICtab(mod6$lme, mod6b$lme, mod6c$lme, weights = TRUE, nobs=79)
+```
+
+# Model analysis (richness)
+
+```{r}
+bbmle::ICtab(mod4c$lme, mod5c$lme, mod6c$lme, weights = TRUE, nobs=79)
+
+anova(mod4c$gam) ##4c
+
+summary(mod4c$gam)
+```
+
+# Comparing models with same fixed effects and other correlation structure --> REML
+
+## Abundance and Richness
+
+```{r}
+Abu1 <- mgcv::gam (abu ~ 1, data=saz, family = "nb")
+Rich1 <- mgcv::gam (abu ~ 1, data=saz, family = "poisson")
+```
+
+## Abundance best model
+
+```{r}
+Abu1b <- mgcv::gamm(abu ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                    correlation = corARMA(form = ~ 1| month, p=1), family = negbin(2), data=saz) 
+```
+
+## Richness best model
+
+```{r}
+Rich1b <- mgcv::gamm (rich ~ s(temp)+s(prec)+s(hum)+s(phot), 
+                      correlation = corARMA(form = ~ 1| year, p=1),  family = poisson, data=saz) #family changed to poisson
+```
+
+## Comparing
+
+```{r}
+bbmle::ICtab(Rich1, Rich1b$lme, weights = TRUE, nobs=79)
+
+bbmle::ICtab(Abu1, Abu1b$lme, weights = TRUE, nobs=79)
+```
+
+# Summary results of GAMM to abundance and richness and check residuals of models
+
+# Abundance
+
+```{r}
+summary(Abu1b$gam)
+Abu1b$gam %>% 
+  draw(ci_col = "purple",
+       ci_alpha = 0.1)&theme_bw()&
+geom_line(size = 1.1, color = "purple")&
+  theme(panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())
+par(mfrow=c(1,1))
+acf(residuals(Abu1b$gam))
+appraise(Abu1b$gam)& #gam check
+theme_bw()
+```
+
+## Checking overdispersion
+
+```{r}
+e1 <- resid(Abu1b, type="pearson")
+overdispersion_abu <-sum(e1^2)/Abu1b$gam$df.residual
+overdispersion_abu #no problem with overdispersion
+#result = 0 without overdispersion
+
+nobs.gam <- function(object) length(object$y) #create nobs for gam
+nobs.gam(Abu1b$gam) 
+broom::glance(Abu1b$gam)
+
+simulationOutput1 <-DHARMa::simulateResiduals(Abu1b$gam)
+DHARMa::testDispersion(simulationOutput1) #no problem with overdispersion
+```
+
+# Richness
+
+```{r}
+summary(Rich1b$gam) 
+Rich1b$gam %>% 
+  draw(ci_col = "cyan",
+       ci_alpha = 0.2)&theme_bw()&
+  geom_line(size = 1.1, color ="darkcyan")&
+  theme(panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())
+ par(mfrow=c(1,1))
+acf(residuals(Rich1b$gam))
+appraise(Rich1b$gam)& #gam check
+theme_bw()
+```
+
+## Checking overdispersion
+
+```{r}
+e2 <- resid(Rich1b, type="pearson")
+overdispersion_ric <- sum(e2^2)/Rich1b$gam$df.residual
+overdispersion_ric # 0 = no problem with overdispersion
+
+nobs.gam(Rich1b$gam) 
+broom::glance(Rich1b$gam)
+
+simulationOutput2 <-DHARMa::simulateResiduals(Rich1b$gam)
+DHARMa::testDispersion(simulationOutput2) #no problem with overdispersion
+```
+
+# Temporal beta diversity analysis
+
+# Importing data
+
+```{r}
+sp_compos <- read.table("spe_turn.txt", h=TRUE)
+head(sp_compos)
+```
+
+# Filtering and organizing data
+
+```{r}
+sp_compos_mes <- sp_compos[,c(1,2, 4:31)]
+head(sp_compos_mes)
+summary(sp_compos_mes)
+
+spi_g <- sp_compos_mes %>% 
+  gather(key="Species",value="count", A_sp:Ttyp)
+head(spi_g)
+
+aggdat <- aggregate(count ~ Species * month*year, 
+                    data = spi_g, 
+                    FUN = mean)
+head(aggdat)
+```
+
+# Performing turnover inside each year
+
+```{r}
+turntotal <- turnover(df = aggdat,
+                      time.var = "month",
+                      species.var = "Species",
+                      abundance.var = "count",
+                      replicate.var = "year",
+                      metric = "total")
+turntotal %>%
+  group_by(year)%>%
+  summarise(avg = mean(total))
+```
+
+# Running the turnover code
+
+```{r}
+KNZ_turnover <- turnover(df = aggdat,  
+                         time.var = "month",  
+                         species.var = "Species", 
+                         abundance.var = "count", 
+                         replicate.var = "year")
+
+turbndisap <- turnover(df = aggdat,
+                       time.var = "month",
+                       species.var = "Species",
+                       abundance.var = "count",
+                       replicate.var = "year",
+                       metric = "disappearance")
+
+turbnap <- turnover(df = aggdat,
+                       time.var = "month",
+                       species.var = "Species",
+                       abundance.var = "count",
+                       replicate.var = "year",
+                       metric = "appearance")
+```
+
+# Formatting a compiled data frame
+
+```{r}
+KNZ_turnover$metric<-"total"
+names(KNZ_turnover)[1]="turnover"
+
+turbnap$metric<-"appearance"
+names(turbnap)[1]="turnover"
+
+turbndisap$metric<-"disappearance"
+names(turbndisap)[1]="turnover"
+
+KNZ_allturnover<-rbind(KNZ_turnover, turbnap, turbndisap)
+```
+
+# Total Turnover, appearance, and disappearance of species
+
+```{r}
+breaks_fun <- seq(1, 12, 1) #breaks = months
+
+
+ggplot(KNZ_allturnover, aes(x=month, y=turnover, color = metric)) + 
+  geom_line(size = 2.2) + 
+  facet_wrap(~year) + 
+  theme_bw() + 
+  scale_color_manual(values = c("total" = "#009E73", "appearance" = "#e79f00", "disappearance" = "#CC79A7"))+
+  scale_x_continuous(breaks = breaks_fun, limits = c(1, NA))+ theme(legend.position="bottom")+
+  theme(panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())+
+  ylab("Turnover")+
+  xlab("Month")
+```
+
+# Rank shift throughout years
+
+```{r}
+KNZ_rankshift <- rank_shift(df=aggdat,
+                            time.var = "month",
+                            species.var = "Species",
+                            abundance.var = "count", 
+                            replicate.var = "year")
+KNZ_rankshift
+```
+
+# Importing rank shift data to plot
+
+```{r}
+KNZ_rankshift <- read.table("rankshift_to_plot.txt", header = TRUE)
+```
+
+# Plotting mean rank shift (MRS)
+
+```{r}
+breaks_1 <- seq(1, 32, 2) #ID = months-year
+
+ggplot(KNZ_rankshift, aes(ID, MRS)) + 
+  geom_line(size = 2.2, col = "darkcyan") +
+  scale_x_continuous(breaks = breaks_1)+
+  theme_bw()+
+  theme(panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())+
+  ylab("Mean rank shift")+
+  xlab("Month-Year")
+```
+
+# Calculating higher and lower than average values
+
+## mean
+
+```{r}
+mean_year_pair <- mean(KNZ_rankshift$MRS)
+```
+
+## higher than mean
+
+```{r}
+KNZ_rankshift %>%
+  filter(MRS > mean_year_pair)
+```
+
+## lower than mean
+
+```{r}
+KNZ_rankshift %>%
+  filter(MRS < mean_year_pair)
+```
+
+## mean per year
+
+```{r}
+KNZ_rankshift %>%
+  group_by(year)%>%
+  summarise(avg = mean(MRS))
+```
+
+# Temporal variation of the species composition among years 
+
+# Model-based approach to the analysis of multivariate abundance data in ecology
+
+## mvabund
+
+```{r}
+dd <- mvabund(sp_compos[,-c(1:3)])
+yeara <- sp_compos$year
+yeara <- as.factor(yeara)
+dev.new()
+mvabund::meanvar.plot(dd~yeara)#relationship between mean and variance
+```
+
+```{r message=TRUE, warning=TRUE}
+dev.new()
+plot(dd~yeara)#12 species most abundant
+```
+
+# Performing analysis
+
+```{r}
+model_compos <- manyglm(dd~yeara)
+plot(model_compos) #diagnosis plot = OK
+s_manyglm <-summary.manyglm(model_compos, show.time=TRUE, cor.type = "shrink")#difference among years
+s_manyglm$statistic #statistic of the test
+anov1 <-anova(model_compos, pairwise.comp = ~yeara, nBoot = 199)#there is difference between year 2014 vs. all of years, and year 2015 vs. 2017
+anov1
+```
+
+# Posthoc test
+
+```{r}
+aa <- anova(model_compos, p.uni = "adjusted", pairwise.comp = ~yeara)
+```
+
+# Most representative species for beta diversity among years
+
+```{r}
+print(aa$uni.p) #L. fuscus = p 0.076
+#R. diptycha = p 0.023
+```
+
+# Beta diversity among years
+
+```{r}
+b_years <- cord(model_compos)
+plot(b_years,biplot = TRUE)
+
+time <- data.frame(b_years$scores)
+```
+
+# Plotting beta diversity separated by years 
+
+```{r}
+ggplot(time,aes(Factor1, Factor2))+
+  geom_encircle(aes(group=yeara, colour = yeara), s_shape=1, expand=0, size = 2)+
+  geom_point(aes(color = yeara, size = 1))+
+  facet_wrap(yeara)+
+  theme_bw(base_size = 14)+
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major = element_blank())
+```
+
+# Plotting beta diversity with years overlapping  
+
+```{r}
+ggplot(time,aes(Factor1, Factor2))+
+  geom_encircle(aes(group=yeara, colour = yeara), s_shape=1, expand=0, size = 2)+
+  geom_point(aes(color = yeara, size = 1))+
+  theme_bw(base_size = 14)+
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major = element_blank())
+#there seems to be a difference between the years 2014 and 2016, but, don't exists difference in composition among years (2014, 15, 16, 17)
+```
+
+# Performing plot with the abundance of each species over the years 
+
+```{r}
+sp_compos$date <- as.Date(sp_compos$date, "%d/%m/%Y")
+head(sp_compos)
+spi_g <- sp_compos %>% 
+  gather(key="Species",value="count", A_sp:Ttyp)
+spi_g$Species <- as.factor(spi_g$Species)
+head(spi_g)
+str(spi_g)
+
+ggplot(spi_g, aes(x = date, y = log1p(count))) +
+  geom_line(aes(y=log(count), colour=Species), size=2)+
+  scale_x_date(date_breaks = "1 month", 
+               labels = function(x) if_else(is.na(lag(x)) | !year(lag(x)) == year(x), 
+                                            paste(month(x, label = TRUE), "\n", year(x)), 
+                                            paste(month(x, label = TRUE))))+
+  facet_grid(Species~.)+
+  theme_bw()+
+  theme(panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank())+
+  theme(strip.text.y = element_text(family = "sans", face = "italic", 
+                                    size = 10, angle = 360), legend.position = "none")
+```
+
+# Taxonomic and Phylogenetic diversity analysis 
+
+# Importing tree
+
+```{r}
+tree <- readNexus("tree_pibic.nex")
+str(tree$tree_5195)
+tree <-tree$tree_5195
+plot(tree); axisPhylo()
+```
+
+# Importing composition matrix
+
+```{r, warning=FALSE}
+comp3d <- read.table("spe_comp_inext3d.txt", h = TRUE)
+comp3dt <-t(comp3d) #transpose
+head(comp3d)
+head(comp3dt)
+length(comp3d) #samples length
+str(comp3d)
+str(comp3dt)
+```
+
+# Calculating the number of individuals 
+
+```{r, warning=FALSE}
+colSums(comp3d) #individuals by species
+colSums(comp3dt) #individual by sample (month)
+max(colSums(comp3d)) #500
+max(colSums(comp3dt)) #181
+plot(radfit(colSums(comp3d))) #Relative abundance rank
+```
+
+# Plot using iNEXT for individual-based abundance data
+
+```{r}
+inext_abu <- colSums(comp3d) #number of individuals by species
+inext_abu_s <- colSums(comp3dt) #number of individuals by samples
+
+abund <- iNEXT(inext_abu, q = c(0,1,2), datatype = "abundance", endpoint = 2800, se = TRUE) #2162 individuals
+
+```
+
+# Individual based rarefaction curve
+
+```{r}
+#plot
+ggiNEXT(abund, type = 1, color.var = "Order.q")+
+  scale_y_continuous(breaks = seq(0, 30, by = 2))+
+  scale_x_continuous(breaks = seq(0, 3000, by = 250))+
+  theme_bw()#+
+  #theme(legend.position = "none")
+```
+
+# Sample coverage (completeness) using abundance ggiNEXT(output, type=2)
+
+```{r}
+ggiNEXT(abund, type = 2, color.var = "Order.q")+
+  scale_x_continuous(breaks = seq(0, 3000, by = 250))+
+  theme_bw()+
+  theme(legend.position = "none")+
+theme(panel.grid.major = element_blank(),
+panel.grid.minor = element_blank())
+```
+
+# Sample-based rarefaction (indicence frequency)
+
+```{r}
+sp_new <-sp_compos[,c(4:31)]
+sp_new[sp_new > 0] <- 1 #create incidence freq from abundance matrix
+sp_new <-rowSums(t(sp_new)) #incidence of species by samples
+sp_new <-as.matrix(sp_new)
+samples <- 79 #total samples
+sp_new <- rbind(samples, sp_new)
+head(sp_new)
+
+sample_based <- iNEXT(sp_new, q=c(0,1,2), datatype="incidence_freq")
+
+ggiNEXT(sample_based, type = 1, color.var = "Order.q")+
+  theme_bw()+
+  theme(legend.position = "none")+
+  scale_y_continuous(breaks = seq(0, 30, by = 2))+
+  scale_x_continuous(breaks = seq(0, 400, by = 20))
+```
+
+# Interpolation and Extrapolation using Hill numbers for temporal taxonomic diversity throughout years
+
+```{r}
+Cmax <- apply(comp3dt, 2, function(x) iNEXT.3D:::Coverage(x, 'abundance', 2*sum(x))) %>% min %>% round(., 4)
+Cmin <- apply(comp3dt, 2, function(x) iNEXT.3D:::Coverage(x, 'abundance', sum(x))) %>% min %>% round(., 4)
+```
+
+# Taxonomic diversity
+
+# Plotting Figure - Taxonomic diversity
+
+```{r}
+TD_est <- estimate3D(data = comp3dt, diversity = 'TD', q = c(0, 1, 2), datatype = 'abundance', base = 'coverage', 
+                     level = c(Cmin, Cmax), nboot = 0)
+TD_obs <- ObsAsy3D(data = comp3dt, diversity = 'TD', q = c(0, 1, 2), datatype = 'abundance', nboot = 0, method = 'Observed')
+TD_asy <- ObsAsy3D(data = comp3dt, diversity = 'TD', q = c(0, 1, 2), datatype = 'abundance', nboot = 0, method = 'Asymptotic')
+
+
+out_TD <- rbind(TD_est %>% select(Assemblage, Order.q, qTD, SC), 
+                TD_obs %>% select(Assemblage, Order.q, qTD) %>% mutate(SC = 'Observed') , 
+                TD_asy %>% select(Assemblage, Order.q, qTD) %>% mutate(SC = 'Asymptotic'))
+
+colnames(out_TD)[3] <-"qD"
+head(out_TD)
+```
+
+# Plot Figure
+
+```{r, warning=FALSE}
+fig_1_or_3(out_TD, y_label = 'Taxonomic diversity')
+```
+
+# Figure - Taxonomic diversity with confidence interval
+
+```{r}
+TD_est_CI <- estimate3D(data = comp3dt, diversity = 'TD', q = c(0, 1, 2), datatype = 'abundance', base = 'coverage', 
+                        level = c(Cmin, Cmax), nboot = 100)
+TD_obs_CI <- ObsAsy3D(data = comp3dt, diversity = 'TD', q = c(0, 1, 2), datatype = 'abundance', nboot = 100, method = 'Observed')
+TD_asy_CI <- ObsAsy3D(data = comp3dt, diversity = 'TD', q = c(0, 1, 2), datatype = 'abundance', nboot = 100, method = 'Asymptotic')
+
+
+out_TD_CI <- rbind(TD_est_CI %>% select(Assemblage, Order.q, qTD, qTD.LCL, qTD.UCL, SC), 
+                   TD_obs_CI %>% select(Assemblage, Order.q, qTD, qTD.LCL, qTD.UCL) %>% mutate(SC = 'Observed') , 
+                   TD_asy_CI %>% select(Assemblage, Order.q, qTD, qTD.LCL, qTD.UCL) %>% mutate(SC = 'Asymptotic'))
+```
+
+# Plot Figure with confidence interval
+
+```{r, warning=FALSE}
+fig_1_or_3_CI(out_TD_CI, y_label = 'Taxonomic diversity')
+```
+
+# Interpolation and Extrapolation using Hill numbers for temporal phylogenetic diversity throughout years
+
+# Phylogenetic diversity
+
+# Plotting Figure - Phylogenetic diversity
+
+```{r message=FALSE, warning=FALSE}
+PD_est <- estimate3D(data = comp3dt, diversity = 'PD', q = c(0, 1, 2), datatype = 'abundance', base = 'coverage',
+                     level = c(Cmin, Cmax), nboot = 0, PDtree = tree, PDreftime = 1)
+PD_obs <- ObsAsy3D(data = comp3dt, diversity = 'PD', q = c(0, 1, 2), datatype = 'abundance', nboot = 100, method = 'Observed', PDtree = tree)
+PD_asy <- ObsAsy3D(data = comp3dt, diversity = 'PD', q = c(0, 1, 2), datatype = 'abundance', nboot = 100, method = 'Asymptotic', PDtree = tree)
+
+
+out_PD <- rbind(PD_est %>% select(Assemblage, Order.q, qPD, SC), 
+                PD_obs %>% select(Assemblage, Order.q, qPD) %>% mutate(SC = 'Observed') , 
+                PD_asy %>% select(Assemblage, Order.q, qPD) %>% mutate(SC = 'Asymptotic'))
+```
+
+# Plot
+
+```{r message=FALSE, warning=FALSE}
+fig_1_or_3(out_PD, y_label = 'Phylogenetic diversity')
+```
+
+# Figure - Phylogenetic diversity with confidence interval
+
+```{r message=FALSE, warning=FALSE}
+PD_est_CI <- estimate3D(data = comp3dt, diversity = 'PD', q = c(0, 1, 2), datatype = 'abundance', base = 'coverage', 
+                        level = c(Cmin, Cmax), nboot = 100,PDreftime = 1, PDtree = tree)
+PD_obs_CI <- ObsAsy3D(data = comp3dt, diversity = 'PD', q = c(0, 1, 2), datatype = 'abundance', nboot = 100, method = 'Observed', PDtree = tree)
+PD_asy_CI <- ObsAsy3D(data = comp3dt, diversity = 'PD', q = c(0, 1, 2), datatype = 'abundance', nboot = 100, method = 'Asymptotic', PDtree = tree)
+
+
+out_PD_CI <- rbind(PD_est_CI %>% select(Assemblage, Order.q, qPD, qPD.LCL, qPD.UCL, SC),
+                   PD_obs_CI %>% select(Assemblage, Order.q, qPD, qPD.LCL, qPD.UCL) %>% mutate(SC = 'Observed'),
+                   PD_asy_CI %>% select(Assemblage, Order.q, qPD, qPD.LCL, qPD.UCL) %>% mutate(SC = 'Asymptotic'))
+```
+
+# Plot
+
+```{r message=FALSE, warning=FALSE}
+fig_1_or_3_CI_PD(out_PD_CI, y_label = 'Phylogenetic diversity')
+```

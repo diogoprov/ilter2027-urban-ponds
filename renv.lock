@@ -919,6 +919,29 @@
       "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
       "Repository": "CRAN"
     },
+    "assertthat": {
+      "Package": "assertthat",
+      "Version": "0.2.1",
+      "Source": "Repository",
+      "Title": "Easy Pre and Post Assertions",
+      "Authors@R": "person(\"Hadley\", \"Wickham\", , \"hadley@rstudio.com\", c(\"aut\", \"cre\"))",
+      "Description": "An extension to stopifnot() that makes it easy to declare  the pre and post conditions that you code should satisfy, while also  producing friendly error messages so that your users know what's gone wrong.",
+      "License": "GPL-3",
+      "Imports": [
+        "tools"
+      ],
+      "Suggests": [
+        "testthat",
+        "covr"
+      ],
+      "RoxygenNote": "6.0.1",
+      "Collate": "'assert-that.r' 'on-failure.r' 'assertions-file.r' 'assertions-scalar.R' 'assertions.r' 'base.r' 'base-comparison.r' 'base-is.r' 'base-logical.r' 'base-misc.r' 'utils.r' 'validate-that.R'",
+      "NeedsCompilation": "no",
+      "Author": "Hadley Wickham [aut, cre]",
+      "Maintainer": "Hadley Wickham <hadley@rstudio.com>",
+      "Repository": "CRAN",
+      "Encoding": "UTF-8"
+    },
     "backports": {
       "Package": "backports",
       "Version": "1.5.1",
@@ -1644,48 +1667,6 @@
       "Maintainer": "Michel Lang <michellang@gmail.com>",
       "Repository": "CRAN"
     },
-    "chirps": {
-      "Package": "chirps",
-      "Version": "2.0.0",
-      "Source": "Repository",
-      "Type": "Package",
-      "Title": "Access Climate Hazards Center Datasets",
-      "Authors@R": "c( person(\"Kauê\", \"de Sousa\", , \"desousa.kaue@gmail.com\", role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0002-7571-7845\")), person(\"Adam H.\", \"Sparks\", role = \"aut\", comment = c(ORCID = \"0000-0002-0061-8359\")), person(\"Aniruddha\", \"Ghosh\", role = \"aut\", comment = c(ORCID = \"0000-0003-3667-8019\")), person(\"Pete\", \"Peterson\", role = \"ctb\", comment = \"API Client implementation\"), person(\"William\", \"Ashmall\", role = \"ctb\", comment = \"API Client implementation\"), person(\"Jacob\", \"van Etten\", role = \"ths\", comment = c(ORCID = \"0000-0001-7554-2558\")), person(\"Svein Ø.\", \"Solberg\", role = \"ths\", comment = c(ORCID = \"0000-0002-4491-4483\")), person(\"Emanuele\", \"Cordano\", role=\"aut\",comment=c(ORCID=\"0000-0002-3508-5898\")) )",
-      "Description": "Provides access to Climate Hazards Center (CHC) datasets  including CHIRPS v3, CHIRPS v2, CHIRTS-daily and CHIRTS-ERA5, read  directly from the CHC server. 'CHIRPS' is a quasi-global (60°S to 60°N  for v3) high-resolution (0.05 arc-degrees) rainfall data set, which incorporates satellite imagery and in-situ station data to create gridded rainfall time series for trend analysis and seasonal drought monitoring. 'CHIRTS' is a quasi-global (60°S to 70°N), high-resolution data set of daily maximum and minimum temperatures. Data are returned as rasters or as time series for points and polygons, ready for  climate indices with the 'climatrends' package. For more details on CHC datasets please visit their official home page  <https://www.chc.ucsb.edu/data>.",
-      "License": "MIT + file LICENSE",
-      "URL": "https://docs.ropensci.org/chirps/",
-      "BugReports": "https://github.com/ropensci/chirps/issues",
-      "Depends": [
-        "methods",
-        "R (>= 3.5.0)"
-      ],
-      "Imports": [
-        "httr",
-        "jsonlite",
-        "sf",
-        "stats",
-        "terra (>= 1.7-0)",
-        "utils"
-      ],
-      "Suggests": [
-        "climatrends",
-        "curl",
-        "knitr",
-        "markdown",
-        "rmarkdown",
-        "testthat (>= 3.2.0)"
-      ],
-      "VignetteBuilder": "knitr",
-      "Config/testthat/edition": "3",
-      "Encoding": "UTF-8",
-      "LazyData": "true",
-      "Language": "en-GB",
-      "RoxygenNote": "7.3.2",
-      "NeedsCompilation": "no",
-      "Author": "Kauê de Sousa [aut, cre] (ORCID: <https://orcid.org/0000-0002-7571-7845>), Adam H. Sparks [aut] (ORCID: <https://orcid.org/0000-0002-0061-8359>), Aniruddha Ghosh [aut] (ORCID: <https://orcid.org/0000-0003-3667-8019>), Pete Peterson [ctb] (API Client implementation), William Ashmall [ctb] (API Client implementation), Jacob van Etten [ths] (ORCID: <https://orcid.org/0000-0001-7554-2558>), Svein Ø. Solberg [ths] (ORCID: <https://orcid.org/0000-0002-4491-4483>), Emanuele Cordano [aut] (ORCID: <https://orcid.org/0000-0002-3508-5898>)",
-      "Maintainer": "Kauê de Sousa <desousa.kaue@gmail.com>",
-      "Repository": "CRAN"
-    },
     "class": {
       "Package": "class",
       "Version": "7.3-24",
@@ -1958,6 +1939,46 @@
       "URL": "https://gitlab.com/luke-tierney/codetools",
       "License": "GPL",
       "NeedsCompilation": "no",
+      "Repository": "CRAN"
+    },
+    "codyn": {
+      "Package": "codyn",
+      "Version": "2.0.6",
+      "Source": "Repository",
+      "Title": "Community Dynamics Metrics",
+      "Authors@R": "c(person(\"Lauren\", \"Hallett\", email=\"lauren.m.hallett@gmail.com\", role=c(\"aut\"), comment=c(ORCID = \"0000-0002-0718-0257\")), person(\"Meghan L.\", \"Avolio\", email=\"meghan.avolio@jhu.edu\", role=c(\"aut\"), comment=c(ORCID = \"0000-0002-2649-9159\")), person(\"Ian T.\", \"Carroll\", email=\"carroll.ian@gmail.com\", role=c(\"aut\"), comment=c(ORCID = \"0000-0002-3616-810X\")), person(\"Sydney K.\", \"Jones\", email=\"syd@sevilleta.unm.edu\", role=c(\"aut\")), person(\"A. Andrew M.\", \"MacDonald\", email=\"a.a.m.macdonald@gmail.com\", role=c(\"aut\"), comment=c(ORCID = \"0000-0003-1162-169X\")), person(\"Dan F. B.\", \"Flynn\", email=\"flynn@fas.harvard.edu\", role=c(\"aut\"), comment=c(ORCID = \"0000-0002-2978-5257\")), person(\"Peter\", \"Slaughter\", email=\"slaughter@nceas.ucsb.edu\", role=c(\"aut\"), comment=c(ORCID = \"0000-0002-2192-403X\")), person(\"Julie\", \"Ripplinger\", email=\"julie.ripplinger@asu.edu\", role=c(\"aut\"), comment=c(ORCID = \"0000-0002-2771-6637\")), person(\"Scott L.\", \"Collins\", email=\"scollins@sevilleta.unm.edu\", role=c(\"aut\"), comment=c(ORCID = \"0000-0002-0193-2892\")), person(\"Corinna\", \"Gries\", email=\"cgries@wisc.edu\", role=c(\"aut\"), comment=c(ORCID = \"0000-0002-9091-6543\")), person(\"Matthew B.\", \"Jones\", email=\"jones@nceas.ucsb.edu\", role=c(\"aut\", \"cre\"), comment=c(ORCID = \"0000-0003-0077-4738\")))",
+      "Date": "2026-09-17",
+      "Description": "Univariate and multivariate temporal and spatial diversity indices,  rank abundance curves, and community stability measures. The functions  implement measures that are either explicitly temporal and include the  option to calculate them over multiple replicates, or spatial and include  the option to calculate them over multiple time points. Functions fall into  five categories: static diversity indices, temporal diversity indices,  spatial diversity indices, rank abundance curves, and community stability  measures. The diversity indices are temporal and spatial analogs to  traditional diversity indices. Specifically, the package includes functions  to calculate community richness, evenness and diversity at a given point in  space and time. In addition, it contains functions to calculate species  turnover, mean rank shifts, and lags in community similarity between two  time points. Details of the methods are available in Hallett et al. (2016) <doi:10.1111/2041-210X.12569> and Avolio  et al. (2019) <doi:10.1002/ecs2.2881>.",
+      "Depends": [
+        "R (>= 3.2.0)"
+      ],
+      "Imports": [
+        "assertthat",
+        "stats",
+        "permute",
+        "vegan"
+      ],
+      "Suggests": [
+        "testthat",
+        "knitr",
+        "ggplot2",
+        "pillar",
+        "reshape2",
+        "devtools",
+        "dplyr",
+        "rmarkdown",
+        "spelling"
+      ],
+      "Encoding": "UTF-8",
+      "License": "Apache License (== 2.0)",
+      "URL": "https://github.com/NCEAS/codyn/",
+      "BugReports": "https://github.com/NCEAS/codyn/issues",
+      "LazyData": "true",
+      "VignetteBuilder": "knitr",
+      "Config/roxygen2/version": "8.1.0",
+      "NeedsCompilation": "no",
+      "Author": "Lauren Hallett [aut] (ORCID: <https://orcid.org/0000-0002-0718-0257>), Meghan L. Avolio [aut] (ORCID: <https://orcid.org/0000-0002-2649-9159>), Ian T. Carroll [aut] (ORCID: <https://orcid.org/0000-0002-3616-810X>), Sydney K. Jones [aut], A. Andrew M. MacDonald [aut] (ORCID: <https://orcid.org/0000-0003-1162-169X>), Dan F. B. Flynn [aut] (ORCID: <https://orcid.org/0000-0002-2978-5257>), Peter Slaughter [aut] (ORCID: <https://orcid.org/0000-0002-2192-403X>), Julie Ripplinger [aut] (ORCID: <https://orcid.org/0000-0002-2771-6637>), Scott L. Collins [aut] (ORCID: <https://orcid.org/0000-0002-0193-2892>), Corinna Gries [aut] (ORCID: <https://orcid.org/0000-0002-9091-6543>), Matthew B. Jones [aut, cre] (ORCID: <https://orcid.org/0000-0003-0077-4738>)",
+      "Maintainer": "Matthew B. Jones <jones@nceas.ucsb.edu>",
       "Repository": "CRAN"
     },
     "commonmark": {

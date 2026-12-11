@@ -1,0 +1,175 @@
+---
+title: Temporal dynamics of species richness and composition in a peri-urban tropical
+  frog community in central Brazil
+author: 'Marcos R. Severgnini, Mônica M. de Oliveira, Luciana M. Valério, Diogo B.
+  Provete '
+date: "2024-06-07"
+output:
+  html_document: 
+    toc: yes
+---
+
+```{r}
+R.Version()$version.string;R.Version()$platform
+```
+
+# Additional  exploratory analysis
+
+# Loadings packages 
+
+```{r message=FALSE, warning=FALSE}
+library(stats)
+library(vegan)
+library(fields)
+library(reshape)
+library(iNEXT)
+library(ggplot2)
+```
+
+## Packages and versions
+
+```{r}
+installed.packages()[names(sessionInfo()$otherPkgs), "Version"]
+```
+
+# Importing data
+
+```{r, warning=FALSE}
+comp_bypond <-read.table("comp_by_pond.txt", header = T)
+head(comp_bypond)
+
+
+pond_xy <- read.table("siste_loc.txt", header = T)
+head(pond_xy)
+```
+
+# Distance matrix
+
+```{r, warning=FALSE}
+Dist.km <- as.dist(rdist.earth(pond_xy, miles=F)) 
+dim(as.matrix(Dist.km))
+max(Dist.km)
+min(Dist.km)
+mean(Dist.km)
+```
+
+# Standarization
+
+```{r, warning=FALSE}
+comp.pad <- decostand(t(comp_bypond), "hellinger")
+## Dissimilarity
+dissimil.ponds <- vegdist(comp.pad, "bray")
+dim(as.matrix(dissimil.ponds))
+mean(dissimil.ponds) #31% of dissimilarity among ponds
+```
+
+# Mantel
+
+```{r, warning=FALSE}
+# Space vs. Species composition
+dist_compos <- 1-dissimil.ponds #D=1-S
+mantel(Dist.km, dist_compos) 
+```
+
+# Plot
+
+```{r, warning=FALSE}
+plot(Dist.km, dist_compos, xlab="Geographic distance (Km)", ylab="Similarity (Bray-Curtis)",
+pch = 20, col = "purple", cex = 3)
+z <- lm(dist_compos~Dist.km)
+abline(z, col = "red", lty = 1)
+lines(lowess(Dist.km, dist_compos), col="black", lty=2)
+```
+
+
+# Sample-coverage for each sampling site (A-E ponds)
+
+```{r, warning=FALSE}
+## Calculating the number of individuals 
+colSums(comp_bypond) #individuals by ponds
+max(colSums(comp_bypond)) #787
+```
+
+# Plot using iNEXT for individual-based abundance data
+
+```{r, warning=FALSE}
+inext_compbyponds <- iNEXT(comp_bypond, q = 0, datatype = "abundance", endpoint = 1400)
+```
+
+# individual based rarefaction curve
+
+```{r, warning=FALSE}
+ggiNEXT(inext_compbyponds, type = 1, color.var = "Assemblage")+
+  geom_vline(xintercept = 192, lty = 2)+
+  scale_y_continuous(breaks = seq(0, 50, by = 2))+
+  scale_x_continuous(breaks = seq(0, 1400, by = 250))+
+  theme_bw()
+```
+
+# Sample coverage (completeness) using abundance ggiNEXT(output, type=2)
+
+```{r, warning=FALSE}
+ggiNEXT(inext_compbyponds, type = 2, color.var = "Assemblage")+
+  scale_y_continuous(breaks = seq(0, 50, by = 2))+
+  scale_x_continuous(breaks = seq(0, 1400, by = 250))+
+  theme_bw()
+```
+
+# Coverage-based (type = 3)
+
+```{r, warning=FALSE}
+ggiNEXT(inext_compbyponds, type = 3, color.var = "Assemblage")+
+  geom_vline(xintercept = 0.968, lty = 2)+
+  scale_y_continuous(breaks = seq(0, 50, by = 2))+
+  scale_x_continuous(breaks = seq(0, 1, by = 0.10))+
+  theme_bw()
+```
+
+# Rarefaction by samples (years)
+
+```{r, warning=FALSE}
+comp_year <-read.table("spe_year.txt", header = T)
+comp_y <-comp_year[-1,]
+comp_y[comp_y > 0] <- 1 #create incidence freq from abundance matrix
+comp_yr <- rbind(comp_year[1,], comp_y)
+
+#
+
+list_rarefaction <- list(y2014 = comp_yr[1:29, 1],
+                          y2015 = comp_yr[1:29, 2],
+                          y2016 = comp_yr[1:29, 3],
+                          y2017 = comp_yr[1:29, 4])
+```
+
+# Plot
+
+```{r, warning=FALSE}
+samples_rar <- iNEXT(list_rarefaction, q = 0, 
+                                datatype = "incidence_freq")
+```
+
+```{r, warning=FALSE}
+ggiNEXT(samples_rar, type = 1, color.var = "Assemblage")+
+  geom_vline(xintercept = 11, lty = 2)+
+  scale_y_continuous(breaks = seq(0, 80, by = 10))+
+  scale_x_continuous(breaks = seq(0, 60, by = 10))+
+  theme_bw()
+```
+
+# Coverage across years
+
+```{r, warning=FALSE}
+cover_years <- comp_year[-1,]
+
+inext_covr_yr <- iNEXT(cover_years, q = 0, datatype = "abundance", endpoint = 700)
+```
+
+## Plot coverage-based (type = 3) across years
+
+```{r, warning=FALSE}
+ggiNEXT(inext_covr_yr, type = 3, color.var = "Assemblage")+
+  geom_vline(xintercept = .99, lty = 2)+
+  scale_y_continuous(breaks = seq(0, 50, by = 10))+
+  scale_x_continuous(breaks = seq(0, 1, by = 0.1))+
+  theme_bw()
+```

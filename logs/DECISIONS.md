@@ -66,3 +66,10 @@
 - Season rain (Sep to last survey month, mean of 20 ponds): 2018-19 z = +0.4; 2021-22 z = −0.8; 2023-24 z = −2.1 (lowest of 1991–2020). Same direction as NASA POWER (z −2.3 for 2023-24). Temperature and RH stay on NASA POWER (MERRA-2, one cell).
 - Within-season CV of pond rainfall is 2–3%, so pond-level rain change is mostly cell-boundary noise: rho(D, |rain change|) = 0.13, −0.41, 0.12 (all p > 0.18); GLMM slope 0.07 [−0.69, 0.86]. Kept in the screen but not interpretable as a driver.
 - Driver screen unchanged otherwise (6 models, R-hat ≤ 1.01, bulk ESS ≥ 787, 0 divergences; PPCs adequate, observed second mode at 12–15 unique occurrences slightly smoothed).
+
+## 2026-12-11 16:27 America/Campo_Grande — species synchrony from the São Vicente 2014–2017 series, not from our three seasons
+
+- Our pond data cannot support synchrony or stability metrics (codyn, estar): counts exist for two seasons only, and season, observer, and protocol are confounded, so any shared change would reflect protocol. estar was also ruled out for now: no post-2023-24 season (no recovery), no control series.
+- Used instead the monthly constant-protocol series of Severgnini et al. (2024; FigShare 10.6084/m9.figshare.24470161.v2), 5 peri-urban ponds ~0.4 km from P17_cg, Aug 2014 – Aug 2017, spanning the 2015-16 El Niño. It is a reference series, not a test of change in our ponds.
+- Month = unit (nights summed; each pond surveyed once a month over 2–3 nights). Ponds are pooled because pond × night is not in the public data, so spatial (metacommunity) synchrony is not possible.
+- Synchrony reported on raw counts and on deseasonalized log(x+1) anomalies, because phenology alone makes species synchronous. Species recorded in < 6 months excluded (16 of 28 kept, 97% of individuals). Null: independent cyclic shifts (codyn's), 9999 permutations. codyn::synchrony drops values ≤ 0, so anomaly-scale metrics use the same formulas coded in the script, verified against codyn on the raw scale (differences < 1e-14).

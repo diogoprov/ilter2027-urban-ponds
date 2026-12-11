@@ -40,6 +40,8 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
 10. `analysis/10_model_drivers.R` – one GLMM per pond covariate (urban, heat, area, vegetation, fish, rain change);
     species gains/losses vs body size (~10 min).
 11. `analysis/11_figures.R` – poster figures fig1–fig8.
+12. `analysis/12_synchrony_saovicente.R` – species synchrony (variance ratio, Loreau, Gross; codyn) and community
+    stability in the São Vicente monthly series 2014–2017 (Severgnini et al. 2024), raw and deseasonalized; writes fig9.
 
 Run logs are in `logs/runs/`. Packages are pinned with `renv` (`renv.lock`; run `renv::restore()`);
 ecopart and cmdstanr come from GitHub/Stan repositories. The project is a git repository (no remote).
@@ -99,7 +101,14 @@ Snapshot; the files in `data/derived/` are the record. Intervals for 2021-22 are
 - No pond covariate has a 95% interval excluding zero (urban cover, landscape heat, area, floating vegetation, fish, rain change); fish −0.24 [−0.55, 0.06] and floating vegetation +0.22 [−0.11, 0.55] are the strongest. Diagnostics: R-hat ≤ 1.01, bulk ESS ≥ 787, no divergences; PPCs adequate (`figures/si_ppcheck_drivers.png`, `si_ppcheck_model_D.png`).
 - Species that gained ponds from 2018-19 to 2023-24 tend to be small (occupancy change vs log SVL ρ = −0.35, p = 0.09, 24 taxa); *Pseudis platensis* was lost from the core ponds.
 
+**Synchrony in a constant-protocol reference series (12; São Vicente, 5 ponds pooled, 36 months, 16 species)**
+- Raw monthly counts are synchronous (VR = 1.99, 95% cyclic-shift null 0.51–1.82, p = 0.011; Loreau φ = 0.23; Gross 0.18), as expected from shared breeding phenology.
+- After removing each species' monthly mean (log scale), species fluctuate independently (VR = 1.04, null 0.50–1.69, p = 0.41): neither synchronous nor compensatory.
+- By hydrological year: Aug 2014–Jul 2015 VR 1.08 and Aug 2015–Jul 2016 (strong El Niño year) VR 1.18, both within the null; Aug 2016–Jul 2017 VR 2.18 (p = 0.012), possibly inflated by effort (four 3-night months that year, with higher mean anomaly).
+- Community stability (mean/sd of monthly totals) 1.86 vs mean species-level 0.77.
+
 **Interpretation (ours)**
 - Only the 2018-19 → 2021-22 change clearly exceeds what repeated sampling within one season produces; later change is within or near that baseline.
 - Richness gains persist at equal coverage, but beta_C did not change, so the apparent homogenization is largely a sampling-size effect; the residual homogenization comes from widespread species colonising less urban ponds.
 - 2023-24 was an extreme hot and dry season, yet it did not produce the largest compositional change. Season, observer and protocol remain confounded, so none of this is a test of ENSO or climate effects.
+- In the nearby constant-protocol series, species did not fluctuate together beyond phenology, and the 2015-16 El Niño year did not raise synchrony; this supports, but does not test, stability of these pond communities to a single extreme season.

@@ -23,3 +23,9 @@
 - The CHIRPS v2.0 COG reader of `00_fetch_climate.R` archived as `archive/analysis/00_fetch_climate_chirps2_cog_2026-12-11.R`; it never produced a file (no `chirps_monthly_*`/`chirps_daily_*` files exist).
 - `08_climate.R` reads the CHIRPS v3 daily file (monthly totals derived in the script), with NASA POWER rain as fallback; `climate_season.csv` gains `rain_source`.
 - `10_model_drivers.R` writes `figures/si_ppcheck_drivers.png` (posterior predictive checks) and drops `rain_change` when pond rain is unavailable.
+
+## 2026-12-11 16:27 America/Campo_Grande — São Vicente data and synchrony script added
+
+- Added `data/raw/saovicente_2014_17/` (FigShare files of Severgnini et al. 2024; read-only; SHA256SUMS and data/raw/README.md updated).
+- Added `analysis/12_synchrony_saovicente.R` → `data/derived/synchrony_saovicente*.csv`, `figures/fig9_synchrony_saovicente.{png,pdf}`.
+- renv: added codyn 2.0.6.
