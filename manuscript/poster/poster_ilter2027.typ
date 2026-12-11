@@ -77,9 +77,9 @@
     #v(2mm)
     #text(size: 22pt)[*Funding:* CNPq, CAPES, and FUNDECT \[grant numbers to confirm\].]
     #v(4mm)
-    // CNPq, CAPES, and FUNDECT logo files were not found locally: drop official PNGs into logos/ and swap these placeholders.
-    #grid(columns: (1fr, 1fr, 1fr), column-gutter: 8mm,
-      placeholder("[CNPq]", 28mm), placeholder("[CAPES]", 28mm), placeholder("[FUNDECT]", 28mm))
+    // Official funder logos (see logos/README.md for sources).
+    #grid(columns: (1fr, 1fr, 1fr), column-gutter: 10mm, align: center + horizon,
+      image("logos/cnpq.png", width: 100%), logo("capes.png", 30mm), image("logos/fundect.png", width: 100%))
     ]
   ],
   // ---------- Column 3

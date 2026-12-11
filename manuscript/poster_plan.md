@@ -54,7 +54,7 @@ has no interval (single surveys at both ends).
 Update 16:50: poster laid out in Typst (`manuscript/poster/poster_ilter2027.typ` → PDF, one A0 page, 3 columns).
 P1 now on an OpenStreetMap basemap. LSB and UFMS logos in the header. Website (Quarto, `website/` → `docs/`)
 with the animated PCoA trajectories, all figures, and the script list; it is meant to be served from GitHub Pages
-and reached by the QR code. Still open: CNPq, CAPES, and FUNDECT logo files; QR (needs the final URL);
+and reached by the QR code. Funder logos and QR done (17:05). Still open:
 affiliations and contact; `[CITAR: codyn; variance ratio]`.
 
 ## Open decisions for DBP

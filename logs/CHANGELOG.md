@@ -54,3 +54,7 @@
   enabled GitHub Pages from `main:/docs` (added `docs/.nojekyll`). Site: https://provetelab.org/ilter2027-urban-ponds/
 - `analysis/13_poster_figures.R` now writes `figures/poster/qr_website.svg` (qrcode 0.3.0, added to renv); the poster
   uses it in place of the QR placeholder. Decoded with OpenCV: resolves to the site URL.
+
+## 2026-12-11 17:05 America/Campo_Grande — funder logos
+
+- Added `manuscript/poster/logos/{cnpq,capes,fundect}.png` from the official CNPq, CAPES, and FUNDECT visual-identity pages (gov.br, fundect.ms.gov.br); sources documented in `manuscript/poster/logos/README.md`. Replaced the funder placeholders in the poster.
