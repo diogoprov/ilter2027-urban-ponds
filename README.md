@@ -56,9 +56,9 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
     plus the observed statistics and a 200-simulation pilot for random-forest ABC. The full reference table is off
     (`run_table = TRUE` since 2026-12-11; 10,000 simulations, ~1.5 min).
 17. `analysis/17_abc_fit.R` – random-forest ABC (comdynamite::abc_fit, abcrf): recovery, diagnosis of the observation,
-    posterior, and posterior predictive checks. Only availability, emigration, competition, and extirpation are
-    recovered (R² ≥ 0.3); the climate effect and the body-size allometry of emigration are not identifiable with
-    12 ponds and three surveys.
+    posterior, and posterior predictive checks with 500 new simulations (two statistics held out of the fit).
+    Only availability, emigration, and competition are recovered (R² ≥ 0.3); the climate effect and the body-size
+    allometry of emigration are not identifiable with 12 ponds and three surveys. No statistic failed the PPC.
 
 Poster: `manuscript/poster/poster_ilter2027.typ` (A0 portrait, Typst), compiled from the project root with
 `quarto typst compile --root . manuscript/poster/poster_ilter2027.typ`; logos in `manuscript/poster/logos/`.

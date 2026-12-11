@@ -46,7 +46,9 @@ Pond key everywhere is `marcos` (Marcos Severgnini's pond numbering, P01–P26).
 | `abc_diagnose.csv` | 17 | per parameter: simulations with positive weight, `ess`, `khat`, statistics outside the table's central 99% |
 | `abc_posterior.csv` | 17 | per parameter: posterior median `estimate`, 90% `low`/`high`, `mean`, recovery `r2`/`coverage`, `informative` (r2 ≥ 0.3), prior range from the table |
 | `abc_importance.csv` | 17 | importance of each statistic for each parameter's forest |
-| `abc_ppc.csv` | 17 | posterior predictive check per statistic (re-used table rows): observed, median, 5%/95%, two-sided `p` |
+| `abc_ppc.csv` | 17 | posterior predictive check per statistic with 500 new simulations from the posterior: observed, median, 5%/95%, two-sided `p`, `n` (draws with a defined value), `held_out` (TRUE for statistics not used in the fit) |
+| `abc_observed_heldout.csv` | 16 | observed held-out statistics: `traj_dir` (mean directionality of pond trajectories over the three seasons, comdynamite::summary_stats) and `D_18_23_sd` (SD among core ponds of Sørensen D 2018-19 → 2023-24); medians over the 999 effort-matched 2021-22 draws |
+| `abc_simulator.rds` | 16 | list with `shared` inputs, `prior`, `simulate`, `summarise` (fitted statistics) and `summarise_ppc` (fitted + held-out), for re-simulation in 17; needs comdynamite attached |
 | `abc_pilot_table.csv` | 16 | pilot ABC table: one row per simulation, prior draws and simulated statistics (NA where core ponds were empty) |
 | `spatial_null_urban.csv` | 15 | per `response` (D_2018_2023, path, rich_gain) × `method` (parametric, variogram, free): Spearman `rho_obs` with urban cover, 95% null interval `null_lo`, `null_hi`, two-sided `p`, `n_null` (999) |
 | `spatial_null_urban_draws.csv` | 15 | null Spearman `rho` per `method` × `draw` × `response` |

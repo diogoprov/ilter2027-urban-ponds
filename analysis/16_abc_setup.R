@@ -36,7 +36,8 @@
 #          data/derived/marcos_draws.rds; data/raw/leandro_2023/traits.txt;
 #          data/raw/climate/chirps3_daily_ponds_1991_2024.csv
 # Outputs: data/derived/crc_species.csv, abc_season_climate.csv, abc_observed_stats.csv,
-#          abc_pilot_table.csv (and abc_table.rds when run_table = TRUE)
+#          abc_pilot_table.csv, abc_observed_heldout.csv, abc_simulator.rds (simulator for 17),
+#          and abc_table.rds when run_table = TRUE
 # ==============================================================================
 
 # ⚙️ Settings ----
@@ -155,6 +156,16 @@ pond_stats <- function(m18, m21, m21b, m23, h) {
     crc_18 = cwm_crc(m18), crc_23 = cwm_crc(m23))
 }
 
+# Held-out statistics, not used to fit the forests, only in the posterior predictive check of 17:
+# directionality of each pond's trajectory 2018-19 → 2021-22 → 2023-24 (comdynamite::summary_stats,
+# trajectory = TRUE; issue #272) and the SD among ponds of D 2018-19 → 2023-24 (how unevenly ponds changed).
+# Path length is left out because it is the sum of D_18_21 and D_21_23, already fitted.
+heldout_stats <- function(m18, m21, m23) {
+  arr <- array(c(m18, m21, m23), dim = c(dim(m18), 3), dimnames = list(rownames(m18), colnames(m18), c("s18", "s21", "s23")))
+  c(traj_dir = unname(summary_stats(arr, trajectory = TRUE)["traj_directionality"]),
+    D_18_23_sd = sd(sapply(seq_len(nrow(m18)), \(i) sor(m18[i, ], m23[i, ])), na.rm = TRUE))
+}
+
 # 5. 👀 Observed statistics ----
 # ==============================================================================
 pa <- read_csv(file.path(der, "pa_long.csv"), show_col_types = FALSE)
@@ -186,6 +197,9 @@ observed["D_base"] <- mean(base$D, na.rm = TRUE)
 stamp("👀 Observed (2021-22 = median of", nrow(per_draw), "draws; baseline from", nrow(base), "core ponds):")
 print(round(observed, 3))
 write_csv(enframe(observed, "statistic", "observed"), file.path(der, "abc_observed_stats.csv"))
+heldout <- map(draws, \(d) heldout_stats(m18, to_pool(d), m23)) |> bind_rows() |> apply(2, median, na.rm = TRUE)
+stamp("👀 Held-out (median of draws):", paste(names(heldout), round(heldout, 3), collapse = " | "))
+write_csv(enframe(heldout, "statistic", "observed"), file.path(der, "abc_observed_heldout.csv"))
 
 # 6. 🧪 Simulator ----
 # ==============================================================================
@@ -210,24 +224,27 @@ simulate_ponds <- function(scenario, shared) {
                          pool = shared$pool, record_steps = shared$rec_steps,
                          extirpation = scenario$extirpation)
 }
-# observe_detection() detects individuals, so with tens of individuals a species is almost always found;
-# anurans are missed mostly because they are not calling on the night (availability). Until comdynamite
-# has an availability step, it is done here: per visit, available with probability avail, then detected
-# with probability 1 − (1 − p)^N.
-look <- function(N, p, avail, v) {
-  det <- 1 - (1 - p)^N
-  found <- matrix(FALSE, nrow(N), ncol(N))
-  for (i in seq_len(v)) found <- found | (matrix(runif(length(N)), nrow(N)) < avail * det)
-  found * 1
-}
+# Per-individual detection alone finds a species of tens of individuals almost always; anurans are missed
+# mostly because they are not calling on the night. observe_detection() (comdynamite ≥ commit 53af2d8,
+# issues #270–#271) has availability per visit and one number of visits per recorded step. It replaced a
+# hand-written version of the same model on 2026-12-11 (same mean and SD of detected presences over 300
+# draws). The 2021-22 baseline is a second, independent observation of the same season.
 summarise_ponds <- function(sim, shared, scenario = NULL) {
-  a <- attr(sim, "obs"); p <- 10^a[["log_detect"]]
-  k <- shared$core_site
-  H <- sim$history[k, , , drop = FALSE]
-  v <- shared$visits
-  pond_stats(look(H[, , 1], p, a[["avail"]], v[["2018-19"]]), look(H[, , 2], p, a[["avail"]], v[["2021-22"]]),
-             look(H[, , 2], p, a[["avail"]], v[["2021-22"]]), look(H[, , 3], p, a[["avail"]], v[["2023-24"]]),
-             shared$h_core)
+  a <- attr(sim, "obs")
+  look <- function() observe_detection(sim, detection = 10^a[["log_detect"]], visits = unname(shared$visits),
+                                       record = "presence", availability = a[["avail"]])$series[shared$core_site, , ]
+  s1 <- look(); s2 <- look()
+  pond_stats(s1[, , 1], s1[, , 2], s2[, , 2], s1[, , 3], shared$h_core)
+}
+# for the posterior predictive check (17): fitted plus held-out statistics from the same observation
+summarise_ppc <- function(sim, shared) {
+  a <- attr(sim, "obs")
+  s1 <- observe_detection(sim, detection = 10^a[["log_detect"]], visits = unname(shared$visits),
+                          record = "presence", availability = a[["avail"]])$series[shared$core_site, , ]
+  s2 <- observe_detection(sim, detection = 10^a[["log_detect"]], visits = unname(shared$visits),
+                          record = "presence", availability = a[["avail"]])$series[shared$core_site, , ]
+  c(pond_stats(s1[, , 1], s1[, , 2], s2[, , 2], s1[, , 3], shared$h_core),
+    heldout_stats(s1[, , 1], s1[, , 2], s1[, , 3]))
 }
 # detection is an observation parameter: the simulator carries it to the summary as an attribute
 simulate <- function(scenario, shared) {
@@ -235,6 +252,19 @@ simulate <- function(scenario, shared) {
   attr(sim, "obs") <- c(log_detect = scenario$log_detect, avail = scenario$avail)
   sim
 }
+
+# The simulator, its shared inputs and the summaries are saved for 17 (posterior predictive check with new
+# simulations). The functions get an environment that holds the helpers they call, so they run after
+# readRDS() in a fresh session with comdynamite attached.
+kit <- new.env(parent = globalenv())
+for (f in c("sor", "mean_sor", "cwm_crc", "crc_vec", "pond_stats", "heldout_stats", "simulate_ponds",
+            "summarise_ponds", "summarise_ppc", "simulate")) {
+  obj <- get(f)
+  if (is.function(obj)) environment(obj) <- kit
+  assign(f, obj, envir = kit)
+}
+saveRDS(list(shared = shared, prior = prior, simulate = kit$simulate, summarise = kit$summarise_ponds,
+             summarise_ppc = kit$summarise_ppc), file.path(der, "abc_simulator.rds"))
 
 # 7. 🚦 Pilot ----
 # ==============================================================================

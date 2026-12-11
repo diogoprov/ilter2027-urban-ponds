@@ -4,10 +4,10 @@
 #    16_abc_setup.R and check it in the order that decides what can be interpreted:
 #    (1) recovery on pseudo-observations from the prior (R², coverage of 90% intervals),
 #    (2) whether the observation lies inside the simulated statistics (abc_diagnose),
-#    (3) the posterior, (4) posterior predictive checks on the statistics, by re-using
-#    rows of the table (abc_ppc without simulate). Only parameters with recovery R² ≥
+#    (3) the posterior, (4) posterior predictive checks with new simulations, on the fitted
+#    statistics and on two held out of the fit. Only parameters with recovery R² ≥
 #    r2_min are reported as informative; the others are left at "prior not updated".
-# Inputs : data/derived/abc_table.rds, data/derived/abc_observed_stats.csv
+# Inputs : data/derived/abc_table.rds, abc_observed_stats.csv, abc_observed_heldout.csv, abc_simulator.rds
 # Outputs: data/derived/abc_recovery.csv, abc_posterior.csv, abc_diagnose.csv, abc_ppc.csv,
 #          abc_importance.csv; run log logs/runs/17_abc_fit.log
 # ==============================================================================
@@ -74,18 +74,32 @@ write_csv(post, file.path(der, "abc_posterior.csv"))
 imp <- abc_importance(fit)
 write_csv(as_tibble(imp), file.path(der, "abc_importance.csv"))
 
-# 5. 🔍 Posterior predictive checks ----
-# ⚠️ Without `simulate`, abc_ppc re-uses rows of the table, and the statistics checked are the ones
-# the forests were fitted on: this is a weak check (it can only flag statistics the model cannot reach
-# near the posterior), not an out-of-sample test.
+# 5. 🔍 Posterior predictive checks with new simulations ----
 # ==============================================================================
-ppc <- abc_ppc(fit, observed, tab, statistics = stats, n = n_ppc, seed = seed)
-print(ppc, digits = 3)
-write_csv(as_tibble(ppc), file.path(der, "abc_ppc.csv"))
-stamp("🔍 PPC: statistics with p < 0.05:", paste(ppc$statistic[ppc$p < 0.05], collapse = ", "))
+# Rows are drawn from the posterior weights, and each drawn parameter set is simulated again
+# (simulator saved by 16) and observed with new detection draws. Two statistics were held out of the fit
+# (trajectory directionality, SD among ponds of D 2018-19 → 2023-24), so they test the model out of sample;
+# the 13 fitted statistics check whether the posterior reproduces what it was fitted on.
+kit <- readRDS(file.path(der, "abc_simulator.rds"))
+heldout <- read_csv(file.path(der, "abc_observed_heldout.csv"), show_col_types = FALSE) |> deframe()
+future::plan(future::multicore, workers = ncores)
+ppc <- abc_ppc(fit, c(observed, heldout), tab, statistics = c(stats, names(heldout)), n = n_ppc,
+               simulate = kit$simulate, setup = function() kit$shared, summarise = kit$summarise_ppc, seed = seed)
+future::plan(future::sequential)
+ppc <- as_tibble(ppc) |> mutate(held_out = statistic %in% names(heldout))
+print(ppc, n = Inf)
+write_csv(ppc, file.path(der, "abc_ppc.csv"))
+stamp("🔍 PPC (new simulations):", n_ppc, "draws | statistics with p < 0.05:",
+      paste(ppc$statistic[ppc$p < 0.05], collapse = ", "))
+
 # RUN LOG 2026-12-11 17:40 America/Campo_Grande: 10000 simulations, 3234 dropped (empty core ponds), 6766 kept.
 #   Recovery R² ≥ 0.3: avail 0.72, log_dispersal 0.53, inter_max 0.51, extirpation 0.33; coverage 0.86–0.94.
 #   Not identifiable (R² < 0.14): clim_effect, b_size, log_kernel, lambda, sigma_mean, log_detect.
 #   Posterior (median, 90%): avail 0.71 (0.43–0.95); log10 emigration −1.80 (−3.20 to −0.92);
 #   inter_max 0.15 (0.02–0.35); extirpation 0.078 (0.017–0.095), against the prior's upper limit 0.1.
 #   Observation inside the table for all statistics; ESS 71–182. PPC (table rows): no p < 0.05. Possibly stale.
+# RUN LOG 2026-12-11 19:41 America/Campo_Grande: rerun with comdynamite 53af2d8 (package availability/visits).
+#   6774 of 10000 kept. Recovery R² ≥ 0.3: avail 0.77, log_dispersal 0.56, inter_max 0.47; extirpation fell to
+#   0.25 (below r2_min). Posterior: avail 0.67 (0.41–0.95), log10 emigration −1.89 (−3.52 to −0.85),
+#   inter_max 0.16 (0.02–0.39). PPC with 500 new simulations: no p < 0.05; held-out traj_dir p = 0.98,
+#   D_18_23_sd p = 0.55. Supersedes the RUN LOG above. Possibly stale.

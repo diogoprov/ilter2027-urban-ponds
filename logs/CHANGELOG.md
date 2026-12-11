@@ -89,3 +89,10 @@
   log `logs/runs/17_abc_fit.log`. Added abcrf 2.0 to renv (needed by abc_fit).
 - Opened comdynamite issues #270–#274 (availability, unequal visits, temporal incidence statistics, temporal null,
   trait SE).
+
+## 2026-12-11 19:42 America/Campo_Grande — ABC on updated comdynamite; PPC with new simulations
+
+- comdynamite updated in renv to 53af2d8 (issues #270–#274 implemented).
+- `analysis/16_abc_setup.R`: hand-written availability step replaced by `observe_detection(availability, visits = c(3, 2, 2))`;
+  adds held-out statistics → `data/derived/abc_observed_heldout.csv`, and saves the simulator → `abc_simulator.rds`.
+  Table and fit rerun; `abc_ppc.csv` now holds the PPC with new simulations (it replaced the table-row PPC).

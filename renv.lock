@@ -2008,6 +2008,7 @@
         "bayesplot",
         "cati",
         "cmdstanr",
+        "ecotraj",
         "future",
         "future.apply",
         "ggplot2 (>= 3.5.0)",
@@ -2042,8 +2043,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "diogoprov",
       "RemoteRepo": "comdynamite",
-      "RemoteRef": "4faf5573144f42fca84a851663232127adb63467",
-      "RemoteSha": "4faf5573144f42fca84a851663232127adb63467"
+      "RemoteRef": "53af2d854be8eed3ac962478dab8f974805846b5",
+      "RemoteSha": "53af2d854be8eed3ac962478dab8f974805846b5"
     },
     "commonmark": {
       "Package": "commonmark",

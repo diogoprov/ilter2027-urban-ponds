@@ -150,3 +150,15 @@
   in the simulator rather than dropping rows).
 - The posterior predictive check re-used table rows on the fitted statistics, so it is weak; a check with new
   simulations and held-out statistics is pending.
+
+## 2026-12-11 19:42 America/Campo_Grande — ABC rerun and posterior predictive check with new simulations
+
+- Observation model moved to comdynamite's `observe_detection()` (availability per visit, visits per step); on one
+  simulation it gave the same mean and SD of detected presences as the hand-written version (300 draws).
+- PPC: 500 parameter sets drawn from the posterior weights, each simulated and observed again. Two statistics held
+  out of the fit: trajectory directionality (path length left out, since it is the sum of two fitted D) and the SD
+  among ponds of D 2018-19 → 2023-24. No statistic had p < 0.05 (held-out p = 0.98 and 0.55). With 12 ponds the
+  predictive intervals are wide, so passing the check is weak support, not validation.
+- With the rerun, extirpation recovery fell from R² 0.33 to 0.25, below the 0.3 threshold, so it is no longer
+  interpreted; availability (0.77), emigration (0.56), and competition (0.47) remain. The earlier 0.33 seems to have
+  been Monte Carlo variation near the threshold.

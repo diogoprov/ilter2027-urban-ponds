@@ -1,64 +1,68 @@
-2026-12-11 17:38:59 -04 | 📥 Table: 10000 simulations | 3234 dropped (NA statistics) | 6766 kept 
-2026-12-11 17:38:59 -04 |    parameters: log_dispersal, log_kernel, sigma_mean, lambda, inter_max, clim_effect, b_size, log_detect, avail, extirpation 
-       parameter   n     r2    bias coverage coverage_se width
-1  log_dispersal 300  0.533  0.0167     0.89       0.018  0.55
-2     log_kernel 300 -0.112 -0.0082     0.90       0.017  0.85
-3     sigma_mean 300  0.124  0.0174     0.88       0.019  0.79
-4         lambda 300 -0.077  0.0127     0.93       0.014  0.89
-5      inter_max 300  0.507  0.0260     0.88       0.019  0.58
-6    clim_effect 300  0.133  0.0089     0.88       0.019  0.85
-7         b_size 300 -0.092 -0.0133     0.89       0.018  0.89
-8     log_detect 300  0.136 -0.0208     0.91       0.017  0.81
-9          avail 300  0.722 -0.0132     0.94       0.014  0.46
-10   extirpation 300  0.332 -0.0033     0.86       0.020  0.79
+2026-12-11 19:39:53 -04 | 📥 Table: 10000 simulations | 3226 dropped (NA statistics) | 6774 kept 
+2026-12-11 19:39:53 -04 |    parameters: log_dispersal, log_kernel, sigma_mean, lambda, inter_max, clim_effect, b_size, log_detect, avail, extirpation 
+       parameter   n      r2    bias coverage coverage_se width
+1  log_dispersal 300  0.5604 -0.0072     0.91       0.016  0.55
+2     log_kernel 300  0.0091  0.0260     0.90       0.018  0.86
+3     sigma_mean 300  0.1360 -0.0119     0.91       0.017  0.79
+4         lambda 300 -0.1488 -0.0164     0.87       0.020  0.89
+5      inter_max 300  0.4739  0.0242     0.91       0.016  0.59
+6    clim_effect 300 -0.0695 -0.0177     0.89       0.018  0.86
+7         b_size 300 -0.0510 -0.0081     0.89       0.018  0.89
+8     log_detect 300  0.1493 -0.0176     0.90       0.017  0.82
+9          avail 300  0.7724 -0.0206     0.92       0.015  0.44
+10   extirpation 300  0.2530 -0.0333     0.91       0.017  0.79
        parameter n_positive ess n_outside outside
-1  log_dispersal        388 106         0        
-2     log_kernel        409  95         0        
-3     sigma_mean        418 121         0        
-4         lambda        484 164         0        
-5      inter_max        356 130         0        
-6    clim_effect        384 119         0        
-7         b_size        463 180         0        
-8     log_detect        396 109         0        
-9          avail        386 103         0        
-10   extirpation        349  76         0        
+1  log_dispersal        359 123         0        
+2     log_kernel        368 114         0        
+3     sigma_mean        453 163         0        
+4         lambda        444 129         0        
+5      inter_max        372 115         0        
+6    clim_effect        380 106         0        
+7         b_size        487 141         0        
+8     log_detect        386 104         0        
+9          avail        369  87         0        
+10   extirpation        312  67         0        
 # A tibble: 10 × 11
-   observation parameter     estimate      low    high    mean      r2 coverage
-         <int> <chr>            <dbl>    <dbl>   <dbl>   <dbl>   <dbl>    <dbl>
- 1           1 log_dispersal  -1.80    -3.20   -0.921  -1.90    0.533     0.893
- 2           1 log_kernel      0.227   -0.259   1.23    0.388  -0.112     0.9  
- 3           1 sigma_mean     60.4     18.1    97.0    58.7     0.124     0.88 
- 4           1 lambda          0.574    0.0372  0.948   0.521  -0.0774    0.933
- 5           1 inter_max       0.146    0.0218  0.349   0.160   0.507     0.883
- 6           1 clim_effect     1.85   -24.6    28.3     1.29    0.133     0.883
- 7           1 b_size         -0.0982  -0.947   0.936  -0.0516 -0.0918    0.89 
- 8           1 log_detect     -1.32    -1.87   -0.232  -1.13    0.136     0.907
- 9           1 avail           0.705    0.433   0.945   0.692   0.722     0.94 
-10           1 extirpation     0.0780   0.0174  0.0945  0.0687  0.332     0.863
+   observation parameter     estimate      low    high    mean       r2 coverage
+         <int> <chr>            <dbl>    <dbl>   <dbl>   <dbl>    <dbl>    <dbl>
+ 1           1 log_dispersal  -1.89    -3.52   -0.854  -1.95    0.560      0.913
+ 2           1 log_kernel      0.225   -0.270   1.23    0.348   0.00912    0.897
+ 3           1 sigma_mean     53.5     17.4    96.2    56.4     0.136      0.907
+ 4           1 lambda          0.696    0.0679  0.978   0.591  -0.149      0.867
+ 5           1 inter_max       0.164    0.0231  0.392   0.178   0.474      0.913
+ 6           1 clim_effect    -0.845  -26.3    23.7    -0.153  -0.0695     0.893
+ 7           1 b_size          0.0847  -0.899   0.897   0.0358 -0.0510     0.893
+ 8           1 log_detect     -1.41    -1.89   -0.232  -1.23    0.149      0.903
+ 9           1 avail           0.672    0.411   0.950   0.665   0.772      0.923
+10           1 extirpation     0.0810   0.0217  0.0945  0.0722  0.253      0.907
    informative    prior_low prior_high
    <lgl>              <dbl>      <dbl>
- 1 TRUE         -3.99          -0.523 
+ 1 TRUE         -4.00          -0.523 
  2 FALSE        -0.300          1.30  
  3 FALSE         5.04         100.0   
  4 FALSE         0.0000405      1.000 
- 5 TRUE          0.000102       1.000 
+ 5 TRUE          0.0000128      1.000 
  6 FALSE       -30.0           30.0   
  7 FALSE        -1.000          1.000 
  8 FALSE        -2.00          -0.0974
  9 TRUE          0.100          0.999 
-10 TRUE          0.00000475     0.1000
-   statistic observed median    low   high     p   n
-1       S_18    6.167  8.833  4.579 13.583 0.268 500
-2       S_21    7.583  7.583  4.083 12.087 0.956 500
-3       S_23    8.917  7.417  3.658 11.087 0.408 500
-4       G_18   18.000 19.000 10.000 25.050 0.956 500
-5       G_21   23.000 19.000 10.000 25.000 0.220 500
-6       G_23   22.000 19.000 10.000 25.000 0.408 500
-7    D_18_21    0.439  0.377  0.185  0.507 0.440 500
-8    D_21_23    0.311  0.371  0.176  0.548 0.400 500
-9    D_18_23    0.426  0.412  0.211  0.535 0.932 500
-10    D_base    0.282  0.301  0.100  0.522 0.720 500
-11   r_hydro    0.346  0.263 -0.145  0.521 0.636 500
-12    crc_18   56.531 50.232 34.210 67.924 0.616 500
-13    crc_23   47.049 47.226 33.861 65.624 0.988 500
-2026-12-11 17:39:40 -04 | 🔍 PPC: statistics with p < 0.05:  
+10 FALSE         0.00000475     0.1000
+# A tibble: 15 × 8
+   statistic  observed median     low   high     p     n held_out
+   <chr>         <dbl>  <dbl>   <dbl>  <dbl> <dbl> <int> <lgl>   
+ 1 S_18          6.17   8.75   4.75   14.0   0.32    500 FALSE   
+ 2 S_21          7.58   7.25   3.91   11.6   0.928   500 FALSE   
+ 3 S_23          8.92   6.92   3.75   11.1   0.372   500 FALSE   
+ 4 G_18         18     18      9      27     1       500 FALSE   
+ 5 G_21         23     18      9      26     0.3     500 FALSE   
+ 6 G_23         22     17      9      26     0.396   500 FALSE   
+ 7 D_18_21       0.439  0.356  0.175   0.532 0.396   500 FALSE   
+ 8 D_21_23       0.311  0.393  0.179   0.595 0.48    500 FALSE   
+ 9 D_18_23       0.426  0.396  0.205   0.563 0.78    500 FALSE   
+10 D_base        0.282  0.313  0.110   0.543 0.732   500 FALSE   
+11 r_hydro       0.346  0.150 -0.277   0.539 0.432   500 FALSE   
+12 crc_18       56.5   44.6   30.5    66.6   0.312   500 FALSE   
+13 crc_23       47.0   44.2   30.0    66.7   0.788   500 FALSE   
+14 traj_dir      0.365  0.363  0.234   0.506 0.982   499 TRUE    
+15 D_18_23_sd    0.179  0.148  0.0861  0.264 0.548   500 TRUE    
+2026-12-11 19:40:42 -04 | 🔍 PPC (new simulations): 500 draws | statistics with p < 0.05:  
