@@ -61,5 +61,4 @@ affiliations and contact; `[CITAR: codyn; variance ratio]`.
 
 - Poster size and orientation; funding acknowledgement text and grant numbers.
 - Middle-author order and affiliations.
-- Which GitHub repository serves the website (the compendium has no remote).
 - Whether D vs urban (fig4) stays as a panel or only the coefficient plot.

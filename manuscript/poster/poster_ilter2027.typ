@@ -102,8 +102,9 @@
       - Thus, these urban pond communities seem to be resilient to a single extreme season, and within-season baselines are needed before interpreting temporal turnover in long-term monitoring.
     ]
     #grid(columns: (75mm, 1fr), column-gutter: 12mm, align: (left + horizon, left + horizon),
-      placeholder("[QR]", 75mm),
-      text(size: 24pt)[*Scan for* the animated trajectories, all figures, and the code.],
+      image("../../figures/poster/qr_website.svg", width: 75mm),
+      text(size: 24pt)[*Scan for* the animated trajectories, all figures, and the code. \
+ #text(size: 20pt, fill: luma(80))[provetelab.org/ilter2027-urban-ponds]],
     )
   ],
 )

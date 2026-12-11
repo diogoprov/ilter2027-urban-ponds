@@ -47,3 +47,10 @@
 ## 2026-12-11 17:00 America/Campo_Grande — affiliations filled
 
 - Affiliations from DBP added to the poster header, `manuscript/abstract_ilter2027.md`, and `website/index.qmd`: 1 UFMS Instituto de Biociências (DBP, MAG); 2 University of Massachusetts Dartmouth (CCG); 3 UEMS (MRS); 4 UFG (LBCM).
+
+## 2026-12-11 16:55 America/Campo_Grande — GitHub repository, Pages, and QR
+
+- Created public repository diogoprov/ilter2027-urban-ponds from the local compendium (full history pushed) and
+  enabled GitHub Pages from `main:/docs` (added `docs/.nojekyll`). Site: https://provetelab.org/ilter2027-urban-ponds/
+- `analysis/13_poster_figures.R` now writes `figures/poster/qr_website.svg` (qrcode 0.3.0, added to renv); the poster
+  uses it in place of the QR placeholder. Decoded with OpenCV: resolves to the site URL.

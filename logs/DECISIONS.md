@@ -95,3 +95,9 @@
   choose the repository).
 - Poster fitted to one A0 page by moving references, funding, and the QR into columns 2–3 instead of a full-width
   footer; P1 and P6 printed at 88–90% of column width.
+
+## 2026-12-11 16:55 America/Campo_Grande — repository made public, raw data included
+
+- DBP chose a single public repository (raw data, code, and site) over a private compendium plus a public site-only
+  repository, accepting that the unpublished Marcos 2021, Leandro 2023, and Carol 2018 composition data become public.
+  Checked before pushing: no API keys or credential files in tracked files or history.

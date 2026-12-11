@@ -50,10 +50,11 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
 
 Poster: `manuscript/poster/poster_ilter2027.typ` (A0 portrait, Typst), compiled from the project root with
 `quarto typst compile --root . manuscript/poster/poster_ilter2027.typ`; logos in `manuscript/poster/logos/`.
-Website for the poster QR code: `quarto render` from the root (`_quarto.yml`, sources in `website/`, output in `docs/`).
+Website for the poster QR code: https://provetelab.org/ilter2027-urban-ponds/ (GitHub Pages from `docs/` on `main`).
+Rebuild with `quarto render` from the root (`_quarto.yml`, sources in `website/`), then commit `docs/` and push.
 
 Run logs are in `logs/runs/`. Packages are pinned with `renv` (`renv.lock`; run `renv::restore()`);
-ecopart and cmdstanr come from GitHub/Stan repositories. The project is a git repository (no remote).
+ecopart and cmdstanr come from GitHub/Stan repositories. The project is a git repository; remote: https://github.com/diogoprov/ilter2027-urban-ponds (public).
 
 ## Layout
 

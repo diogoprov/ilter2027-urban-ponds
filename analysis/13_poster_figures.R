@@ -10,6 +10,7 @@
 #      P4_diversity   : richness per pond at equal coverage + net homogenization by urban half
 #      P5_drivers     : standardized slopes of the six pond covariates (GLMM screen)
 #      P6_synchrony   : São Vicente 2014–17, deseasonalized anomalies + variance ratio
+#      qr_website.svg : QR code to the poster website (GitHub Pages)
 # Inputs : data/derived/*.csv (01–12), data/raw/leandro_2023/ponds_coord.txt,
 #          data/raw/saovicente_2014_17/siste_loc.txt
 # Outputs: figures/poster/P*.{pdf,png}; working figures fig1–fig9 are untouched.
@@ -26,6 +27,7 @@ shp_season <- c("2018-19" = 16, "2021-22" = 17, "2023-24" = 15)
 col_pc     <- c(Extinction = "#ec4647", Colonization = "#257de0")   # validated pair, both >= 3:1
 enso_lab   <- c("2018-19" = "2018-19\nweak El Niño", "2021-22" = "2021-22\nLa Niña", "2023-24" = "2023-24\nstrong El Niño")
 pair_lab   <- c("2018-19 → 2021-22" = "2018 →\n2021", "2021-22 → 2023-24" = "2021 →\n2023", "2018-19 → 2023-24" = "2018 →\n2023")
+site_url   <- "https://provetelab.org/ilter2027-urban-ponds/"  # GitHub Pages of diogoprov/ilter2027-urban-ponds
 crs_utm    <- 31981  # SIRGAS 2000 / UTM zone 21S, metres (Campo Grande)
 basemap    <- "OpenStreetMap"  # standard OSM tiles, no API key (CARTO now watermarks keyless requests); attribution printed on the map
 map_fade   <- 0.45   # tiles converted to grey and faded towards white (0 = white, 1 = full grey) so pond colours dominate
@@ -217,4 +219,10 @@ p6b <- ggplot(sy, aes(y = lab)) +
   geom_point(aes(x = observed), size = 5) +
   labs(x = "Variance ratio (> 1 synchronous)", y = NULL, title = "Synchrony vs null (bars)")
 save_p(p6a / p6b + plot_layout(heights = c(1, 1.1)), "P6_synchrony", 26)
+
+# QR. 🔗 Website ----
+# ==============================================================================
+# ecl "M" (15% recovery) keeps the code sparse enough to scan from ~1 m at 75 mm wide.
+qrcode::generate_svg(qrcode::qr_code(site_url, ecl = "M"), file.path(out, "qr_website.svg"), show = FALSE)
+stamp("🔗 QR ->", site_url)
 stamp("✅ Poster figures in", out)
