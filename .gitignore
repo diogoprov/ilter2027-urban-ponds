@@ -1,0 +1,21 @@
+# RStudio / R session
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+# renv library (rebuilt from renv.lock)
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/sandbox/
+renv/staging/
+# large refittable model objects (rebuilt by analysis/*model*.R)
+data/derived/*_fit.rds
+# scratch
+logs/scratch/
+
+# CHIRPS v3 monthly checkpoints (duplicate the combined file; kept on disk for resume)
+data/raw/climate/chirps3_parts/

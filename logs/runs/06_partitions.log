@@ -1,0 +1,43 @@
+2026-12-11 12:24:58 -04 | 📥 Core ponds: 12 | taxa: 45 | urban split at 27.7 % urban cover 
+# A tibble: 15 × 5
+   pair              component                    median     lo     hi
+   <chr>             <chr>                         <dbl>  <dbl>  <dbl>
+ 1 2018-19 → 2021-22 Colonization differentiation  0.496  0.316  0.686
+ 2 2018-19 → 2021-22 Colonization homogenization  -1.07  -1.20  -0.891
+ 3 2018-19 → 2021-22 Extinction differentiation    0.794  0.557  1.08 
+ 4 2018-19 → 2021-22 Extinction homogenization    -0.104 -0.254 -0.084
+ 5 2018-19 → 2021-22 Total change                  0.098 -0.21   0.448
+ 6 2018-19 → 2023-24 Colonization differentiation  0.494  0.494  0.494
+ 7 2018-19 → 2023-24 Colonization homogenization  -1.18  -1.18  -1.18 
+ 8 2018-19 → 2023-24 Extinction differentiation    0.458  0.458  0.458
+ 9 2018-19 → 2023-24 Extinction homogenization    -0.22  -0.22  -0.22 
+10 2018-19 → 2023-24 Total change                 -0.452 -0.452 -0.452
+11 2021-22 → 2023-24 Colonization differentiation  0.324  0.24   0.425
+12 2021-22 → 2023-24 Colonization homogenization  -0.965 -1.30  -0.666
+13 2021-22 → 2023-24 Extinction differentiation    0.445  0.339  0.567
+14 2021-22 → 2023-24 Extinction homogenization    -0.351 -0.485 -0.214
+15 2021-22 → 2023-24 Total change                 -0.55  -0.9   -0.242
+2026-12-11 12:24:58 -04 | 🔢 Abundance-based (Baselga) 2018-19 → 2023-24: Subtractive homogenization = -0.049; Subtractive differentiation = 0.057; Additive homogenization = -0.174; Additive differentiation = 0.083 
+# A tibble: 6 × 6
+  urban_group pair              component    median     lo     hi
+  <chr>       <chr>             <chr>         <dbl>  <dbl>  <dbl>
+1 less urban  2018-19 → 2021-22 Total change  0.306  0.022  0.625
+2 less urban  2018-19 → 2023-24 Total change -0.219 -0.219 -0.219
+3 less urban  2021-22 → 2023-24 Total change -0.525 -0.845 -0.241
+4 more urban  2018-19 → 2021-22 Total change  0.042 -0.276  0.451
+5 more urban  2018-19 → 2023-24 Total change -0.009 -0.009 -0.009
+6 more urban  2021-22 → 2023-24 Total change -0.052 -0.461  0.267
+2026-12-11 12:25:55 -04 | 🧭 Khattar draws done: 49 
+# A tibble: 9 × 8
+  component  dimension  share avg_contribution null_mean   ses p_lower BDtotal
+  <chr>      <chr>      <dbl>            <dbl>     <dbl> <dbl>   <dbl>   <dbl>
+1 Nestedness SPT       0.637            0.0001   NA      NA      NA      0.085
+2 Nestedness Space     0.307            0.0001   NA      NA      NA      0.085
+3 Nestedness Time      0.0574           0.0001   NA      NA      NA      0.085
+4 Total      SPT       0.646            0.0005    0.0005  2.82    1      0.286
+5 Total      Space     0.315            0.0005    0.0005 -1.02    0.17   0.286
+6 Total      Time      0.0399           0.0003    0.0003  3.92    1      0.286
+7 Turnover   SPT       0.649            0.0003   NA      NA      NA      0.201
+8 Turnover   Space     0.319            0.0003   NA      NA      NA      0.201
+9 Turnover   Time      0.0321           0.0002   NA      NA      NA      0.201
+2026-12-11 12:25:55 -04 | ✅ Done 

@@ -1,0 +1,36 @@
+2026-12-11 10:30:34 -04 | 🏙️ Urban cover 2022 of core ponds: mean 31.7 | sd 30.1 
+Carregando namespace exigido: rstan
+2026-12-11 10:30:38 -04 | 🔮 Prior predictive D quantiles (2.5, 50, 97.5%): 0, 0.5, 1 
+Warning: 1 of 4000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+Mensagen de aviso:
+E-BFMI not computed because it is undefined for posterior chains of length less than 3. 
+Mensagen de aviso:
+There were 1 divergent transitions after warmup. Increasing adapt_delta above 0.95 may help. See http://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup 
+# A tibble: 1 × 6
+  max_rhat min_bulk_ess min_tail_ess total_divergences n_datasets
+     <dbl>        <dbl>        <dbl>             <dbl>      <int>
+1     1.01         929.         731.                 1         20
+# ℹ 1 more variable: post_warmup_draws_per_dataset <dbl>
+# A tibble: 6 × 5
+  term                      Estimate Est.Error   Q2.5  Q97.5
+  <chr>                        <dbl>     <dbl>  <dbl>  <dbl>
+1 Intercept                  -0.230      0.271 -0.756 0.320 
+2 pair2021M22→2023M24        -0.576      0.306 -1.18  0.0166
+3 pair2018M19→2023M24        -0.111      0.298 -0.700 0.468 
+4 urb_z                      -0.0535     0.287 -0.628 0.503 
+5 pair2021M22→2023M24:urb_z  -0.232      0.356 -0.934 0.456 
+6 pair2018M19→2023M24:urb_z   0.163      0.326 -0.466 0.809 
+# A tibble: 3 × 4
+  pair              D_median  D_lo  D_hi
+  <chr>                <dbl> <dbl> <dbl>
+1 2018-19 → 2021-22    0.442 0.320 0.579
+2 2021-22 → 2023-24    0.310 0.205 0.431
+3 2018-19 → 2023-24    0.416 0.304 0.536
+# A tibble: 2 × 5
+  contrast                               median      lo    hi prob_lt0
+  <chr>                                   <dbl>   <dbl> <dbl>    <dbl>
+1 El Niño→El Niño minus El Niño→La Niña -0.0264 -0.169  0.112   0.644 
+2 El Niño→El Niño minus La Niña→El Niño  0.106  -0.0314 0.240   0.0654
+2026-12-11 10:31:02 -04 | ✅ Done 

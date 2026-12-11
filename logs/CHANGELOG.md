@@ -1,0 +1,25 @@
+# CHANGELOG
+
+## 2026-12-11 10:20 America/Campo_Grande — compendium created
+- Created `Meus Artigos/2027 - ILTER poster beta temporal/` with `data/raw`, `data/derived`, `analysis`, `figures`, `logs`, `archive`.
+- Copied (not moved) 8 source files into `data/raw/` and made them read-only; checksums in `data/raw/SHA256SUMS`. Sources listed in `data/raw/README.md`.
+- Added scripts `analysis/01_build_data.R` to `05_figures.R`.
+
+## 2026-12-11 10:35 America/Campo_Grande — first full run
+- Ran 01–05; console logs in `logs/runs/`; outputs in `data/derived/` and `figures/` (fig1–fig4 png/pdf, si_ppcheck_model_D.png).
+
+## 2026-12-11 12:33 America/Campo_Grande — git, renv, new pipeline steps, renumbering
+- `git init` (branch main, no commit yet) with `.gitignore` (renv library, RStudio files, `data/derived/*_fit.rds`).
+- `renv::init()`; non-CRAN packages (cmdstanr, ecopart from GitHub communityecologist/ecopart, crywolf/comdynamite not used) hydrated from the user library; `renv.lock` written.
+- Added to `data/raw/` (read-only, checksums appended): `carol_2018/Supplementary_material_sugsDiogo.doc` (Table S2 abundances), `leandro_2023/traits.txt` (dated measured individuals); `data/raw/climate/` downloaded by the new `analysis/00_fetch_climate.R` (NASA POWER, CHIRPS; per-year parts in `chirps_parts/`).
+- Added `R/khattar_bd_partition.R` (function copied from the Khattar et al. 2021 supplement).
+- Renamed: `analysis/04_model_urbanisation.R` → `analysis/09_model_urbanisation.R`; `analysis/05_figures.R` → `analysis/11_figures.R`; `logs/runs/04_model.log` → `logs/runs/09_model_urbanisation.log`.
+- New: `00_fetch_climate.R`, `04_phenology_baseline.R`, `05_coverage.R`, `06_partitions.R`, `07_trajectories.R`, `08_climate.R`, `10_model_drivers.R`.
+- `01_build_data.R` now also writes `abund_long.csv`, `marcos_visits.csv`, `leandro_dated.csv` and pond environment columns in `pond_covariates.csv`; the Marcos draws are unchanged (same seed and order).
+- Figures: `fig3_pcoa_seasons.*` moved to `archive/figures/`, replaced by `fig3_trajectories.*`; new fig5–fig8.
+
+## 2026-12-11 13:52 America/Campo_Grande — CHIRPS v3 from Earth Engine
+- New `analysis/00_fetch_chirps3_gee.py` (Python `ee`, project `leandrocgr`), called by `00_fetch_climate.R`; writes `data/raw/climate/chirps3_daily_ponds_1991_2024.csv` and per-month parts in `data/raw/climate/chirps3_parts/`.
+- The CHIRPS v2.0 COG reader of `00_fetch_climate.R` archived as `archive/analysis/00_fetch_climate_chirps2_cog_2026-12-11.R`; it never produced a file (no `chirps_monthly_*`/`chirps_daily_*` files exist).
+- `08_climate.R` reads the CHIRPS v3 daily file (monthly totals derived in the script), with NASA POWER rain as fallback; `climate_season.csv` gains `rain_source`.
+- `10_model_drivers.R` writes `figures/si_ppcheck_drivers.png` (posterior predictive checks) and drops `rain_change` when pond rain is unavailable.

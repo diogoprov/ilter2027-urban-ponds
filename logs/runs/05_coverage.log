@@ -1,0 +1,26 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+2026-12-11 12:22:26 -04 | 📥 Core ponds: 12 
+2026-12-11 12:22:26 -04 | 🌐 Observed pond-incidence coverage: 2018 0.971 | 2023-24 0.971 | 2021-22 median 0.958 | target C = 0.945 
+   season q   SC   qTD    lo    hi obs_coverage
+1 2018-19 0 0.94 18.84 14.58 23.10         0.97
+2 2021-22 0 0.94 23.65 21.54 27.69         0.96
+3 2023-24 0 0.94 21.95 17.93 25.98         0.97
+4 2018-19 1 0.94 15.46 13.37 17.55         0.97
+5 2021-22 1 0.94 19.85 18.33 21.86         0.96
+6 2023-24 1 0.94 18.59 16.56 20.62         0.97
+7 2018-19 2 0.94 13.33 11.67 15.00         0.97
+8 2021-22 2 0.94 17.35 15.98 18.77         0.96
+9 2023-24 2 0.94 16.59 15.03 18.14         0.97
+2026-12-11 12:22:26 -04 | 🔍 Pond samples: 24 | usable: 23 | n range 15-154 | target C = 0.936 
+# A tibble: 3 × 7
+      q n_ponds median_2018 median_2023 median_change prop_increase wilcoxon_p
+  <dbl>   <dbl>       <dbl>       <dbl>         <dbl>         <dbl>      <dbl>
+1     0      11        6.69        8.34          2.08         0.818      0.068
+2     1      11        3.98        6.06          2.65         0.727      0.083
+3     2      11        2.80        5.02          2.45         0.727      0.068
+# A tibble: 2 × 7
+  season  n_ponds     C gamma_C alpha_C beta_C beta_obs
+  <chr>     <dbl> <dbl>   <dbl>   <dbl>  <dbl>    <dbl>
+1 2018-19      11 0.936    13.0    6.69   1.94     2.75
+2 2023-24      11 0.936    16.4    8.43   1.94     2.43
+2026-12-11 12:22:27 -04 | ✅ Done 

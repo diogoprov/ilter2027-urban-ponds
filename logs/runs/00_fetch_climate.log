@@ -1,0 +1,14 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+2026-12-11 12:35:18 -04 | 🌡️ POWER file: /Users/diogoborgesprovete/Library/CloudStorage/Box-Box/Meus Artigos/2027 - ILTER poster beta temporal/data/raw/climate/nasapower_daily_campo_grande_1991_2024.csv 
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+Error in checkForRemoteErrors(val) : 
+  8 nodes produced errors; first error: objeto de tipo 'closure' não possível dividir em subconjuntos
+Calls: read_cogs ... clusterApply -> staticClusterApply -> checkForRemoteErrors
+Execução interrompida

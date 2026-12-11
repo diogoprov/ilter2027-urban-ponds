@@ -1,0 +1,31 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+2026-12-11 13:53:50 -04 | 🌧️ Rain source: chirps 
+2026-12-11 13:53:50 -04 | 📥 POWER days: 12235 | NA: 0 | CHIRPS v3 daily rows: 244700 NA: 0 negative: 0 
+# A tibble: 12 × 6
+   season  metric     value normal_mean     z pct_rank
+   <chr>   <chr>      <dbl>       <dbl> <dbl>    <dbl>
+ 1 2018-19 rain_fill  642.        601.   0.36     0.7 
+ 2 2018-19 tmax_mean   31.4        31.1  0.21     0.57
+ 3 2018-19 rh_mean     73.2        71.4  0.36     0.67
+ 4 2018-19 hot_days    17           8.8  0.89     0.8 
+ 5 2021-22 rain_fill 1182.       1300.  -0.75     0.33
+ 6 2021-22 tmax_mean   31.1        30.1  1.07     0.87
+ 7 2021-22 rh_mean     73.3        77.3 -1.03     0.1 
+ 8 2021-22 hot_days    31          16.0  0.83     0.8 
+ 9 2023-24 rain_fill  978.       1300.  -2.05     0   
+10 2023-24 tmax_mean   34.6        30.4  4.51     1   
+11 2023-24 rh_mean     63.0        74.3 -2.89     0.03
+12 2023-24 hot_days   139          23.8  4.87     1   
+# A tibble: 2 × 4
+  season  n_visits rain_pre30_median prop_dry
+  <chr>      <int>             <dbl>    <dbl>
+1 2021-22      101             183.     0    
+2 2023-24       35              98.5    0.143
+2026-12-11 13:53:50 -04 | 🗺️ Within-season CV of pond rainfall: 2018-19 0.018; 2021-22 0.017; 2023-24 0.027 
+# A tibble: 3 × 4
+  pair              n_ponds rho_D_rainchange     p
+  <chr>               <int>            <dbl> <dbl>
+1 2018-19 → 2021-22      12            0.132 0.682
+2 2018-19 → 2023-24      12           -0.410 0.185
+3 2021-22 → 2023-24      18            0.118 0.641
+2026-12-11 13:53:50 -04 | ✅ Done 

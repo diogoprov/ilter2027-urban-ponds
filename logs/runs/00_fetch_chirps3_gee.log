@@ -1,0 +1,21 @@
+2026-12-11 13:50:39 -04 | 📍 Ponds: 20 | lon -54.70289337 to -54.520917 | lat -20.60418774 to -20.33628578
+2026-12-11 13:50:43 -04 | 🛰️ UCSB-CHC/CHIRPS/V3/DAILY_RNL at 5566 m | 402 months | 4 workers
+2026-12-11 13:50:57 -04 | … 24/402 months
+2026-12-11 13:51:05 -04 | … 48/402 months
+2026-12-11 13:51:11 -04 | … 72/402 months
+2026-12-11 13:51:21 -04 | … 96/402 months
+2026-12-11 13:51:29 -04 | … 120/402 months
+2026-12-11 13:51:55 -04 | … 144/402 months
+2026-12-11 13:51:55 -04 | … 168/402 months
+2026-12-11 13:52:03 -04 | … 192/402 months
+2026-12-11 13:52:46 -04 | ⚠️ 2007-06 attempt 1: Too many concurrent aggregations.
+2026-12-11 13:52:57 -04 | … 216/402 months
+2026-12-11 13:52:57 -04 | … 240/402 months
+2026-12-11 13:52:57 -04 | … 264/402 months
+2026-12-11 13:52:57 -04 | … 288/402 months
+2026-12-11 13:53:06 -04 | … 312/402 months
+2026-12-11 13:53:15 -04 | … 336/402 months
+2026-12-11 13:53:22 -04 | … 360/402 months
+2026-12-11 13:53:32 -04 | … 384/402 months
+2026-12-11 13:53:38 -04 | 🧾 rows 244700 (expected 244700) | NA 0 | negative 0
+2026-12-11 13:53:38 -04 | ✅ Written /Users/diogoborgesprovete/Library/CloudStorage/Box-Box/Meus Artigos/2027 - ILTER poster beta temporal/data/raw/climate/chirps3_daily_ponds_1991_2024.csv

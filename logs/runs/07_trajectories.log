@@ -1,0 +1,16 @@
+2026-12-11 12:27:15 -04 | 📥 Core ponds: 12 | draws: 199 | figure draw: 223 
+Houve 48 avisos (use warnings() para vê-los)
+2026-12-11 12:27:16 -04 | 📏 Undefined angle/directionality (zero-length segment): 16 of 2388 
+# A tibble: 8 × 4
+  metric           median     lo    hi
+  <chr>             <dbl>  <dbl> <dbl>
+1 directionality    0.348  0.322 0.371
+2 net               0.638  0.638 0.638
+3 prop_seg1_longer  0.75   0.583 0.833
+4 rho_net_urb       0.127  0.127 0.127
+5 rho_path_urb     -0.324 -0.669 0.064
+6 seg1              0.659  0.626 0.704
+7 seg2              0.544  0.491 0.597
+8 straightness      0.539  0.499 0.581
+2026-12-11 12:27:16 -04 | 🗺️ Trajectory PCoA axes: 22.4 %, 11.6 % 
+2026-12-11 12:27:16 -04 | ✅ Done 

@@ -1,0 +1,23 @@
+# Raw data (read-only)
+
+Byte-identical copies made on 2026-12-11; checksums in `SHA256SUMS`. Do not edit; originals stay in place.
+
+| File | Source | Content |
+|---|---|---|
+| `carol_2018/presence_ausence.txt` | `Meus Artigos/Dados composição LTER Campo Grande/Dados anuros - Mestrado Carol Ganci/` | 20 ponds (P1–P20, Carol's numbering) × 20 taxa, 0/1, Oct–Dec 2018 (Ganci et al. 2021, Urban Ecosystems, doi:10.1007/s11252-021-01174-8). No NA. |
+| `carol_2018/coord_utm.txt` | same folder | Pond, East, North; UTM 21S (WGS 84, EPSG:32721), metres. Header has a trailing tab. |
+| `carol_2018/Supplementary_material_sugsDiogo.doc` | `Meus Artigos/[2021] Mestrado Carol Ganci/manuscrito/` (added 2026-12-11) | Supplementary material of Ganci et al. (2021). Table S2 = abundance (individuals) of 20 species in ponds P1–P20 (Carol's numbering), summed over the 3 visits, 835 individuals; parsed by `analysis/01_build_data.R` (needs macOS `textutil`). Its 0/1 pattern matches `presence_ausence.txt` in all 400 cells. Table S1 = pond area and land cover. |
+| `marcos_2021/tabela_composiçao_doutorado.xlsx` | `Meus Artigos/Dados composição LTER Campo Grande/` | Sheet 1: one row per pond visit (`date`, `loc` = Marcos pond number, `help` = field assistant), 28 species codes, 0/1. Nov 2021–Dec 2022; only Jul 2021–Jun 2022 is used. Codes mapped in `data/derived/taxonomy.csv`. |
+| `marcos_2021/Tabela_composição_doc_Marcos+Leandro.xlsx` | same folder | Summary composition table (not used for composition) and sheet `Informações da % de urb` with UTM 21S coordinates of Marcos's 19 ponds (P01–P26). |
+| `leandro_2023/abundance.txt` | `Meus Artigos/2026-Leandro Cap 1/data/derived/cleaned/` (corrected 2026-11-20) | 40 ponds (20 `_cg` Campo Grande, 20 `_sjc` São José dos Campos) × 44 species, counts. Only `_cg` used, converted to 0/1. |
+| `leandro_2023/environment.txt` | same | One survey date and pond environment per pond (area, depth, hydroperiod, fish, vegetation, urban heat and land-surface temperature metrics); used as pond covariates. |
+| `leandro_2023/traits.txt` | `2026-Leandro Cap 1/data/derived/cleaned/` (added 2026-12-11) | One row per measured individual: `local`, `region`, `data` (date), `individuo`, `especie`, mass (g) and morphometrics (mm). Holds 2021-22 and 2023-24 dates. Only a subset of individuals was measured: 125 of 189 CG pond × species presences of 2023-24 have a dated record, so visit histories derived from it are incomplete. |
+| `leandro_2023/ponds_coord.txt` | same | lon, lat (WGS 84, EPSG:4326). |
+| `leandro_2023/urban_cover_annual.csv` | `2026-Leandro Cap 1/data/derived/spatial/` | MapBiomas Collection 9 urban area (class 24) within 500 m, % per pond and year, 1985–2022 (Google Earth Engine). |
+
+Pond IDs differ in each dataset; `data/derived/crosswalk.csv` links them by coordinates.
+
+## climate/ (downloaded by `analysis/00_fetch_climate.R`, 2026-12-11; read-only)
+- `nasapower_daily_campo_grande_1991_2024.csv`: NASA POWER daily (MERRA-2-based meteorology, ~0.5° × 0.625°) at the centroid of the 20 Campo Grande ponds (mean lon/lat of `leandro_2023/ponds_coord.txt`, WGS84: −54.616, −20.456), 1991-01-01 to 2024-06-30. Fields: `YYYYMMDD` (date), `T2M_MAX`, `T2M_MIN`, `T2M` (°C, 2 m), `PRECTOTCORR` (mm/day), `RH2M` (%), plus `LON`, `LAT`, `YEAR`, `MM`, `DD`, `DOY`. POWER nodata is −999; none present. 12,235 days, no NA.
+- `chirps3_daily_ponds_1991_2024.csv`: CHIRPS v3 daily precipitation, Earth Engine asset `UCSB-CHC/CHIRPS/V3/DAILY_RNL` (0.05°, ~5.6 km; pentad totals partitioned into days with ERA5), value of the cell under each pond (`analysis/00_fetch_chirps3_gee.py`, EE project `leandrocgr`). Fields: `date`, `pond` (Leandro's ID, `Pxx_cg`), `pr` (mm/day; empty = NA, none present). 244,700 rows = 12,235 days × 20 ponds. Ponds in the same cell share values (within-season CV of pond totals 2–3%).
+- `chirps3_parts/`: the same data as monthly checkpoint files (`YYYY-MM.csv`), kept so a rerun resumes.

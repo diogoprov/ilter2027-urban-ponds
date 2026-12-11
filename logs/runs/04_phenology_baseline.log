@@ -1,0 +1,18 @@
+2026-12-11 12:20:34 -04 | 📥 Ponds with >= 4 visits: 18 
+2026-12-11 12:21:08 -04 | 📅 Leandro ponds with both windows: 8 
+# A tibble: 6 × 5
+  type                                        n_ponds D_median D_q25 D_q75
+  <chr>                                         <int>    <dbl> <dbl> <dbl>
+1 2021-22 first 2 vs last 2 visits                 18    0.351 0.218 0.409
+2 2021-22 random 2+2 visits                        18    0.251 0.204 0.333
+3 2023-24 early vs late visit (dated records)       8    0.679 0.575 0.723
+4 between: 2018-19 → 2021-22                       13    0.4   0.286 0.467
+5 between: 2018-19 → 2023-24                       12    0.4   0.260 0.542
+6 between: 2021-22 → 2023-24                       18    0.333 0.210 0.464
+# A tibble: 3 × 5
+  pair              n_ponds excess_median prop_ponds_above_baseline sign_test_p
+  <chr>               <int>         <dbl>                     <dbl>       <dbl>
+1 2018-19 → 2021-22      12        0.166                      0.917     0.00635
+2 2018-19 → 2023-24      12        0.0868                     0.75      0.0654 
+3 2021-22 → 2023-24      18        0.0309                     0.611     0.210  
+2026-12-11 12:21:08 -04 | ✅ Done 

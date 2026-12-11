@@ -1,0 +1,40 @@
+# Derived data
+
+All files are written by `analysis/*.R` (the script number is given in the table); rerun the scripts rather than editing them.
+Pond key everywhere is `marcos` (Marcos Severgnini's pond numbering, P01–P26).
+
+| File | Script | Fields |
+|---|---|---|
+| `crosswalk.csv` | 01 | `marcos`, `carol`, `leandro` (NA = no pond within 300 m), `dist_carol_m`, `dist_leandro_m` (distance to nearest pond, m, even when unmatched), `n_seasons` (1–3) |
+| `taxonomy.csv` | 01 | `dataset`, `original` name/code, harmonised `taxon` (`Elachistocleis_spp` pools the genus) |
+| `pa_long.csv` | 01 | `marcos`, `taxon`, `pa` (0/1), `season` (`2018-19`, `2021-22_full` = all of Marcos's visits, `2023-24`). Only taxa recorded in that dataset appear; missing taxon = not detected. |
+| `marcos_draws.rds` | 01 | list of 999 matrices (19 ponds × 32 taxa, 0/1), each from 2 random visits per pond (seed 20261211) |
+| `pond_covariates.csv` | 01 | IDs, `urb_2018`, `urb_2021`, `urb_2022`: % urban cover within 500 m (MapBiomas C9); pond environment from Leandro (one survey, 2023-24): `area` (m²), `prof` (depth, cm), `float_veg` (%), `hydroperiod` (permanente/temporaria), `fish` (yes/no), `mean_heat`, `mean_temp`, `tvariance_temporal` (landscape thermal metrics; units and sources undocumented in Leandro's files, to confirm). No NA. |
+| `abund_long.csv` | 01 | `marcos`, `taxon`, `abund` (individuals), `season`: 2018-19 (Carol, Table S2, summed over 3 visits, marked individuals) and 2023-24 (Leandro). No counts exist for 2021-22. |
+| `marcos_visits.csv` | 01 | `marcos`, `date`, `taxon`, `pa` (0/1): Marcos's per-visit detections, Jul 2021–Jun 2022. |
+| `leandro_dated.csv` | 01 | `leandro`, `marcos`, `date`, `taxon`: 2023-24 detections with a date, from measured individuals only (113 pond × taxon; 61 presences have no dated record). |
+| `temporal_beta_draws.csv` | 02 | per `pair` × `marcos` × `draw`: `a` shared, `b` lost, `c` gained taxa; `S1`, `S2` richness; `D`, `B`, `C`; `beta_sim`, `beta_sne`. Pair 2018→2023 has only draw 1 (no Marcos data). |
+| `temporal_beta_summary.csv` | 02 | median and 2.5/97.5% quantiles over draws per pair × pond × stat |
+| `temporal_beta_overview.csv` | 02 | mean over ponds per draw, then median [95% interval]; `ponds` = all available or core (3 seasons) |
+| `tbi_tests.csv` | 02 | TBI permutation test per pond × pair: `TBI_median`, `share_p05` (share of 199 draws with p < 0.05, uncorrected), `B_minus_C_p_median` (paired t-test of B vs C across ponds) |
+| `spatial_beta_draws.csv` | 03 | per season × draw: `beta.SOR`, `beta.SIM`, `beta.SNE` (multi-site, 12 core ponds), `gamma`, `alpha` (mean richness) |
+| `permanova_draws.csv`, `dispersion_draws.csv` | 03 | PERMANOVA (season, permutations within pond) and PERMDISP per draw (199 draws, 999 permutations) |
+| `pcoa_scores_median_draw.csv` | 03 | PCoA scores of √Sørensen for the draw with median 2021-22 βSOR |
+| `phenology_baseline_draws.csv` | 04 | `marcos`, `draw`, `D` between two disjoint random 2-visit samples of 2021-22, `D_early_late` (first 2 vs last 2 visits), `n_visits_pond`; 18 ponds with ≥ 4 visits |
+| `phenology_baseline.csv` | 04 | per pond: baseline `D` by `type` (random, early vs late, and Leandro early vs late from dated records), `n_na` |
+| `phenology_vs_between.csv` | 04 | per pair × pond: between-year `D`, `D_within` (random baseline), `excess`; per pair: share of ponds above baseline and sign-test p |
+| `coverage_gamma.csv` | 05 | gamma Hill numbers (q = 0, 1, 2) of the 12 core ponds at common pond-incidence coverage `SC`; `lo`/`hi` = bootstrap 95% CI (2018-19, 2023-24) or 95% range over 199 draws (2021-22); `obs_coverage` |
+| `coverage_alpha.csv` | 05 | per pond (Carol, Leandro): Hill numbers at common abundance coverage `SC`, sample size `n`, `S.obs`, observed coverage `SC(n)` |
+| `coverage_betaC.csv` | 05 | `gamma_C`, `alpha_C`, `beta_C` = gamma/mean alpha at coverage `C`, raw Whittaker `beta_obs`; ponds with counts in both seasons |
+| `ecopart_draws.csv`, `ecopart_summary.csv` | 06 | change in multi-site Whittaker's β between seasons, four components (extinction/colonization × homogenization/differentiation) and `Total change` (negative = homogenization); per draw and summarised; abundance-based (Baselga) rows for 2018→2023 |
+| `ecopart_urban_summary.csv` | 06 | same within more and less urban core ponds (split at the median urban cover, 27.7%) |
+| `ecopart_species.csv` | 06 | species-level contributions, 2018-19 → 2023-24, P/A and abundance; `ponds_2018`, `ponds_2023` |
+| `khattar_draws.csv`, `khattar_summary.csv` | 06 | Khattar et al. partition of BDtotal into Space, Time and SPT for Total, Turnover and Nestedness: `share` of BDtotal, `avg_contribution` (per entry), and for Total a null (species shuffled among seasons within ponds, 99 per draw): `null_mean`, `ses`, `p_lower` |
+| `trajectory_metrics_draws.csv`, `trajectory_metrics.csv`, `trajectory_summary.csv` | 07 | ecotraj metrics per pond (√Sørensen): segment lengths, `path`, `net_2018_2023`, `directionality`, `angle_deg` (NA = not applicable, zero-length segment), `straightness` = net/path; summary over draws incl. Spearman ρ with urban cover |
+| `trajectory_pcoa.csv` | 07 | PCoA scores of the trajectory space for the figure draw |
+| `climate_season.csv` | 08 | per season × metric (`rain_fill`, `tmax_mean`, `rh_mean`, `hot_days`): `value`, 1991–2020 `normal_mean`, `normal_sd`, `z`, `pct_rank`; `rain_source` (`chirps` or `nasapower`) |
+| `climate_visits.csv` | 08 | per dated visit: rain in the 30 days before (mm; CHIRPS per pond, or the NASA POWER city series) |
+| `climate_ponds.csv` | 08 | only when CHIRPS is available. Per pair × pond: CHIRPS rain since 1 Sep in each season, `abs_rain_change`, `D` |
+| `drivers_effects.csv`, `drivers_diagnostics.csv` | 10 | one beta-binomial GLMM per covariate: standardised slope (median, 95% CI, P > 0); per-fit R-hat, ESS, divergences |
+| `species_change_size.csv` | 10 | per taxon: core ponds occupied 2018 and 2023, `occ_change`, median SVL (mm, Leandro), ecopart contributions |
+| `model_D_*` | 09 | brms fit (`.rds`), fixed effects, diagnostics, expected D per pair, contrasts, fitted curves |
