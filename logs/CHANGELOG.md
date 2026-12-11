@@ -58,3 +58,8 @@
 ## 2026-12-11 17:05 America/Campo_Grande — funder logos
 
 - Added `manuscript/poster/logos/{cnpq,capes,fundect}.png` from the official CNPq, CAPES, and FUNDECT visual-identity pages (gov.br, fundect.ms.gov.br); sources documented in `manuscript/poster/logos/README.md`. Replaced the funder placeholders in the poster.
+
+## 2026-12-11 17:10 America/Campo_Grande — richness animation
+
+- `analysis/14_animations.R` stage 3 writes `figures/web/anim_richness.gif` (12 core ponds on the OSM map, observed
+  richness per season); added to `website/index.qmd`.

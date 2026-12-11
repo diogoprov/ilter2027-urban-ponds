@@ -46,7 +46,8 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
     `figures/poster/`; layout and rationale in `manuscript/poster_plan.md`. P1 uses OpenStreetMap tiles
     (maptiles, keyless; cached in `data/derived/basemap_tiles/`, not tracked).
 14. `analysis/14_animations.R` – animated trajectories of the 12 core ponds in PCoA space →
-    `figures/web/anim_trajectories.gif` (illustration; one effort-matched 2021-22 draw).
+    `figures/web/anim_trajectories.gif` (illustration; one effort-matched 2021-22 draw), and observed richness per pond on the
+    OSM map → `figures/web/anim_richness.gif` (2021-22 = median of the 999 effort-matched draws of 02).
 
 Poster: `manuscript/poster/poster_ilter2027.typ` (A0 portrait, Typst), compiled from the project root with
 `quarto typst compile --root . manuscript/poster/poster_ilter2027.typ`; logos in `manuscript/poster/logos/`.

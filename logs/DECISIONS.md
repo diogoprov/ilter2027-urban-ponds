@@ -101,3 +101,9 @@
 - DBP chose a single public repository (raw data, code, and site) over a private compendium plus a public site-only
   repository, accepting that the unpublished Marcos 2021, Leandro 2023, and Carol 2018 composition data become public.
   Checked before pushing: no API keys or credential files in tracked files or history.
+
+## 2026-12-11 17:10 America/Campo_Grande — richness GIF uses effort-matched observed richness
+
+- 2018-19 and 2023-24 richness are the full surveys; 2021-22 is the median S over the 999 effort-matched draws of 02,
+  because Marcos's full visit set would inflate richness. Shown as raw counts (median 6 / 8 / 9 per pond); the
+  coverage-standardized comparison stays in 05 / P4, which has only 2018-19 and 2023-24 (counts).
