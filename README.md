@@ -53,6 +53,7 @@ analysis/        numbered scripts
 figures/         poster figures (png 300 dpi + pdf) and SI diagnostics
 logs/            CHANGELOG.md, DECISIONS.md, runs/ (console logs)
 archive/         retired files
+manuscript/      ILTER 2027 abstract draft (abstract_ilter2027.md)
 R/               helper code (Khattar et al. BD_partition)
 renv/, renv.lock package environment
 ```
