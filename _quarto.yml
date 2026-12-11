@@ -1,0 +1,27 @@
+# Quarto website for the poster QR code. Only website/ is rendered; analysis/*.R are run separately.
+project:
+  type: website
+  render:
+    - website/index.qmd
+    - website/figures.qmd
+    - website/methods.qmd
+  output-dir: docs   # GitHub Pages can serve this folder
+
+website:
+  title: "Urban pond frogs · ILTER 2027"
+  navbar:
+    left:
+      - href: website/index.qmd
+        text: Overview
+      - href: website/figures.qmd
+        text: Figures
+      - href: website/methods.qmd
+        text: Methods and code
+  page-footer:
+    center: "Preliminary results · Biodiversity Synthesis Lab, UFMS"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    fig-align: center

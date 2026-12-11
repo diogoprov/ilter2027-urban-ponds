@@ -34,3 +34,12 @@
 
 - Added `analysis/13_poster_figures.R` → `figures/poster/P1_design … P6_synchrony` (.pdf, .png). Working figures fig1–fig9 unchanged.
 - `data/derived/README.md`: corrected the date range of `marcos_visits.csv`.
+
+## 2026-12-11 16:50 America/Campo_Grande — poster layout, animation, and website
+
+- Added `manuscript/poster/poster_ilter2027.typ` (+ compiled PDF) and `manuscript/poster/logos/` (LSB logo copied from
+  Dropbox/UFMS/Laboratório/LogoTipo; UFMS logo cropped from the 2015 letterhead `UFMS-timbre_2015.png`).
+- Added `analysis/14_animations.R` → `figures/web/anim_trajectories.gif`.
+- Added Quarto website: `_quarto.yml`, `website/{index,figures,methods}.qmd`, rendered to `docs/`.
+- `analysis/13_poster_figures.R`: P1 on an OpenStreetMap basemap; tile cache `data/derived/basemap_tiles/` git-ignored.
+- renv: added maptiles, tidyterra, gganimate, gifski.

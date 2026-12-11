@@ -1,0 +1,86 @@
+[
+  {
+    "objectID": "website/methods.html",
+    "href": "website/methods.html",
+    "title": "Methods and code",
+    "section": "",
+    "text": "All analyses are scripted in R and run in numbered order from the project root; package versions are pinned with renv."
+  },
+  {
+    "objectID": "website/methods.html#references",
+    "href": "website/methods.html#references",
+    "title": "Methods and code",
+    "section": "References",
+    "text": "References\n\nChao A, et al. (2021) Methods in Ecology and Evolution 12:1926. doi:10.1111/2041-210X.13682\nEngel T, et al. (2021) Ecosphere 12:e03745. doi:10.1002/ecs2.3745\nSevergnini MR, de Oliveira MM, Valério LM, Provete DB (2024) Ecology and Evolution 14:e70628. doi:10.1002/ece3.70628\nTatsumi S, et al. (2021) Ecology Letters 24:1063. doi:10.1111/ele.13720\n\nMap tiles © OpenStreetMap contributors."
+  },
+  {
+    "objectID": "website/index.html",
+    "href": "website/index.html",
+    "title": "Temporal beta diversity of pond anurans in a Neotropical city",
+    "section": "",
+    "text": "Diogo B. Provete, Carolina C. Ganci, Marcos R. Severgnini, Leandro B. C. Menezes, and Maurício Almeida-Gomes\nUrban pond frog communities in Campo Grande, central Brazil, changed between seasons little more than repeated sampling within one season would predict, and the extreme 2023-24 El Niño did not produce the largest change."
+  },
+  {
+    "objectID": "website/index.html#ponds-moving-through-composition-space",
+    "href": "website/index.html#ponds-moving-through-composition-space",
+    "title": "Temporal beta diversity of pond anurans in a Neotropical city",
+    "section": "Ponds moving through composition space",
+    "text": "Ponds moving through composition space\n\n\n\nEach point is one of the 12 ponds sampled in all three seasons, placed by its species composition (PCoA of √Sørensen dissimilarity) and shaded by urban cover within 500 m. Notice that most ponds move short distances, and that the largest shift happens between 2018-19 and 2021-22, not into the extreme 2023-24 season. The 2021-22 positions come from one effort-matched draw, so the animation illustrates trajectories; inference is in the figures."
+  },
+  {
+    "objectID": "website/index.html#take-home",
+    "href": "website/index.html#take-home",
+    "title": "Temporal beta diversity of pond anurans in a Neotropical city",
+    "section": "Take-home",
+    "text": "Take-home\n\nChange between seasons was mostly within sampling noise.\nThe extreme 2023-24 season did not produce the largest compositional change.\nSeason, observer, and protocol are confounded, so we cannot attribute change to climate.\nThus, these urban pond communities seem to be resilient to a single extreme season, and within-season baselines are needed before interpreting temporal turnover in long-term monitoring.\n\nDownload the poster (PDF)"
+  },
+  {
+    "objectID": "website/figures.html",
+    "href": "website/figures.html",
+    "title": "Figures",
+    "section": "",
+    "text": "Twenty ponds in Campo Grande on an OpenStreetMap basemap, shaded by urban cover within 500 m; circles mark the 12 ponds sampled in all three seasons, and the diamond marks the São Vicente reference site. The timeline shows the survey windows."
+  },
+  {
+    "objectID": "website/figures.html#study-design",
+    "href": "website/figures.html#study-design",
+    "title": "Figures",
+    "section": "",
+    "text": "Twenty ponds in Campo Grande on an OpenStreetMap basemap, shaded by urban cover within 500 m; circles mark the 12 ponds sampled in all three seasons, and the diamond marks the São Vicente reference site. The timeline shows the survey windows."
+  },
+  {
+    "objectID": "website/figures.html#climate-context",
+    "href": "website/figures.html#climate-context",
+    "title": "Figures",
+    "section": "Climate context",
+    "text": "Climate context\n\n\n\nSeason weather as standardized anomalies against 1991–2020 (CHIRPS v3 rain, NASA POWER temperature and humidity). Notice that 2023-24 was the driest and hottest season of the record."
+  },
+  {
+    "objectID": "website/figures.html#change-against-a-within-season-baseline",
+    "href": "website/figures.html#change-against-a-within-season-baseline",
+    "title": "Figures",
+    "section": "Change against a within-season baseline",
+    "text": "Change against a within-season baseline\n\n\n\nSørensen dissimilarity between two disjoint sets of visits to the same pond in 2021-22 (grey) and between seasons (blue). Only the 2018-19 to 2021-22 interval exceeds the baseline."
+  },
+  {
+    "objectID": "website/figures.html#diversity-and-homogenization",
+    "href": "website/figures.html#diversity-and-homogenization",
+    "title": "Figures",
+    "section": "Diversity and homogenization",
+    "text": "Diversity and homogenization\n\n\n\nLeft: species richness per pond at equal sample coverage. Right: net change in spatial beta diversity for less and more urban ponds, partitioned following Tatsumi et al. (2021)."
+  },
+  {
+    "objectID": "website/figures.html#what-explains-change",
+    "href": "website/figures.html#what-explains-change",
+    "title": "Figures",
+    "section": "What explains change?",
+    "text": "What explains change?\n\n\n\nStandardized slopes (95% credible intervals) from one beta-binomial GLMM per pond attribute. All intervals overlap zero."
+  },
+  {
+    "objectID": "website/figures.html#a-constant-protocol-reference",
+    "href": "website/figures.html#a-constant-protocol-reference",
+    "title": "Figures",
+    "section": "A constant-protocol reference",
+    "text": "A constant-protocol reference\n\n\n\nSão Vicente, monthly 2014–2017 (Severgnini et al. 2024). Top: deseasonalized abundance anomalies per species. Bottom: variance ratio against a cyclic-shift null; values near 1 mean species fluctuate independently."
+  }
+]

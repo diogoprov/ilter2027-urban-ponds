@@ -49,11 +49,17 @@ Out of the poster (SI via QR): fig1 (per-pond B/C), fig2 (multi-site beta), fig3
 
 Figures P1–P6 done in `figures/poster/` (PDF vector + PNG 300 dpi, 25 cm wide) by `analysis/13_poster_figures.R`,
 assuming A0 portrait and a points-only map. P4 shows 2018 → 2021 and 2021 → 2023 only: the 2018 → 2023 urban split
-has no interval (single surveys at both ends). Next: poster layout (text blocks, header, QR).
+has no interval (single surveys at both ends).
+
+Update 16:50: poster laid out in Typst (`manuscript/poster/poster_ilter2027.typ` → PDF, one A0 page, 3 columns).
+P1 now on an OpenStreetMap basemap. LSB and UFMS logos in the header. Website (Quarto, `website/` → `docs/`)
+with the animated PCoA trajectories, all figures, and the script list; it is meant to be served from GitHub Pages
+and reached by the QR code. Still open: CNPq, CAPES, and FUNDECT logo files; QR (needs the final URL);
+affiliations and contact; `[CITAR: codyn; variance ratio]`.
 
 ## Open decisions for DBP
 
-- Poster size and orientation; institutional logos and funding acknowledgement text.
+- Poster size and orientation; funding acknowledgement text and grant numbers.
 - Middle-author order and affiliations.
-- Whether the map (P1) is worth a new dependency (geobr) or uses pond points only.
+- Which GitHub repository serves the website (the compendium has no remote).
 - Whether D vs urban (fig4) stays as a panel or only the coefficient plot.

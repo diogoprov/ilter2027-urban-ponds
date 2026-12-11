@@ -1,0 +1,21 @@
+---
+title: "Figures"
+---
+
+## Study design
+![Twenty ponds in Campo Grande on an OpenStreetMap basemap, shaded by urban cover within 500 m; circles mark the 12 ponds sampled in all three seasons, and the diamond marks the São Vicente reference site. The timeline shows the survey windows.](../figures/poster/P1_design.png)
+
+## Climate context
+![Season weather as standardized anomalies against 1991–2020 (CHIRPS v3 rain, NASA POWER temperature and humidity). Notice that 2023-24 was the driest and hottest season of the record.](../figures/poster/P2_climate.png)
+
+## Change against a within-season baseline
+![Sørensen dissimilarity between two disjoint sets of visits to the same pond in 2021-22 (grey) and between seasons (blue). Only the 2018-19 to 2021-22 interval exceeds the baseline.](../figures/poster/P3_baseline.png)
+
+## Diversity and homogenization
+![Left: species richness per pond at equal sample coverage. Right: net change in spatial beta diversity for less and more urban ponds, partitioned following Tatsumi et al. (2021).](../figures/poster/P4_diversity.png)
+
+## What explains change?
+![Standardized slopes (95% credible intervals) from one beta-binomial GLMM per pond attribute. All intervals overlap zero.](../figures/poster/P5_drivers.png)
+
+## A constant-protocol reference
+![São Vicente, monthly 2014–2017 (Severgnini et al. 2024). Top: deseasonalized abundance anomalies per species. Bottom: variance ratio against a cyclic-shift null; values near 1 mean species fluctuate independently.](../figures/poster/P6_synchrony.png)

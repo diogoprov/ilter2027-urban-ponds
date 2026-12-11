@@ -19,3 +19,11 @@ logs/scratch/
 
 # CHIRPS v3 monthly checkpoints (duplicate the combined file; kept on disk for resume)
 data/raw/climate/chirps3_parts/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# map tile cache (re-downloaded by 13_poster_figures.R)
+data/derived/basemap_tiles/
+# Quarto build cache
+.quarto/

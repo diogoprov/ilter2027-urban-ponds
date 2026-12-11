@@ -1,0 +1,30 @@
+---
+title: "Methods and code"
+---
+
+All analyses are scripted in R and run in numbered order from the project root; package versions are pinned with `renv`.
+
+| Step | Script | What it does |
+|---|---|---|
+| 00 | `analysis/00_fetch_climate.R`, `00_fetch_chirps3_gee.py` | Download climate series |
+| 01 | `analysis/01_build_data.R` | Assemble the three surveys and match ponds |
+| 02–03 | `analysis/02_beta_temporal.R`, `03_beta_spatial.R` | Temporal and spatial Sørensen dissimilarity |
+| 04 | `analysis/04_phenology_baseline.R` | Within-season baseline |
+| 05 | `analysis/05_coverage.R` | Coverage-based Hill numbers and β (iNEXT.3D) |
+| 06 | `analysis/06_partitions.R` | Partitioning of change in spatial β (ecopart) |
+| 07 | `analysis/07_trajectories.R` | Trajectories in composition space |
+| 08 | `analysis/08_climate.R` | Climate anomalies against 1991–2020 |
+| 09–10 | `analysis/09_model_urbanisation.R`, `10_model_drivers.R` | Beta-binomial GLMMs (brms) |
+| 11 | `analysis/11_figures.R` | Working figures |
+| 12 | `analysis/12_synchrony_saovicente.R` | Synchrony in the São Vicente monthly series |
+| 13 | `analysis/13_poster_figures.R` | Poster figures |
+| 14 | `analysis/14_animations.R` | Animated trajectories for this site |
+
+## References
+
+- Chao A, et al. (2021) *Methods in Ecology and Evolution* 12:1926. [doi:10.1111/2041-210X.13682](https://doi.org/10.1111/2041-210X.13682)
+- Engel T, et al. (2021) *Ecosphere* 12:e03745. [doi:10.1002/ecs2.3745](https://doi.org/10.1002/ecs2.3745)
+- Severgnini MR, de Oliveira MM, Valério LM, Provete DB (2024) *Ecology and Evolution* 14:e70628. [doi:10.1002/ece3.70628](https://doi.org/10.1002/ece3.70628)
+- Tatsumi S, et al. (2021) *Ecology Letters* 24:1063. [doi:10.1111/ele.13720](https://doi.org/10.1111/ele.13720)
+
+Map tiles © OpenStreetMap contributors.

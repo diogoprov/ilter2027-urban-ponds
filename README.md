@@ -43,7 +43,14 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
 12. `analysis/12_synchrony_saovicente.R` – species synchrony (variance ratio, Loreau, Gross; codyn) and community
     stability in the São Vicente monthly series 2014–2017 (Severgnini et al. 2024), raw and deseasonalized; writes fig9.
 13. `analysis/13_poster_figures.R` – final poster figures P1–P6 at print size (one A0 column, 25 cm wide) into
-    `figures/poster/`; layout and rationale in `manuscript/poster_plan.md`.
+    `figures/poster/`; layout and rationale in `manuscript/poster_plan.md`. P1 uses OpenStreetMap tiles
+    (maptiles, keyless; cached in `data/derived/basemap_tiles/`, not tracked).
+14. `analysis/14_animations.R` – animated trajectories of the 12 core ponds in PCoA space →
+    `figures/web/anim_trajectories.gif` (illustration; one effort-matched 2021-22 draw).
+
+Poster: `manuscript/poster/poster_ilter2027.typ` (A0 portrait, Typst), compiled from the project root with
+`quarto typst compile --root . manuscript/poster/poster_ilter2027.typ`; logos in `manuscript/poster/logos/`.
+Website for the poster QR code: `quarto render` from the root (`_quarto.yml`, sources in `website/`, output in `docs/`).
 
 Run logs are in `logs/runs/`. Packages are pinned with `renv` (`renv.lock`; run `renv::restore()`);
 ecopart and cmdstanr come from GitHub/Stan repositories. The project is a git repository (no remote).
@@ -54,10 +61,11 @@ ecopart and cmdstanr come from GitHub/Stan repositories. The project is a git re
 data/raw/        read-only copies of the source files (SHA256SUMS); see data/raw/README.md
 data/derived/    everything the scripts write; see data/derived/README.md
 analysis/        numbered scripts
-figures/         working figures fig1–fig9 (png 300 dpi + pdf), SI diagnostics; figures/poster/ = final P1–P6
+figures/         working figures fig1–fig9 (png 300 dpi + pdf), SI diagnostics; figures/poster/ = final P1–P6; figures/web/ = GIF
+website/, docs/  Quarto site sources and rendered output (for GitHub Pages)
 logs/            CHANGELOG.md, DECISIONS.md, runs/ (console logs)
 archive/         retired files
-manuscript/      ILTER 2027 abstract draft (abstract_ilter2027.md)
+manuscript/      ILTER 2027 abstract draft, poster plan, poster/ (Typst source, PDF, logos)
 R/               helper code (Khattar et al. BD_partition)
 renv/, renv.lock package environment
 ```

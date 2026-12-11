@@ -81,3 +81,17 @@
 - Captions removed from images; they belong in the poster text. Season colours kept from 11_figures.R (validated; two below 3:1 contrast, so seasons also carry shape and text).
 - P4 urban split drops 2018 → 2023 (no uncertainty interval) and is titled as differentiation then homogenization, because less urban ponds differentiated in 2018 → 2021 (+0.31 [0.02, 0.63]) and homogenized in 2021 → 2023 (−0.52 [−0.84, −0.24]).
 - P1 shows 20 Leandro ponds; 2 lack urban cover (no Marcos/MapBiomas match) and are drawn grey.
+
+## 2026-12-11 16:50 America/Campo_Grande — basemap source, animation, and website
+
+- Basemap: standard OpenStreetMap tiles through maptiles, converted to grey and faded so the urban-cover fill of the
+  ponds dominates. CARTO Positron was tried first, but keyless requests now return a watermarked tile ("API key
+  required"); ggmap was not used because its Google/Stadia sources need a key and OSM needs none. Keys exist in
+  ~/.Renviron (GGMAP_GOOGLE_API_KEY, CARTO) if a keyed style is wanted later.
+- GIF shows composition (PCoA trajectories of the 12 core ponds) rather than richness, because trajectories are the
+  quantity the poster's argument is about; it uses the single effort-matched 2021-22 draw of 07, so it is labelled
+  an illustration, not inference.
+- Website is a Quarto site rendered to `docs/` so GitHub Pages can serve it; not published yet (no remote; DBP to
+  choose the repository).
+- Poster fitted to one A0 page by moving references, funding, and the QR into columns 2–3 instead of a full-width
+  footer; P1 and P6 printed at 88–90% of column width.

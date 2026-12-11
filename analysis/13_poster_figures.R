@@ -4,7 +4,7 @@
 #    Same data as the working figures of 11_figures.R and 12_synchrony_saovicente.R,
 #    redrawn at print size with one theme: large type, no captions inside the image
 #    (captions go in the poster text), short statement titles.
-#      P1_design      : pond map coloured by urban cover + survey timeline
+#      P1_design      : pond map on an OpenStreetMap/CARTO basemap, coloured by urban cover, + survey timeline
 #      P2_climate     : season weather anomalies vs 1991–2020
 #      P3_baseline    : within-season baseline vs between-year change (key figure)
 #      P4_diversity   : richness per pond at equal coverage + net homogenization by urban half
@@ -27,11 +27,17 @@ col_pc     <- c(Extinction = "#ec4647", Colonization = "#257de0")   # validated 
 enso_lab   <- c("2018-19" = "2018-19\nweak El Niño", "2021-22" = "2021-22\nLa Niña", "2023-24" = "2023-24\nstrong El Niño")
 pair_lab   <- c("2018-19 → 2021-22" = "2018 →\n2021", "2021-22 → 2023-24" = "2021 →\n2023", "2018-19 → 2023-24" = "2018 →\n2023")
 crs_utm    <- 31981  # SIRGAS 2000 / UTM zone 21S, metres (Campo Grande)
+basemap    <- "OpenStreetMap"  # standard OSM tiles, no API key (CARTO now watermarks keyless requests); attribution printed on the map
+map_fade   <- 0.45   # tiles converted to grey and faded towards white (0 = white, 1 = full grey) so pond colours dominate
+map_buffer <- 1500   # m around the ponds
+tile_cache <- here::here("data", "derived", "basemap_tiles")  # tiles cached so reruns do not hit the tile server
 
 suppressPackageStartupMessages({
   library(tidyverse)
   library(patchwork)
   library(sf)
+  library(maptiles)
+  library(tidyterra)
   library(here)
 })
 stamp <- function(...) cat(format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z", tz = "America/Campo_Grande"), "|", ..., "\n")
@@ -65,21 +71,30 @@ sv <- read.delim(here("data", "raw", "saovicente_2014_17", "siste_loc.txt")) |>
   st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
   st_transform(crs_utm) |>
   summarise(geometry = st_centroid(st_union(geometry)))
-bb <- st_bbox(st_union(ponds, sv))
-sb_x <- bb["xmin"]; sb_y <- bb["ymin"] - 600    # 2 km scale bar under the points
+ext <- st_as_sfc(st_bbox(st_union(ponds, sv))) |> st_buffer(map_buffer, endCapStyle = "SQUARE")
+tiles <- get_tiles(ext, provider = basemap, crop = TRUE, project = TRUE, cachedir = tile_cache)
+grey <- 0.30 * tiles[[1]] + 0.59 * tiles[[2]] + 0.11 * tiles[[3]]   # luminance
+grey <- 255 - (255 - grey) * map_fade
+tiles <- c(grey, grey, grey)
+names(tiles) <- c("red", "green", "blue")
+stamp("🗺️ Basemap:", basemap, "| tiles CRS:", terra::crs(tiles, describe = TRUE)$code, "| cells:", terra::ncell(tiles))
+bb <- st_bbox(ext)
+sb_x <- bb["xmin"] + 500; sb_y <- bb["ymin"] + 500    # 2 km scale bar inside the lower-left corner
 p1a <- ggplot() +
+  geom_spatraster_rgb(data = tiles, maxcell = Inf) +
   geom_sf(data = ponds, aes(fill = urb_2022, shape = set), size = 6, colour = "grey15", stroke = 0.8) +
   geom_sf(data = sv, shape = 23, size = 7, fill = "white", colour = "grey15", stroke = 1.2) +
   geom_sf_text(data = sv, label = "São Vicente\n(2014–17)", nudge_x = -1500, nudge_y = 1100, hjust = 1, size = base_pt / 3.6, lineheight = 0.9) +
   annotate("segment", x = sb_x, xend = sb_x + 2000, y = sb_y, yend = sb_y, linewidth = 1.5) +
-  annotate("text", x = sb_x + 1000, y = sb_y - 250, label = "2 km", vjust = 1, size = base_pt / 3.6) +
+  annotate("text", x = sb_x + 1000, y = sb_y + 250, label = "2 km", vjust = 0, size = base_pt / 3.6) +
   scale_fill_gradient(low = "#e6eef8", high = "#16365f", na.value = "grey70", name = "Urban cover\nwithin 500 m (%)\ngrey = not measured") +
   scale_shape_manual(values = c("Core (3 seasons)" = 21, "Other ponds" = 24), name = NULL) +
   guides(shape = guide_legend(override.aes = list(fill = "grey70")), fill = guide_colourbar(barheight = unit(5, "cm"))) +
-  coord_sf(datum = NA) +
+  coord_sf(crs = crs_utm, datum = NA, expand = FALSE) +
   theme_void(base_size = base_pt) +
-  theme(legend.position = "right", plot.title = element_text(face = "bold"), plot.title.position = "plot") +
-  labs(title = "20 ponds in Campo Grande, Brazil")
+  theme(legend.position = "right", plot.title = element_text(face = "bold"), plot.title.position = "plot",
+        plot.caption = element_text(size = rel(0.45), colour = "grey35")) +
+  labs(title = "20 ponds in Campo Grande, Brazil", caption = get_credit(basemap))
 cs <- read_csv(file.path(der, "climate_season.csv"), show_col_types = FALSE) |>
   distinct(season, survey_start, survey_end)
 tl <- bind_rows(cs |> transmute(label = enso_lab[season], start = survey_start, end = survey_end, season),

@@ -1,0 +1,21 @@
+---
+title: "Temporal beta diversity of pond anurans in a Neotropical city"
+subtitle: "ILTER 2027 Open Science Meeting · Session 19, Ecology for cities · preliminary results"
+---
+
+**Diogo B. Provete, Carolina C. Ganci, Marcos R. Severgnini, Leandro B. C. Menezes, and Maurício Almeida-Gomes**
+
+Urban pond frog communities in Campo Grande, central Brazil, changed between seasons little more than repeated sampling within one season would predict, and the extreme 2023-24 El Niño did not produce the largest change.
+
+## Ponds moving through composition space
+
+![Each point is one of the 12 ponds sampled in all three seasons, placed by its species composition (PCoA of √Sørensen dissimilarity) and shaded by urban cover within 500 m. Notice that most ponds move short distances, and that the largest shift happens between 2018-19 and 2021-22, not into the extreme 2023-24 season. The 2021-22 positions come from one effort-matched draw, so the animation illustrates trajectories; inference is in the figures.](../figures/web/anim_trajectories.gif){fig-alt="Animated ordination of 12 ponds across three seasons"}
+
+## Take-home
+
+- Change between seasons was mostly within sampling noise.
+- The extreme 2023-24 season did not produce the largest compositional change.
+- Season, observer, and protocol are confounded, so we cannot attribute change to climate.
+- Thus, these urban pond communities seem to be resilient to a single extreme season, and within-season baselines are needed before interpreting temporal turnover in long-term monitoring.
+
+[Download the poster (PDF)](../manuscript/poster/poster_ilter2027.pdf)
