@@ -119,3 +119,19 @@
   premise that free permutations would be too liberal did not hold; all three nulls give the same answer (no
   association, p ≥ 0.12). Validation of env_surrogates covers 280–400 sites, not 12, so this is a robustness check.
 - Trait null (community_index with SVL) not run: only 28 of 189 pond × species presences have a measured individual.
+
+## 2026-12-11 17:36 America/Campo_Grande — ABC model for the three surveys (set-up and pilot only)
+
+- Simulator: comdynamite::simulate_metacommunity on the 20 Campo Grande ponds with the regional pool and phylogeny of
+  comdynamite's `anurans`; niche axis = hydrology score, shifted each season by clim_effect × seasonal rain z
+  (CHIRPS v3, Sep–Apr); one step = one breeding season; 400 burn-in seasons with resampled 1991–2013 climate.
+- CRC enters as species mean ± SE (DBP's suggestion), drawn each simulation, scaling emigration as
+  (CRC / median)^b_size. Species measured once get the median relative SE of species with n ≥ 5 (0.019); the 26 pool
+  species never measured in Campo Grande keep the base emigration rate. No SVL was taken from the literature.
+- Adenomera diptyx and Elachistocleis spp. are outside the pool and tree and are left out of the statistics.
+- Observation: per-individual detection alone (observe_detection) made simulated communities almost static
+  (median D ≈ 0.05 vs observed 0.31–0.44), because tens of individuals are always detected. Added species
+  availability per visit (calling) and local extirpation; extirpation prior cut from [0, 0.3] to [0, 0.1] because
+  0.3 emptied half the pilot. With these, all 13 observed statistics fall inside the pilot's 90% range.
+- The availability step is written in the script, not in comdynamite; to move to the package (see below).
+- Not run yet: the 10,000-simulation table (≈ 1.5 min), abc_fit, recovery, and posterior predictive checks.

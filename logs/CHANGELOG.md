@@ -75,3 +75,9 @@
 - Added `analysis/15_spatial_null_urban.R` → `data/derived/spatial_null_urban{,_draws}.csv`; run log in
   `logs/runs/15_spatial_null_urban.log`.
 - renv: comdynamite 0.17.0.9000 from GitHub diogoprov/comdynamite@4faf557.
+
+## 2026-12-11 17:36 America/Campo_Grande — ABC set-up, spatial null on the methods page
+
+- Added `analysis/16_abc_setup.R` → `data/derived/{crc_species,abc_season_climate,abc_observed_stats,abc_pilot_table}.csv`;
+  run log `logs/runs/16_abc_setup_pilot.log`. Full table not run.
+- `website/methods.qmd`: spatial null paragraph and Viladomat et al. (2014) reference (checked on Crossref).

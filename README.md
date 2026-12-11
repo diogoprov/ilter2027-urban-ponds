@@ -51,6 +51,10 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
     climate anomaly series 2014–2024 with the survey windows → `figures/web/climate_series.{png,pdf}`.
 15. `analysis/15_spatial_null_urban.R` – association of temporal change with urban cover against spatial surrogates of
     urban cover (comdynamite::env_surrogates, parametric and variogram; Viladomat et al. 2014) and free permutations.
+16. `analysis/16_abc_setup.R` – process-based metacommunity simulation of the 20 ponds (comdynamite::simulate_metacommunity)
+    forced by seasonal rain, with body-size (CRC) scaled emigration and an availability × detection observation model,
+    plus the observed statistics and a 200-simulation pilot for random-forest ABC. The full reference table is off
+    (`run_table = FALSE`) until the model is agreed.
 
 Poster: `manuscript/poster/poster_ilter2027.typ` (A0 portrait, Typst), compiled from the project root with
 `quarto typst compile --root . manuscript/poster/poster_ilter2027.typ`; logos in `manuscript/poster/logos/`.
