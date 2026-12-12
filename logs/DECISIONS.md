@@ -188,3 +188,9 @@
   P = 0.72, moderate); full vs static environment is not resolvable (error 0.43), so the data say nothing about the
   rain forcing. Rejected alternative: reading the four-model choice (static, P = 0.61) as support for a constant
   environment, because static and full are confused in 25–31% of their own simulations.
+
+## 2026-12-11 23:45 America/Campo_Grande — Reversible absence explains the low directionality
+- Tested two reversible processes against the directionality misfit of 17: independent seasonal deviations of pond hydrology (fluct, prior SD 0–40) and a per-season breeding probability of each local population (skip, prior 0.3–1).
+- Skip fits: PPC p for traj_dir 0.30 (full 0.05, fluct 0.04); breed 0.86 (0.67–0.98), recovery R² 0.79; model choice on fitted statistics only, full vs skip error 0.15, P(skip) = 0.87. Fluct not identifiable (R² ≈ 0) and not distinguishable from full (error 0.48). Choice adding the held-out statistics is labelled exploratory because they motivated the models.
+- Interpretation: about one in seven local populations is absent from a pond in a given season while persisting regionally (skipped breeding or season-level temporary emigration); this is indistinguishable from a whole-season failure to call with these data.
+- Skip is applied by hand to `sim$history`; requested as step-level availability in `observe_detection()` (comdynamite issue #282).

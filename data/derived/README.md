@@ -55,6 +55,12 @@ Pond key everywhere is `marcos` (Marcos Severgnini's pond numbering, P01–P26).
 | `abc_choice_error.csv` | 18 | out-of-bag error of the four-model choice |
 | `abc_choice_observed.csv` | 18 | model chosen for the observation, its posterior probability, and the votes per model |
 | `abc_choice_pairwise.csv` | 18 | each reduced model against full: out-of-bag error, chosen model, and its probability |
+| `abc_table_rev_{full,fluct,skip}.rds` | 19 | reference tables (10,000 each) with fitted and held-out statistics; fluct adds `fluct_sd`, skip adds `breed` |
+| `abc_rev_coverage.csv` | 19 | per model and statistic: observed value, 5/50/95% quantiles of the table, `share_below` |
+| `abc_rev_recovery.csv` | 19 | recovery (R², bias, coverage) of each parameter per model |
+| `abc_rev_posterior.csv` | 19 | posterior (estimate, 90% interval) per model and parameter, with recovery R² |
+| `abc_rev_ppc.csv` | 19 | posterior predictive check with new simulations per model; `held_out` marks traj_dir and D_18_23_sd |
+| `abc_rev_choice.csv` | 19 | model choice among full, fluct, skip: OOB error, chosen model, probability, on fitted statistics and (exploratory) with held-out ones |
 | `abc_pilot_table.csv` | 16 | pilot ABC table: one row per simulation, prior draws and simulated statistics (NA where core ponds were empty) |
 | `spatial_null_urban.csv` | 15 | per `response` (D_2018_2023, path, rich_gain) × `method` (parametric, variogram, free): Spearman `rho_obs` with urban cover, 95% null interval `null_lo`, `null_hi`, two-sided `p`, `n_null` (999) |
 | `spatial_null_urban_draws.csv` | 15 | null Spearman `rho` per `method` × `draw` × `response` |

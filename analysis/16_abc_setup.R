@@ -276,6 +276,10 @@ simulate_ponds <- function(scenario, shared) {
   sp <- shared$species
   z  <- c(sample(shared$z_burn, shared$burn_in, replace = TRUE), shared$z_obs)
   env_time <- outer(shared$hydro, scenario$clim_effect * z, "+")
+  # reversible fluctuation (19): each pond's hydrology deviates every season by an independent normal draw
+  # (SD fluct_sd), not tied to the city's rain and not carried to the next season. Off unless the scenario
+  # carries fluct_sd, so the tables of 16–18 do not depend on it (no extra random draws).
+  if (!is.null(scenario$fluct_sd)) env_time <- env_time + rnorm(length(env_time), 0, scenario$fluct_sd)
   # emigration scaled by body size: CRC of each measured species drawn from a lognormal with its mean and SE
   # (comdynamite::draw_trait_means, issue #274); species never measured in Campo Grande keep the base rate
   crc_draw <- draw_trait_means(setNames(shared$crc$crc_mean, shared$crc$species), shared$crc$crc_se, scale = "log")
@@ -331,6 +335,10 @@ summarise_ppc <- function(sim, shared) {
 # detection is an observation parameter: the simulator carries it to the summary as an attribute
 simulate <- function(scenario, shared) {
   sim <- simulate_ponds(scenario, shared)
+  # reversible absence (19): each local population breeds (calls) in a recorded season with probability
+  # `breed`, independently among seasons; it persists, but skips the pond that season. Off unless the
+  # scenario carries breed.
+  if (!is.null(scenario$breed)) sim$history[] <- sim$history * rbinom(length(sim$history), 1, scenario$breed)
   attr(sim, "obs") <- c(log_detect = scenario$log_detect, avail = scenario$avail)
   sim
 }

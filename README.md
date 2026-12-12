@@ -63,6 +63,11 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
     the predictive distribution (p 0.03–0.06 across reruns).
 18. `analysis/18_abc_model_choice.R` – ABC model choice (comdynamite::abc_choose) among full, static environment,
     no interspecific competition, and neutral models, with the confusion matrix and pairwise contrasts.
+19. `analysis/19_abc_reversible.R` – adds reversible processes to the full model: independent seasonal deviations
+    of each pond's hydrology (fluct) or a per-season breeding probability of each local population (skip; reversible
+    absence, comdynamite issue #282). Fit, PPC with 500 new simulations, and model choice. Skip fixes the
+    directionality misfit (PPC p 0.05 → 0.30) and is preferred over full on the fitted statistics (error 0.15,
+    P = 0.87); breed 0.86 (0.67–0.98); fluct is neither identifiable nor preferred.
 
 Poster: `manuscript/poster/poster_ilter2027.typ` (A0 portrait, Typst), compiled from the project root with
 `quarto typst compile --root . manuscript/poster/poster_ilter2027.typ`; logos in `manuscript/poster/logos/`.

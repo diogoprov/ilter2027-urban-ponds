@@ -106,3 +106,7 @@
   Elachistocleis, draw_trait_means, neutral mode); 16 and 17 rerun, overwriting their outputs in `data/derived/`.
 - Added `analysis/18_abc_model_choice.R` → `data/derived/abc_table_{static,no_comp,neutral}.rds`,
   `abc_choice_{coverage,confusion,error,observed,pairwise}.csv`; log `logs/runs/18_abc_model_choice.log`.
+
+## 2026-12-11 23:45 America/Campo_Grande — Reversible-fluctuation models (script 19)
+- `analysis/16_abc_setup.R`: simulator gains two optional processes, off unless the scenario carries `fluct_sd` or `breed`; rerun, `abc_table.rds` byte-identical (MD5 6097d799…).
+- Added `analysis/19_abc_reversible.R` → `data/derived/abc_table_rev_{full,fluct,skip}.rds`, `abc_rev_{coverage,recovery,posterior,ppc,choice}.csv`; log `logs/runs/19_abc_reversible.log`.
