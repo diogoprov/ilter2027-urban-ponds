@@ -110,3 +110,7 @@
 ## 2026-12-11 23:45 America/Campo_Grande — Reversible-fluctuation models (script 19)
 - `analysis/16_abc_setup.R`: simulator gains two optional processes, off unless the scenario carries `fluct_sd` or `breed`; rerun, `abc_table.rds` byte-identical (MD5 6097d799…).
 - Added `analysis/19_abc_reversible.R` → `data/derived/abc_table_rev_{full,fluct,skip}.rds`, `abc_rev_{coverage,recovery,posterior,ppc,choice}.csv`; log `logs/runs/19_abc_reversible.log`.
+
+## 2026-12-11 23:55 America/Campo_Grande — Niche versus fitness models (script 20)
+- `analysis/16_abc_setup.R`: simulator switches `flat_niche`, `equal_fitness`, `equal_comp` (neutral = all three); rerun, `abc_table.rds` byte-identical (MD5 6097d799…).
+- Added `analysis/20_abc_niche_fitness.R` → `data/derived/abc_table_nf_{niche_only,fitness_only,neutral}.rds`, `abc_nf_{coverage,choice,confusion}.csv`; log `logs/runs/20_abc_niche_fitness.log`.

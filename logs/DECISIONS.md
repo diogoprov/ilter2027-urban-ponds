@@ -194,3 +194,9 @@
 - Skip fits: PPC p for traj_dir 0.30 (full 0.05, fluct 0.04); breed 0.86 (0.67–0.98), recovery R² 0.79; model choice on fitted statistics only, full vs skip error 0.15, P(skip) = 0.87. Fluct not identifiable (R² ≈ 0) and not distinguishable from full (error 0.48). Choice adding the held-out statistics is labelled exploratory because they motivated the models.
 - Interpretation: about one in seven local populations is absent from a pond in a given season while persisting regionally (skipped breeding or season-level temporary emigration); this is indistinguishable from a whole-season failure to call with these data.
 - Skip is applied by hand to `sim$history`; requested as step-level availability in `observe_detection()` (comdynamite issue #282).
+
+## 2026-12-11 23:55 America/Campo_Grande — Departure from neutrality is carried by niche differences
+- Four models with the skip process of 19: full, niche_only (equal r_max 5 and equal breadth; breadth counted as a fitness component), fitness_only (flat niches, r_max 2–8, interspecific = intraspecific competition), neutral.
+- Niche differences required: fitness_only and neutral put observed richness and gamma (all three seasons) outside their central 99%; niche_only vs fitness_only OOB error 0.05, P(niche_only) = 1; full vs fitness_only error 0.10, P(full) = 1.
+- Fitness differences on top of niches not resolvable: full vs niche_only error 0.30, niche_only P = 0.62. Same with held-out statistics added.
+- Caveat: the magnitude of fitness differences is fixed (r_max 2–8), not estimated; "not resolvable" refers to that range. fitness_only vs neutral chooses neutral (P = 1), but both fail coverage, so this is only relative.

@@ -1,0 +1,38 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+2026-12-11 23:46:54 -04 | 💾 niche_only : 10000 simulations in 1.8 min 
+2026-12-11 23:48:35 -04 | 💾 fitness_only : 10000 simulations in 1.7 min 
+2026-12-11 23:50:32 -04 | 💾 neutral : 10000 simulations in 1.9 min 
+2026-12-11 23:50:32 -04 | ⚖️ Complete rows per model: full 6401 | niche_only 5622 | fitness_only 4514 | neutral 4617 
+2026-12-11 23:50:32 -04 | ⚖️ 4514 rows per model 
+# A tibble: 4 × 3
+  model        n_outside outside                             
+  <chr>            <int> <chr>                               
+1 fitness_only         6 "S_18, S_21, S_23, G_18, G_21, G_23"
+2 full                 0 ""                                  
+3 neutral              6 "S_18, S_21, S_23, G_18, G_21, G_23"
+4 niche_only           0 ""                                  
+# A tibble: 10 × 5
+   contrast                              statistics oob_error chosen probability
+   <chr>                                 <chr>          <dbl> <chr>        <dbl>
+ 1 full vs niche_only vs fitness_only v… fitted         0.382 niche…       0.577
+ 2 full vs niche_only                    fitted         0.296 niche…       0.623
+ 3 full vs fitness_only                  fitted         0.096 full         1    
+ 4 niche_only vs fitness_only            fitted         0.046 niche…       1    
+ 5 fitness_only vs neutral               fitted         0.22  neutr…       1    
+ 6 full vs niche_only vs fitness_only v… fitted + …     0.38  niche…       0.67 
+ 7 full vs niche_only                    fitted + …     0.299 niche…       0.6  
+ 8 full vs fitness_only                  fitted + …     0.096 full         1    
+ 9 niche_only vs fitness_only            fitted + …     0.045 niche…       1    
+10 fitness_only vs neutral               fitted + …     0.221 neutr…       1    
+# A tibble: 8 × 7
+  true_model   fitness_only  full neutral niche_only contrast         statistics
+  <chr>               <dbl> <dbl>   <dbl>      <dbl> <chr>            <chr>     
+1 fitness_only         3835    42     635          2 full vs niche_o… fitted    
+2 full                  462  1801    1052       1199 full vs niche_o… fitted    
+3 neutral              1274   530    2583        127 full vs niche_o… fitted    
+4 niche_only            156   903     523       2932 full vs niche_o… fitted    
+5 fitness_only         3847    41     623          3 full vs niche_o… fitted + …
+6 full                  468  1826    1065       1155 full vs niche_o… fitted + …
+7 neutral              1300   505    2593        116 full vs niche_o… fitted + …
+8 niche_only            165   888     540       2921 full vs niche_o… fitted + …
+2026-12-11 23:50:46 -04 | ✅ Done 

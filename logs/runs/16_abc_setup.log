@@ -1,15 +1,15 @@
 - The project is out-of-sync -- use `renv::status()` for details.
-2026-12-11 23:31:17 -04 | 📦 comdynamite 0.18.0 
-2026-12-11 23:31:17 -04 | 🗺️ Ponds: 20 | surveyed per season: 12/18/20 | Marcos visits: 4–7 | baseline ponds: 18 | pool species: 53 | statistic taxa: 51 
-2026-12-11 23:31:17 -04 | 📏 CRC species: 27 | n = 1 (SE imputed): 4 | relative SE used: 0.019 | pool species without CRC (emigration not scaled): 26 of 53 
-2026-12-11 23:31:17 -04 | 🌧️ Seasons: 33 | z 2018, 2021, 2023: -0.08, -0.83, -2.16 | days per season: 243/242 
-2026-12-11 23:31:17 -04 | 👀 Taxa left out (not in pool/tree): Adenomera_diptyx, Elachistocleis_spp | ponds with records 2018/2021/2023: 12/18/20 
-2026-12-11 23:31:17 -04 | 👀 Observed (baseline from 18 ponds of 04): 
+2026-12-11 23:43:03 -04 | 📦 comdynamite 0.18.0 
+2026-12-11 23:43:03 -04 | 🗺️ Ponds: 20 | surveyed per season: 12/18/20 | Marcos visits: 4–7 | baseline ponds: 18 | pool species: 53 | statistic taxa: 51 
+2026-12-11 23:43:03 -04 | 📏 CRC species: 27 | n = 1 (SE imputed): 4 | relative SE used: 0.019 | pool species without CRC (emigration not scaled): 26 of 53 
+2026-12-11 23:43:03 -04 | 🌧️ Seasons: 33 | z 2018, 2021, 2023: -0.08, -0.83, -2.16 | days per season: 243/242 
+2026-12-11 23:43:03 -04 | 👀 Taxa left out (not in pool/tree): Adenomera_diptyx, Elachistocleis_spp | ponds with records 2018/2021/2023: 12/18/20 
+2026-12-11 23:43:04 -04 | 👀 Observed (baseline from 18 ponds of 04): 
     S_18     S_21     S_23     G_18     G_21     G_23  D_18_21  D_21_23 
    6.417   10.889    9.450   19.000   25.000   27.000    0.425    0.241 
  D_18_23   D_base vis_freq  vis_one  r_hydro   crc_18   crc_21   crc_23 
    0.426    0.292    0.524    0.230    0.271   55.384   45.615   47.825 
-2026-12-11 23:31:17 -04 | 👀 Held-out: traj_dir 0.333 | D_18_23_sd 0.188 
+2026-12-11 23:43:04 -04 | 👀 Held-out: traj_dir 0.333 | D_18_23_sd 0.188 
 # A tibble: 16 × 7
    statistic observed sim_q05 sim_q50 sim_q95 sim_na inside_90
    <chr>        <dbl>   <dbl>   <dbl>   <dbl>  <dbl> <lgl>    
@@ -29,5 +29,5 @@
 14 crc_18      55.4    25.2    39.3    73.7       61 TRUE     
 15 crc_21      45.6    25.2    39.4    77.9       62 TRUE     
 16 crc_23      47.8    24.6    39.6    70.0       61 TRUE     
-2026-12-11 23:31:19 -04 | 🚦 Pilot: 200 simulations in 2 s with 12 workers → estimated 1.7 min for 10000 
-2026-12-11 23:32:48 -04 | 💾 abc_table.rds: 10000 simulations 
+2026-12-11 23:43:06 -04 | 🚦 Pilot: 200 simulations in 2 s with 12 workers → estimated 1.9 min for 10000 
+2026-12-11 23:44:36 -04 | 💾 abc_table.rds: 10000 simulations 

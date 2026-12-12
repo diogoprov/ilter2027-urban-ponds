@@ -289,11 +289,21 @@ simulate_ponds <- function(scenario, shared) {
   landscape <- landscape_points(shared$coords, shared$hydro, 10^scenario$log_kernel, lonlat = TRUE)
   # neutral model (18, model choice): flat niches (breadth 10^4 hydrology units), equal maximum growth and
   # interspecific competition equal to intraspecific, so species differ only by chance and by emigration
+  # Niche and fitness components can be switched off separately (20):
+  #   flat_niche:    flat niches (no species differ in response to hydrology);
+  #   equal_fitness: equal maximum growth (r_max 5) and equal niche breadth (breadth sets how much of the
+  #                  landscape a species grows well in, so it is a fitness component too);
+  #   equal_comp:    interspecific competition equal to intraspecific (no stabilization through competition).
+  # neutral = all three. Full keeps the draws of 16–19 (r_max_range c(2, 8) is the species_traits default).
   neutral <- isTRUE(scenario$neutral)
-  traits <- if (neutral) species_traits(shared$tree, 0, sigma_mean = 1e4, sigma_sd = 0, rmax_range = c(5, 5))
-            else species_traits(shared$tree, scenario$lambda, sigma_mean = scenario$sigma_mean,
-                                sigma_sd = scenario$sigma_mean / 2)
-  alpha <- if (neutral) competition_matrix(shared$tree, "trait", inter_max = 1, traits = traits)  # all pairs = intraspecific
+  flat     <- neutral || isTRUE(scenario$flat_niche)
+  equal_fit <- neutral || isTRUE(scenario$equal_fitness)
+  equal_cmp <- neutral || isTRUE(scenario$equal_comp)
+  traits <- species_traits(shared$tree, if (flat) 0 else scenario$lambda,
+                           sigma_mean = if (flat) 1e4 else scenario$sigma_mean,
+                           sigma_sd = if (flat || equal_fit) 0 else scenario$sigma_mean / 2,
+                           rmax_range = if (equal_fit) c(5, 5) else c(2, 8))
+  alpha <- if (equal_cmp) competition_matrix(shared$tree, "trait", inter_max = 1, traits = traits)  # all pairs = intraspecific
            else competition_matrix(shared$tree, "phylo", inter_max = scenario$inter_max)
   simulate_metacommunity(landscape, traits, alpha,
                          dispersal = disp, n_steps = length(z), env_time = env_time,
