@@ -103,3 +103,8 @@ stamp("🔍 PPC (new simulations):", n_ppc, "draws | statistics with p < 0.05:",
 #   0.25 (below r2_min). Posterior: avail 0.67 (0.41–0.95), log10 emigration −1.89 (−3.52 to −0.85),
 #   inter_max 0.16 (0.02–0.39). PPC with 500 new simulations: no p < 0.05; held-out traj_dir p = 0.98,
 #   D_18_23_sd p = 0.55. Supersedes the RUN LOG above. Possibly stale.
+# RUN LOG 2026-12-11 21:29 America/Campo_Grande: redesign (all ponds, Marcos visits). 6924 of 10000 kept. Recovery
+#   R²: avail 0.85, log_dispersal 0.61, inter_max 0.52, extirpation 0.40 (informative); log_detect 0.29, others < 0.11.
+#   Posterior: avail 0.74 (0.50–0.97), log10 emigration −1.78 (−3.68 to −0.78), inter_max 0.12 (0.02–0.31),
+#   extirpation 0.073 (0.029–0.098). PPC: fitted statistics all p > 0.1; held-out traj_dir observed 0.33 vs predicted
+#   0.49 (0.36–0.68), p = 0.028 and 0.064 in two reruns (forests with 12 threads are not deterministic). Possibly stale.

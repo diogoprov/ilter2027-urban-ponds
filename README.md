@@ -51,14 +51,18 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
     climate anomaly series 2014–2024 with the survey windows → `figures/web/climate_series.{png,pdf}`.
 15. `analysis/15_spatial_null_urban.R` – association of temporal change with urban cover against spatial surrogates of
     urban cover (comdynamite::env_surrogates, parametric and variogram; Viladomat et al. 2014) and free permutations.
-16. `analysis/16_abc_setup.R` – process-based metacommunity simulation of the 20 ponds (comdynamite::simulate_metacommunity)
-    forced by seasonal rain, with body-size (CRC) scaled emigration and an availability × detection observation model,
-    plus the observed statistics and a 200-simulation pilot for random-forest ABC. The full reference table is off
-    (`run_table = TRUE` since 2026-12-11; 10,000 simulations, ~1.5 min).
+16. `analysis/16_abc_setup.R` – process-based metacommunity simulation of the 20 ponds (comdynamite 0.18.0
+    `simulate_metacommunity`) forced by seasonal rain, with body-size (CRC, lognormal mean ± SE) scaled emigration and
+    an availability × detection observation model that keeps each pond's real effort: 12 ponds × 3 visits (2018-19),
+    18 ponds × 4–7 visits (2021-22, all of Marcos's visits), 20 ponds × 2 visits (2023-24). Observed statistics
+    (16), held-out statistics, a pilot, and the 10,000-simulation reference table (~1.7 min).
 17. `analysis/17_abc_fit.R` – random-forest ABC (comdynamite::abc_fit, abcrf): recovery, diagnosis of the observation,
     posterior, and posterior predictive checks with 500 new simulations (two statistics held out of the fit).
-    Only availability, emigration, and competition are recovered (R² ≥ 0.3); the climate effect and the body-size
-    allometry of emigration are not identifiable with 12 ponds and three surveys. No statistic failed the PPC.
+    Availability, emigration, competition, and extirpation are recovered (R² ≥ 0.3); the climate effect and the
+    body-size allometry of emigration are not identifiable. Trajectory directionality (held out) is at the edge of
+    the predictive distribution (p 0.03–0.06 across reruns).
+18. `analysis/18_abc_model_choice.R` – ABC model choice (comdynamite::abc_choose) among full, static environment,
+    no interspecific competition, and neutral models, with the confusion matrix and pairwise contrasts.
 
 Poster: `manuscript/poster/poster_ilter2027.typ` (A0 portrait, Typst), compiled from the project root with
 `quarto typst compile --root . manuscript/poster/poster_ilter2027.typ`; logos in `manuscript/poster/logos/`.

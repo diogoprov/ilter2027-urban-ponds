@@ -1,0 +1,4 @@
+contrast,oob_error,chosen,probability
+full vs static,0.42479417352754906,static,0.6355333333333333
+full vs no_comp,0.12682077264091196,no_comp,0.7194666666666667
+full vs neutral,0.22126345788473717,full,0.9159666666666667

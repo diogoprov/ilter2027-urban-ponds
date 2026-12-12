@@ -96,3 +96,13 @@
 - `analysis/16_abc_setup.R`: hand-written availability step replaced by `observe_detection(availability, visits = c(3, 2, 2))`;
   adds held-out statistics → `data/derived/abc_observed_heldout.csv`, and saves the simulator → `abc_simulator.rds`.
   Table and fit rerun; `abc_ppc.csv` now holds the PPC with new simulations (it replaced the table-row PPC).
+
+## 2026-12-11 21:37 America/Campo_Grande — ABC on all ponds and Marcos's visits; model choice
+
+- comdynamite pinned in renv to the v0.18.0 release (b1f3a73).
+- Archived the 12-core-pond versions: `archive/analysis/16_abc_setup_2026-12-11_core12ponds.R`,
+  `archive/analysis/17_abc_fit_2026-12-11_core12ponds.R`.
+- `analysis/16_abc_setup.R` rewritten (survey design per pond and season, visit-level observation, genus-level
+  Elachistocleis, draw_trait_means, neutral mode); 16 and 17 rerun, overwriting their outputs in `data/derived/`.
+- Added `analysis/18_abc_model_choice.R` → `data/derived/abc_table_{static,no_comp,neutral}.rds`,
+  `abc_choice_{coverage,confusion,error,observed,pairwise}.csv`; log `logs/runs/18_abc_model_choice.log`.

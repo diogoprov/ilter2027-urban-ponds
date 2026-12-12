@@ -1,0 +1,30 @@
+2026-12-11 21:30:56 -04 | 💾 static : 10000 simulations in 1.8 min 
+2026-12-11 21:33:31 -04 | 💾 no_comp : 10000 simulations in 2.6 min 
+2026-12-11 21:35:13 -04 | 💾 neutral : 10000 simulations in 1.7 min 
+2026-12-11 21:35:13 -04 | ⚖️ Complete rows per model: full 6924 | static 7299 | no_comp 7343 | neutral 6316 
+2026-12-11 21:35:13 -04 | ⚖️ 6316 rows per model 
+# A tibble: 4 × 3
+  model   outside                        n_outside
+  <chr>   <chr>                              <int>
+1 full    ""                                     0
+2 neutral "S_21, S_23, G_18, G_21, G_23"         5
+3 no_comp ""                                     0
+4 static  ""                                     0
+2026-12-11 21:35:16 -04 | 🌲 Out-of-bag error: 
+[1] 0.4042115
+2026-12-11 21:35:16 -04 | 🌲 Confusion (rows: true model; columns: chosen): 
+        full neutral no_comp static
+full    2192    1730     429   1965
+neutral  610    5145      50    511
+no_comp  371     469    5077    399
+static  1591    1636     451   2638
+  observation  model probability votes_full votes_neutral votes_no_comp
+1           1 static   0.6115333        135             0            75
+  votes_static
+1          290
+# A tibble: 3 × 4
+  contrast        oob_error chosen  probability
+  <chr>               <dbl> <chr>         <dbl>
+1 full vs static      0.425 static        0.636
+2 full vs no_comp     0.127 no_comp       0.719
+3 full vs neutral     0.221 full          0.916

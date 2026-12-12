@@ -18,22 +18,24 @@
 #        mean, Sep–Apr vs 1991–2020): dry seasons act like smaller, shallower ponds.
 #        Burn-in seasons draw z from the observed 1991–2013 seasons.
 #      - Emigration per species = 10^log_dispersal × (CRC / median CRC)^b_size; CRC
-#        drawn each simulation from N(species mean, species SE) (Leandro's measured
-#        individuals in Campo Grande).
+#        drawn each simulation from a lognormal with the species mean and SE
+#        (comdynamite::draw_trait_means; Leandro's measured individuals in Campo Grande).
 #      - Local populations are lost with probability `extirpation` per season.
-#      - Observation: on each visit a species present is available (calling) with
-#        probability `avail`, and an available population of N individuals is
-#        detected with probability 1 − (1 − p)^N; 3 visits in 2018-19
-#        (Carol), 2 in 2021-22 (Marcos, effort-matched) and 2023-24 (Leandro), and a
-#        second independent 2-visit sample in 2021-22 for the within-season baseline.
-#    Statistics (12 core ponds, presence/absence): mean richness and gamma per
-#    season, mean Sørensen D per pair of seasons, the within-season baseline D,
-#    richness–hydrology correlation, and the community mean CRC in 2018-19 and
-#    2023-24.
-#    ⚠️ Taxa outside the pool and tree (Adenomera diptyx, Elachistocleis spp.) are
-#    left out of both observed and simulated statistics.
-# Inputs : comdynamite::anurans; data/derived/{pa_long,pond_covariates,phenology_baseline}.csv,
-#          data/derived/marcos_draws.rds; data/raw/leandro_2023/traits.txt;
+#      - Observation (comdynamite::observe_detection): on each visit a species present
+#        is available (calling) with probability `avail`, and an available population
+#        of N individuals is detected with probability 1 − (1 − p)^N. Every pond keeps
+#        the visits it had: 3 in 2018-19 (Carol, 12 ponds), 2–7 in 2021-22 (Marcos,
+#        18 ponds, all his visits), 2 in 2023-24 (Leandro, 20 ponds).
+#    Statistics (presence/absence, all ponds surveyed in each season): mean richness and
+#    gamma per season, mean Sørensen D per pair of seasons (ponds shared by the pair),
+#    the within-season baseline D (two disjoint 2-visit halves of Marcos's ponds with
+#    ≥ 4 visits), the mean fraction of Marcos's visits in which a recorded species was
+#    detected and the share recorded in one visit only, the richness–hydrology
+#    correlation, and the community mean CRC per season.
+#    ⚠️ Adenomera diptyx (outside the pool and tree) is left out; Elachistocleis is one
+#    taxon (genus) in observed and simulated statistics; Marcos's P10 is left out (no
+#    counterpart among Leandro's ponds, so no coordinates or hydrology).
+# Inputs : comdynamite::anurans; data/derived/{pa_long,pond_covariates,marcos_visits,phenology_baseline_draws}.csv; data/raw/leandro_2023/traits.txt;
 #          data/raw/climate/chirps3_daily_ponds_1991_2024.csv
 # Outputs: data/derived/crc_species.csv, abc_season_climate.csv, abc_observed_stats.csv,
 #          abc_pilot_table.csv, abc_observed_heldout.csv, abc_simulator.rds (simulator for 17),
@@ -45,7 +47,6 @@
 burn_in    <- 400        # seasons with resampled 1991–2013 climate before 2014
 first_year <- 2014       # first season (Sep 2014–Apr 2015) of the explicit climate
 last_year  <- 2023       # last season (Sep 2023–Apr 2024)
-visits     <- c("2018-19" = 3, "2021-22" = 2, "2023-24" = 2)  # survey effort (see logs/DECISIONS.md, effort matching)
 prior <- list(                       # uniform priors
   log_dispersal = c(-4, log10(0.3)), # emigration probability, as in vignette("abc")
   log_kernel    = log10(c(0.5, 20)), # dispersal kernel scale (km)
@@ -62,7 +63,7 @@ n_pilot    <- 200        # pilot simulations (timing, coverage of the observed s
 run_table  <- TRUE       # full reference table (confirmed by DBP 2026-12-11)
 n_table    <- 10000
 workers    <- 12         # of 18 cores
-seed       <- 20261211
+seed       <- 20261213
 
 suppressPackageStartupMessages({
   library(tidyverse)
@@ -74,7 +75,7 @@ stamp <- function(...) cat(format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z", tz = "Amer
 der  <- here("data", "derived")
 stamp("📦 comdynamite", as.character(packageVersion("comdynamite")))
 
-# 1. 🗺️ Ponds, pool and phylogeny ----
+# 1. 🗺️ Ponds, pool, phylogeny and survey design ----
 # ==============================================================================
 cg    <- anurans$city == "Campo Grande"
 pond_id <- rownames(anurans$comm)[cg]                      # Leandro's ids, P01_cg …
@@ -86,10 +87,34 @@ rownames(pool) <- site_id
 tree  <- ape::keep.tip(anurans$tree, species)
 hydro <- anurans$env[cg, "hydrology"]
 cov   <- read_csv(file.path(der, "pond_covariates.csv"), show_col_types = FALSE)
-core  <- cov |> filter(n_seasons == 3) |> transmute(marcos, leandro, site = site_id[match(leandro, pond_id)]) |> arrange(marcos)
-stamp("🗺️ Ponds:", length(pond_id), "| core:", nrow(core), "| pool species:", length(species),
-      "| hydrology range:", paste(round(range(hydro)), collapse = "–"))
-stopifnot(nrow(core) == 12, !anyNA(core$site))
+# Statistics use the taxa that all three surveys can tell apart: Elachistocleis was recorded to genus in
+# 2018-19 and 2021-22 (Elachistocleis spp.), so the three pool species of the genus are one taxon here.
+# Adenomera diptyx is outside the pool and tree and cannot be simulated.
+genus_elach <- grep("^Elachistocleis_", species, value = TRUE)
+stat_taxa   <- c(setdiff(species, genus_elach), "Elachistocleis")
+collapse_taxa <- function(m) {          # sites × pool species (0/1, NA rows) → sites × stat_taxa
+  out <- cbind(m[, setdiff(species, genus_elach), drop = FALSE],
+               Elachistocleis = apply(m[, genus_elach, drop = FALSE], 1, max))
+  out[, stat_taxa, drop = FALSE]
+}
+# Survey design: visits per pond (rows = the 20 simulated ponds) and season; NA = not surveyed.
+# Marcos's P10 has no counterpart among Leandro's ponds, so it has no coordinates or hydrology in
+# `anurans` and is left out of 2018-19 and 2021-22. Leandro's P11_cg and P13_cg are in no other survey.
+seasons <- c("2018-19", "2021-22", "2023-24")
+mv <- read_csv(file.path(der, "marcos_visits.csv"), show_col_types = FALSE) |>
+  left_join(cov |> select(marcos, leandro), by = "marcos")
+n_vis21 <- mv |> filter(!is.na(leandro)) |> distinct(leandro, date) |> count(leandro)
+design <- matrix(NA_integer_, length(pond_id), 3, dimnames = list(pond_id, seasons))
+design[cov$leandro[!is.na(cov$carol)], "2018-19"] <- 3L                 # Carol: 3 visits
+design[n_vis21$leandro, "2021-22"] <- n_vis21$n                         # Marcos: 2–7 visits
+design[, "2023-24"] <- 2L                                               # Leandro: 2 visits, all 20 ponds
+rownames(design) <- site_id
+k_max <- max(design, na.rm = TRUE)
+base_sites <- site_id[which(design[, "2021-22"] >= 4)]                  # two disjoint 2-visit samples (as in 04)
+stamp("🗺️ Ponds:", length(pond_id), "| surveyed per season:", paste(colSums(!is.na(design)), collapse = "/"),
+      "| Marcos visits:", paste(range(design[, 2], na.rm = TRUE), collapse = "–"), "| baseline ponds:", length(base_sites),
+      "| pool species:", length(species), "| statistic taxa:", length(stat_taxa))
+stopifnot(sum(!is.na(design[, 1])) == 12, sum(!is.na(design[, 2])) == 18)
 
 # 2. 📏 CRC per species (mean ± SE) ----
 # ==============================================================================
@@ -134,117 +159,174 @@ rec_steps <- burn_in + match(c(2018, 2021, 2023), first_year:last_year)
 
 # 4. 📊 Statistics ----
 # ==============================================================================
+# One function computes the statistics of the observed and of the simulated surveys, from:
+#   pres: list of three matrices (ponds × stat_taxa, 0/1, NA rows for ponds not surveyed that season);
+#   v21:  2021-22 visits, array ponds × stat_taxa × k_max (0/1; NA beyond each pond's visits).
 sor <- function(a, b) {                 # Sørensen dissimilarity of two 0/1 vectors; NA if both empty
   s <- sum(a) + sum(b)
   if (s == 0) NA_real_ else 1 - 2 * sum(a & b) / s
 }
-mean_sor <- function(m1, m2) mean(sapply(seq_len(nrow(m1)), \(i) sor(m1[i, ], m2[i, ])), na.rm = TRUE)
+pair_sor <- function(m1, m2) {          # per pond, ponds surveyed in both seasons
+  k <- which(!is.na(m1[, 1]) & !is.na(m2[, 1]))
+  sapply(k, \(i) sor(m1[i, ], m2[i, ]))
+}
+# CRC per statistic taxon; the genus Elachistocleis takes the CRC of E. bicolor, the only one measured
 crc_vec <- setNames(crc_pool$crc_mean, crc_pool$species)
-cwm_crc <- function(m) {                # mean over ponds of the mean CRC of the measured species present
-  m <- m[, colnames(m) %in% names(crc_vec), drop = FALSE]
+names(crc_vec)[names(crc_vec) %in% genus_elach] <- "Elachistocleis"
+crc_vec <- crc_vec[names(crc_vec) %in% stat_taxa]
+cwm_crc <- function(m) {                # mean over surveyed ponds of the mean CRC of the measured taxa present
+  m <- m[!is.na(m[, 1]), colnames(m) %in% names(crc_vec), drop = FALSE]
   v <- apply(m, 1, \(r) if (sum(r) == 0) NA_real_ else mean(crc_vec[colnames(m)[r > 0]]))
   mean(v, na.rm = TRUE)
 }
-# m18, m21, m23: core ponds × pool species, 0/1; m21b: second independent 2021-22 sample
-pond_stats <- function(m18, m21, m21b, m23, h) {
-  rs <- list(m18, m21, m23)
-  c(S_18 = mean(rowSums(m18)), S_21 = mean(rowSums(m21)), S_23 = mean(rowSums(m23)),
-    G_18 = sum(colSums(m18) > 0), G_21 = sum(colSums(m21) > 0), G_23 = sum(colSums(m23) > 0),
-    D_18_21 = mean_sor(m18, m21), D_21_23 = mean_sor(m21, m23), D_18_23 = mean_sor(m18, m23),
-    D_base = mean_sor(m21, m21b),
-    r_hydro = mean(sapply(rs, \(m) suppressWarnings(cor(rowSums(m), h, method = "spearman"))), na.rm = TRUE),
-    crc_18 = cwm_crc(m18), crc_23 = cwm_crc(m23))
+survey_stats <- function(pres, v21, h, base_sites) {
+  rich <- lapply(pres, \(m) rowSums(m))                    # NA for ponds not surveyed
+  surveyed <- lapply(pres, \(m) !is.na(m[, 1]))
+  n21 <- apply(v21[, 1, , drop = FALSE], 1, \(x) sum(!is.na(x)))
+  hits <- apply(v21, c(1, 2), sum, na.rm = TRUE)[n21 > 0, , drop = FALSE]
+  frac <- (hits / n21[n21 > 0])[hits > 0]
+  half <- function(k) apply(v21[base_sites, , k, drop = FALSE], c(1, 2), max)
+  a <- half(1:2); b <- half(3:4)
+  c(S_18 = mean(rich[[1]], na.rm = TRUE), S_21 = mean(rich[[2]], na.rm = TRUE), S_23 = mean(rich[[3]], na.rm = TRUE),
+    G_18 = sum(colSums(pres[[1]], na.rm = TRUE) > 0), G_21 = sum(colSums(pres[[2]], na.rm = TRUE) > 0),
+    G_23 = sum(colSums(pres[[3]], na.rm = TRUE) > 0),
+    D_18_21 = mean(pair_sor(pres[[1]], pres[[2]]), na.rm = TRUE),
+    D_21_23 = mean(pair_sor(pres[[2]], pres[[3]]), na.rm = TRUE),
+    D_18_23 = mean(pair_sor(pres[[1]], pres[[3]]), na.rm = TRUE),
+    D_base = mean(sapply(seq_len(nrow(a)), \(i) sor(a[i, ], b[i, ])), na.rm = TRUE),
+    vis_freq = mean(frac), vis_one = mean(hits[hits > 0] == 1),
+    r_hydro = mean(sapply(1:3, \(s) suppressWarnings(cor(rich[[s]][surveyed[[s]]], h[surveyed[[s]]],
+                                                         method = "spearman"))), na.rm = TRUE),
+    crc_18 = cwm_crc(pres[[1]]), crc_21 = cwm_crc(pres[[2]]), crc_23 = cwm_crc(pres[[3]]))
 }
-
 # Held-out statistics, not used to fit the forests, only in the posterior predictive check of 17:
-# directionality of each pond's trajectory 2018-19 → 2021-22 → 2023-24 (comdynamite::summary_stats,
+# directionality of the trajectories of the ponds surveyed in all three seasons (comdynamite::summary_stats,
 # trajectory = TRUE; issue #272) and the SD among ponds of D 2018-19 → 2023-24 (how unevenly ponds changed).
 # Path length is left out because it is the sum of D_18_21 and D_21_23, already fitted.
-heldout_stats <- function(m18, m21, m23) {
-  arr <- array(c(m18, m21, m23), dim = c(dim(m18), 3), dimnames = list(rownames(m18), colnames(m18), c("s18", "s21", "s23")))
+heldout_stats <- function(pres) {
+  k <- which(Reduce(`&`, lapply(pres, \(m) !is.na(m[, 1]))))
+  arr <- array(unlist(lapply(pres, \(m) m[k, ])), dim = c(length(k), ncol(pres[[1]]), 3),
+               dimnames = list(rownames(pres[[1]])[k], colnames(pres[[1]]), c("s18", "s21", "s23")))
   c(traj_dir = unname(summary_stats(arr, trajectory = TRUE)["traj_directionality"]),
-    D_18_23_sd = sd(sapply(seq_len(nrow(m18)), \(i) sor(m18[i, ], m23[i, ])), na.rm = TRUE))
+    D_18_23_sd = sd(pair_sor(pres[[1]], pres[[3]]), na.rm = TRUE))
 }
 
 # 5. 👀 Observed statistics ----
 # ==============================================================================
-pa <- read_csv(file.path(der, "pa_long.csv"), show_col_types = FALSE)
-obs_mat <- function(s) {
-  m <- matrix(0, nrow(core), length(species), dimnames = list(core$marcos, species))
-  x <- pa |> filter(season == s, marcos %in% core$marcos, taxon %in% species, pa == 1)
-  m[cbind(x$marcos, x$taxon)] <- 1
+pa <- read_csv(file.path(der, "pa_long.csv"), show_col_types = FALSE) |>
+  left_join(cov |> select(marcos, leandro), by = "marcos") |>
+  mutate(taxon = if_else(str_detect(taxon, "^Elachistocleis"), "Elachistocleis", taxon))
+empty_season <- function(s) {           # stat_taxa matrix, 0 for surveyed ponds, NA rows otherwise
+  m <- matrix(0, length(site_id), length(stat_taxa), dimnames = list(site_id, stat_taxa))
+  m[is.na(design[, s]), ] <- NA
   m
 }
-dropped <- setdiff(unique(pa$taxon[pa$pa == 1 & pa$marcos %in% core$marcos]), species)
-stamp("👀 Taxa left out (not in pool/tree):", paste(dropped, collapse = ", "))
-m18 <- obs_mat("2018-19")
-m23 <- obs_mat("2023-24")
-draws <- readRDS(file.path(der, "marcos_draws.rds"))
-h_core <- hydro[match(core$leandro, pond_id)]
-to_pool <- function(d) {
-  m <- matrix(0, nrow(core), length(species), dimnames = list(core$marcos, species))
-  keep <- intersect(colnames(d), species)
-  m[, keep] <- (d[core$marcos, keep, drop = FALSE] > 0) * 1
-  m
-}
-# 2021-22 enters through the 999 effort-matched draws: statistics per draw, then the median.
-# The baseline D comes from 04 (two disjoint 2-visit samples per pond), not from these draws.
-base <- read_csv(file.path(der, "phenology_baseline.csv"), show_col_types = FALSE) |>
-  filter(str_detect(type, "random"), marcos %in% core$marcos)
-per_draw <- map(draws, \(d) pond_stats(m18, to_pool(d), to_pool(d), m23, h_core)) |> bind_rows()
-observed <- apply(per_draw, 2, median, na.rm = TRUE)
-observed["D_base"] <- mean(base$D, na.rm = TRUE)
-stamp("👀 Observed (2021-22 = median of", nrow(per_draw), "draws; baseline from", nrow(base), "core ponds):")
+fill <- function(m, x) { m[cbind(site_id[match(x$leandro, pond_id)], x$taxon)] <- 1; m }
+keep_pa <- function(s) pa |> filter(season == s, pa == 1, !is.na(leandro), taxon %in% stat_taxa)
+o18 <- fill(empty_season("2018-19"), keep_pa("2018-19"))
+o23 <- fill(empty_season("2023-24"), keep_pa("2023-24"))
+# Leandro's two ponds outside the crosswalk come from comdynamite's `anurans` (same field data: for the
+# 18 shared ponds it matches pa_long except that it names Elachistocleis to species).
+extra <- setdiff(pond_id, cov$leandro)
+ex <- as_tibble((anurans$comm[cg, ] > 0) * 1, rownames = "leandro") |>
+  filter(leandro %in% extra) |>
+  pivot_longer(-leandro, names_to = "taxon", values_to = "pa") |>
+  filter(pa == 1) |>
+  mutate(taxon = if_else(str_detect(taxon, "^Elachistocleis"), "Elachistocleis", taxon)) |>
+  filter(taxon %in% stat_taxa)
+o23 <- fill(o23, ex)
+# 2021-22: Marcos's visits, in date order, as an array ponds × taxa × visit
+v21_obs <- array(NA_real_, c(length(site_id), length(stat_taxa), k_max), dimnames = list(site_id, stat_taxa, NULL))
+mvv <- mv |>
+  filter(!is.na(leandro)) |>
+  mutate(taxon = if_else(str_detect(taxon, "^Elachistocleis"), "Elachistocleis", taxon)) |>
+  group_by(leandro, date, taxon) |>
+  summarise(pa = max(pa), .groups = "drop") |>
+  group_by(leandro) |>
+  mutate(visit = dense_rank(date)) |>
+  ungroup()
+for (i in seq_len(nrow(n_vis21))) v21_obs[site_id[match(n_vis21$leandro[i], pond_id)], , seq_len(n_vis21$n[i])] <- 0
+x <- mvv |> filter(pa == 1, taxon %in% stat_taxa)
+v21_obs[cbind(match(x$leandro, pond_id), match(x$taxon, stat_taxa), x$visit)] <- 1   # numeric indices (visits have no names)
+o21 <- apply(v21_obs, c(1, 2), \(v) if (all(is.na(v))) NA_real_ else max(v, na.rm = TRUE))
+dropped <- setdiff(unique(c(pa$taxon[pa$pa == 1], mv$taxon[mv$pa == 1])), c(stat_taxa, "Elachistocleis"))
+stamp("👀 Taxa left out (not in pool/tree):", paste(dropped, collapse = ", "),
+      "| ponds with records 2018/2021/2023:", paste(sapply(list(o18, o21, o23), \(m) sum(!is.na(m[, 1]))), collapse = "/"))
+observed <- survey_stats(list(o18, o21, o23), v21_obs, hydro, base_sites)
+# Observed baseline from 04 (random disjoint pairs of visits, averaged over its draws): ordering the visits by
+# date (1–2 vs 3–4) would compare early with late visits, which mixes phenology into the baseline. In the
+# simulations visits are exchangeable, so 1–2 vs 3–4 is already a random split.
+base_obs <- read_csv(file.path(der, "phenology_baseline_draws.csv"), show_col_types = FALSE) |>
+  left_join(cov |> select(marcos, leandro), by = "marcos") |>
+  filter(site_id[match(leandro, pond_id)] %in% base_sites)
+observed["D_base"] <- mean(base_obs$D, na.rm = TRUE)
+stamp("👀 Observed (baseline from", n_distinct(base_obs$marcos), "ponds of 04):")
 print(round(observed, 3))
 write_csv(enframe(observed, "statistic", "observed"), file.path(der, "abc_observed_stats.csv"))
-heldout <- map(draws, \(d) heldout_stats(m18, to_pool(d), m23)) |> bind_rows() |> apply(2, median, na.rm = TRUE)
-stamp("👀 Held-out (median of draws):", paste(names(heldout), round(heldout, 3), collapse = " | "))
+heldout <- heldout_stats(list(o18, o21, o23))
+stamp("👀 Held-out:", paste(names(heldout), round(heldout, 3), collapse = " | "))
 write_csv(enframe(heldout, "statistic", "observed"), file.path(der, "abc_observed_heldout.csv"))
 
 # 6. 🧪 Simulator ----
 # ==============================================================================
 shared <- list(coords = anurans$coords[cg, ], hydro = hydro, tree = tree, pool = pool, species = species,
-               crc = crc_pool, z_burn = z_burn, z_obs = z_obs, rec_steps = rec_steps, core_site = core$site,
-               h_core = h_core, burn_in = burn_in, visits = visits)
+               crc = crc_pool, z_burn = z_burn, z_obs = z_obs, rec_steps = rec_steps, burn_in = burn_in,
+               design = design, k_max = k_max, base_sites = base_sites)
 simulate_ponds <- function(scenario, shared) {
   sp <- shared$species
   z  <- c(sample(shared$z_burn, shared$burn_in, replace = TRUE), shared$z_obs)
   env_time <- outer(shared$hydro, scenario$clim_effect * z, "+")
-  # emigration scaled by body size; species without a measured CRC keep the base rate
-  crc_draw <- setNames(rnorm(nrow(shared$crc), shared$crc$crc_mean, shared$crc$crc_se), shared$crc$species)
+  # emigration scaled by body size: CRC of each measured species drawn from a lognormal with its mean and SE
+  # (comdynamite::draw_trait_means, issue #274); species never measured in Campo Grande keep the base rate
+  crc_draw <- draw_trait_means(setNames(shared$crc$crc_mean, shared$crc$species), shared$crc$crc_se, scale = "log")
   rel <- rep(1, length(sp)); names(rel) <- sp
-  rel[names(crc_draw)] <- (pmax(crc_draw, 1) / median(shared$crc$crc_mean))^scenario$b_size
+  rel[names(crc_draw)] <- (crc_draw / median(shared$crc$crc_mean))^scenario$b_size
   disp <- pmin(10^scenario$log_dispersal * rel, 1)
   landscape <- landscape_points(shared$coords, shared$hydro, 10^scenario$log_kernel, lonlat = TRUE)
-  simulate_metacommunity(landscape,
-                         species_traits(shared$tree, scenario$lambda, sigma_mean = scenario$sigma_mean,
-                                        sigma_sd = scenario$sigma_mean / 2),
-                         competition_matrix(shared$tree, "phylo", inter_max = scenario$inter_max),
+  # neutral model (18, model choice): flat niches (breadth 10^4 hydrology units), equal maximum growth and
+  # interspecific competition equal to intraspecific, so species differ only by chance and by emigration
+  neutral <- isTRUE(scenario$neutral)
+  traits <- if (neutral) species_traits(shared$tree, 0, sigma_mean = 1e4, sigma_sd = 0, rmax_range = c(5, 5))
+            else species_traits(shared$tree, scenario$lambda, sigma_mean = scenario$sigma_mean,
+                                sigma_sd = scenario$sigma_mean / 2)
+  alpha <- if (neutral) competition_matrix(shared$tree, "trait", inter_max = 1, traits = traits)  # all pairs = intraspecific
+           else competition_matrix(shared$tree, "phylo", inter_max = scenario$inter_max)
+  simulate_metacommunity(landscape, traits, alpha,
                          dispersal = disp, n_steps = length(z), env_time = env_time,
                          pool = shared$pool, record_steps = shared$rec_steps,
                          extirpation = scenario$extirpation)
 }
-# Per-individual detection alone finds a species of tens of individuals almost always; anurans are missed
-# mostly because they are not calling on the night. observe_detection() (comdynamite ≥ commit 53af2d8,
-# issues #270–#271) has availability per visit and one number of visits per recorded step. It replaced a
-# hand-written version of the same model on 2026-12-11 (same mean and SD of detected presences over 300
-# draws). The 2021-22 baseline is a second, independent observation of the same season.
-summarise_ponds <- function(sim, shared, scenario = NULL) {
+# Observation: k_max single visits of every pond and season with comdynamite::observe_detection()
+# (availability per visit, issue #270), then each pond keeps the number of visits it had in the field
+# (design); ponds not surveyed in a season are NA. Keeping single visits gives Marcos's visit-level
+# statistics; the season record is the union of its visits, as 1 − (1 − a(1 − (1 − p)^N))^V.
+observe_survey <- function(sim, shared) {
   a <- attr(sim, "obs")
-  look <- function() observe_detection(sim, detection = 10^a[["log_detect"]], visits = unname(shared$visits),
-                                       record = "presence", availability = a[["avail"]])$series[shared$core_site, , ]
-  s1 <- look(); s2 <- look()
-  pond_stats(s1[, , 1], s1[, , 2], s2[, , 2], s1[, , 3], shared$h_core)
+  vis <- replicate(shared$k_max, observe_detection(sim, detection = 10^a[["log_detect"]], visits = 1,
+                                                   record = "presence", availability = a[["avail"]])$series,
+                   simplify = "array")                            # sites × species × 3 seasons × k_max
+  d <- shared$design
+  pres <- lapply(1:3, \(s) {
+    m <- sapply(seq_len(nrow(d)), \(i) if (is.na(d[i, s])) rep(NA_real_, dim(vis)[2])
+                                      else apply(vis[i, , s, seq_len(d[i, s]), drop = FALSE], 2, max))
+    m <- t(m); dimnames(m) <- list(rownames(d), dimnames(vis)[[2]])
+    collapse_taxa(m)
+  })
+  v21 <- array(NA_real_, c(nrow(d), length(stat_taxa), shared$k_max), dimnames = list(rownames(d), stat_taxa, NULL))
+  for (k in seq_len(shared$k_max)) {
+    m <- vis[, , 2, k]; m[is.na(d[, 2]) | d[, 2] < k, ] <- NA
+    v21[, , k] <- collapse_taxa(m)
+  }
+  list(pres = pres, v21 = v21)
+}
+summarise_ponds <- function(sim, shared) {
+  o <- observe_survey(sim, shared)
+  survey_stats(o$pres, o$v21, shared$hydro, shared$base_sites)
 }
 # for the posterior predictive check (17): fitted plus held-out statistics from the same observation
 summarise_ppc <- function(sim, shared) {
-  a <- attr(sim, "obs")
-  s1 <- observe_detection(sim, detection = 10^a[["log_detect"]], visits = unname(shared$visits),
-                          record = "presence", availability = a[["avail"]])$series[shared$core_site, , ]
-  s2 <- observe_detection(sim, detection = 10^a[["log_detect"]], visits = unname(shared$visits),
-                          record = "presence", availability = a[["avail"]])$series[shared$core_site, , ]
-  c(pond_stats(s1[, , 1], s1[, , 2], s2[, , 2], s1[, , 3], shared$h_core),
-    heldout_stats(s1[, , 1], s1[, , 2], s1[, , 3]))
+  o <- observe_survey(sim, shared)
+  c(survey_stats(o$pres, o$v21, shared$hydro, shared$base_sites), heldout_stats(o$pres))
 }
 # detection is an observation parameter: the simulator carries it to the summary as an attribute
 simulate <- function(scenario, shared) {
@@ -257,8 +339,9 @@ simulate <- function(scenario, shared) {
 # simulations). The functions get an environment that holds the helpers they call, so they run after
 # readRDS() in a fresh session with comdynamite attached.
 kit <- new.env(parent = globalenv())
-for (f in c("sor", "mean_sor", "cwm_crc", "crc_vec", "pond_stats", "heldout_stats", "simulate_ponds",
-            "summarise_ponds", "summarise_ppc", "simulate")) {
+for (f in c("sor", "pair_sor", "cwm_crc", "crc_vec", "survey_stats", "heldout_stats", "collapse_taxa",
+            "stat_taxa", "species", "genus_elach", "simulate_ponds", "observe_survey", "summarise_ponds",
+            "summarise_ppc", "simulate")) {
   obj <- get(f)
   if (is.function(obj)) environment(obj) <- kit
   assign(f, obj, envir = kit)
@@ -300,3 +383,7 @@ future::plan(future::sequential)
 #   D 0.44/0.31/0.43, baseline 0.28. Pilot (200 sims, 2 s): all 13 observed statistics inside the simulated 90% range
 #   after adding availability and extirpation ≤ 0.1; with per-individual detection only, simulated D was ~0.05 and
 #   D_18_21, D_18_23 fell outside. 60 of 200 simulations had empty core ponds (NA dissimilarities). Possibly stale.
+# RUN LOG 2026-12-11 21:28 America/Campo_Grande: redesign with comdynamite 0.18.0. Ponds 12/18/20 per season, Marcos
+#   4–7 visits, baseline 18 ponds, 51 statistic taxa. Observed: S 6.4/10.9/9.5, G 19/25/27, D 0.43/0.24/0.43,
+#   D_base 0.29, vis_freq 0.52, vis_one 0.23, held-out traj_dir 0.33, D_18_23_sd 0.19. Table 10000 in ~1.7 min.
+#   Supersedes the RUN LOG above. Possibly stale.

@@ -1983,7 +1983,7 @@
     },
     "comdynamite": {
       "Package": "comdynamite",
-      "Version": "0.17.0.9000",
+      "Version": "0.18.0",
       "Source": "GitHub",
       "Title": "Linking Traits, Phylogenies and Biogeography in Metacommunities",
       "Authors@R": "person(\"Diogo B.\", \"Provete\", email = \"dbprovete@gmail.com\", role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0002-0097-0651\"))",
@@ -2043,8 +2043,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "diogoprov",
       "RemoteRepo": "comdynamite",
-      "RemoteRef": "53af2d854be8eed3ac962478dab8f974805846b5",
-      "RemoteSha": "53af2d854be8eed3ac962478dab8f974805846b5"
+      "RemoteRef": "v0.18.0",
+      "RemoteSha": "b1f3a73e91339aca541f3a54b916f80da01e64bf"
     },
     "commonmark": {
       "Package": "commonmark",

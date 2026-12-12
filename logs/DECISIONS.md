@@ -162,3 +162,29 @@
 - With the rerun, extirpation recovery fell from R² 0.33 to 0.25, below the 0.3 threshold, so it is no longer
   interpreted; availability (0.77), emigration (0.56), and competition (0.47) remain. The earlier 0.33 seems to have
   been Monte Carlo variation near the threshold.
+
+## 2026-12-11 21:37 America/Campo_Grande — ABC with all ponds and Marcos's visits; model choice
+
+- DBP asked to use Marcos's visits and every pond of each season. The ABC now keeps each pond's real effort (12 ponds ×
+  3 visits in 2018-19, 18 × 4–7 in 2021-22, 20 × 2 in 2023-24) instead of the 12 core ponds and the 2-visit rarefied
+  2021-22 draws. The rarefaction (02) was needed to compare raw dissimilarities; here the observation model carries the
+  unequal effort, so the full data can enter. Two statistics from Marcos's visits were added (vis_freq, vis_one).
+- Left out: Marcos's P10 (no counterpart among Leandro's ponds, so no coordinates or hydrology in `anurans`), and
+  Adenomera diptyx (outside the pool). Leandro's P11_cg and P13_cg (2023-24 only) come from `anurans$comm`, which
+  matches pa_long for the 18 shared ponds except for the Elachistocleis name.
+- Fixed an inconsistency of the previous version: observed statistics dropped Elachistocleis spp. while simulated ones
+  counted E. bicolor. Elachistocleis is now one taxon (genus) on both sides.
+- CRC drawn with comdynamite::draw_trait_means(scale = "log"), lognormal with the species mean and SE, instead of a
+  normal truncated at 1 mm.
+- Within-season baseline (observed) still comes from 04's random disjoint 2+2 draws; ordering visits by date would
+  compare early with late visits. In the simulations visits are exchangeable, so visits 1–2 vs 3–4 is a random split.
+- Result: availability, emigration, competition, and extirpation recovered (R² 0.40–0.85). Trajectory directionality,
+  held out of the fit, is lower than predicted (0.33 vs 0.49; p 0.03–0.06): ponds seem to turn back more between
+  seasons than the model allows. Not resolved; the model is not judged adequate for that feature.
+- Model choice (DBP: contrasting models can identify processes even if the climate effect cannot be estimated). Four
+  models with balanced tables (6,316 complete rows each). Only contrasts with low out-of-bag error are interpreted:
+  neutral is rejected (full vs neutral error 0.22, P(full) = 0.92; observed richness and gamma outside the neutral
+  table); a model without interspecific competition is preferred over phylogenetic competition (error 0.13,
+  P = 0.72, moderate); full vs static environment is not resolvable (error 0.43), so the data say nothing about the
+  rain forcing. Rejected alternative: reading the four-model choice (static, P = 0.61) as support for a constant
+  environment, because static and full are confused in 25–31% of their own simulations.

@@ -40,15 +40,21 @@ Pond key everywhere is `marcos` (Marcos Severgnini's pond numbering, P01–P26).
 | `model_D_*` | 09 | brms fit (`.rds`), fixed effects, diagnostics, expected D per pair, contrasts, fitted curves |
 | `crc_species.csv` | 16 | snout–vent length (CRC, mm) per species from Leandro's measured individuals in Campo Grande: `n`, `crc_mean`, `crc_se` (SD/√n), `se_source` ("observed", or imputed as the median SE/mean of species with n ≥ 5 when n = 1), `in_pool` (species in the regional pool of `comdynamite::anurans`) |
 | `abc_season_climate.csv` | 16 | per breeding season (`season_year` = Sep of year y to Apr of y+1, 1991–2023): city-mean CHIRPS v3 rain `rain` (mm), `n_days`, `z` against seasons 1991–2019 |
-| `abc_observed_stats.csv` | 16 | observed ABC statistics (12 core ponds, presence/absence, pool species only): mean richness `S_*`, gamma `G_*`, mean Sørensen `D_*` per pair of seasons, within-season baseline `D_base` (from 04), `r_hydro`, community mean CRC `crc_18`, `crc_23`; 2021-22 values are medians over the 999 effort-matched draws |
+| `abc_observed_stats.csv` | 16 | observed ABC statistics (presence/absence; all ponds surveyed in each season, 12/18/20; Elachistocleis as one genus; Adenomera diptyx and Marcos's P10 left out): mean richness `S_*` and gamma `G_*` per season, mean Sørensen `D_*` per pair of seasons over the ponds shared by the pair, within-season baseline `D_base` (from 04's random 2+2 visit draws, 18 ponds), `vis_freq` (mean fraction of Marcos's visits in which a recorded species was detected), `vis_one` (share of pond × species records from one visit only), `r_hydro` (mean Spearman ρ of richness vs hydrology), community mean CRC `crc_18`, `crc_21`, `crc_23` |
 | `abc_table.rds` | 16 | full ABC reference table (10,000 simulations; `mc_abc_table`) |
 | `abc_recovery.csv` | 17 | per parameter: `n` pseudo-observations, `r2`, `bias` and `width` (fractions of the prior range), `coverage` of 90% intervals and its SE |
 | `abc_diagnose.csv` | 17 | per parameter: simulations with positive weight, `ess`, `khat`, statistics outside the table's central 99% |
 | `abc_posterior.csv` | 17 | per parameter: posterior median `estimate`, 90% `low`/`high`, `mean`, recovery `r2`/`coverage`, `informative` (r2 ≥ 0.3), prior range from the table |
 | `abc_importance.csv` | 17 | importance of each statistic for each parameter's forest |
 | `abc_ppc.csv` | 17 | posterior predictive check per statistic with 500 new simulations from the posterior: observed, median, 5%/95%, two-sided `p`, `n` (draws with a defined value), `held_out` (TRUE for statistics not used in the fit) |
-| `abc_observed_heldout.csv` | 16 | observed held-out statistics: `traj_dir` (mean directionality of pond trajectories over the three seasons, comdynamite::summary_stats) and `D_18_23_sd` (SD among core ponds of Sørensen D 2018-19 → 2023-24); medians over the 999 effort-matched 2021-22 draws |
+| `abc_observed_heldout.csv` | 16 | observed held-out statistics: `traj_dir` (mean directionality of the trajectories of the 12 ponds surveyed in all seasons, comdynamite::summary_stats) and `D_18_23_sd` (SD among ponds of Sørensen D 2018-19 → 2023-24) |
 | `abc_simulator.rds` | 16 | list with `shared` inputs, `prior`, `simulate`, `summarise` (fitted statistics) and `summarise_ppc` (fitted + held-out), for re-simulation in 17; needs comdynamite attached |
+| `abc_table_<model>.rds` | 18 | reference tables of the reduced models (`static`, `no_comp`, `neutral`; 10,000 simulations each) |
+| `abc_choice_coverage.csv` | 18 | per model and statistic: `inside_99`, whether the observed value lies in the central 99% of that model's table |
+| `abc_choice_confusion.csv` | 18 | out-of-bag confusion of the four-model choice (rows: true model; columns: chosen) |
+| `abc_choice_error.csv` | 18 | out-of-bag error of the four-model choice |
+| `abc_choice_observed.csv` | 18 | model chosen for the observation, its posterior probability, and the votes per model |
+| `abc_choice_pairwise.csv` | 18 | each reduced model against full: out-of-bag error, chosen model, and its probability |
 | `abc_pilot_table.csv` | 16 | pilot ABC table: one row per simulation, prior draws and simulated statistics (NA where core ponds were empty) |
 | `spatial_null_urban.csv` | 15 | per `response` (D_2018_2023, path, rich_gain) × `method` (parametric, variogram, free): Spearman `rho_obs` with urban cover, 95% null interval `null_lo`, `null_hi`, two-sided `p`, `n_null` (999) |
 | `spatial_null_urban_draws.csv` | 15 | null Spearman `rho` per `method` × `draw` × `response` |
