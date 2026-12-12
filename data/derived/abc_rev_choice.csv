@@ -1,9 +1,13 @@
 contrast,statistics,oob_error,chosen,probability
-full vs fluct vs skip,fitted,0.42166410387835296,skip,0.7673333333333333
-full vs fluct,fitted,0.4775328891166923,full,0.5054333333333334
-full vs skip,fitted,0.15257133094139758,skip,0.8686
-fluct vs skip,fitted,0.14830001708525542,skip,0.8301000000000001
-full vs fluct vs skip,fitted + held-out (exploratory),0.42809955008827383,skip,0.7987333333333333
-full vs fluct,fitted + held-out (exploratory),0.4813770715872202,full,0.5562333333333334
-full vs skip,fitted + held-out (exploratory),0.153425593712626,skip,0.8611666666666666
-fluct vs skip,fitted + held-out (exploratory),0.1450538185545874,skip,0.8552
+full vs fluct vs skip vs dorm,fitted,0.4878267555099949,skip,0.5645000000000001
+full vs fluct,fitted,0.4729198701520588,full,0.4978666666666667
+full vs skip,fitted,0.15214419955578337,skip,0.8598
+fluct vs skip,fitted,0.14847086963950112,skip,0.8174999999999999
+full vs dorm,fitted,0.3348710063215445,dorm,0.6918
+skip vs dorm,fitted,0.12403895438236802,skip,0.7456666666666667
+full vs fluct vs skip vs dorm,fitted + held-out (exploratory),0.4823167606355715,skip,0.5889666666666666
+full vs fluct,fitted + held-out (exploratory),0.477703741670938,full,0.5727333333333334
+full vs skip,fitted + held-out (exploratory),0.153425593712626,skip,0.9158333333333333
+fluct vs skip,fitted + held-out (exploratory),0.14941055868785239,skip,0.898
+full vs dorm,fitted + held-out (exploratory),0.3340167435503161,dorm,0.7614666666666667
+skip vs dorm,fitted + held-out (exploratory),0.12369724927387664,skip,0.7488333333333334

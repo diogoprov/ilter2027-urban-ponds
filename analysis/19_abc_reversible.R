@@ -10,9 +10,13 @@
 #               (SD fluct_sd), not tied to rain and not carried over (e.g., local hydroperiod);
 #      - skip:  each local population breeds (calls) in a season with probability `breed`,
 #               independently among seasons; it persists but skips the pond that season.
+#      - dorm:  individuals are dormant (do not breed, are not counted, do not compete or
+#               disperse) in a season with probability 1 − germination and survive dormancy with
+#               probability `survival` (comdynamite::dormancy_control; experimental). Unlike skip,
+#               each individual decides on its own, and dormancy feeds back on the dynamics.
 #    For each model: fit (fitted statistics of 16), posterior of the new parameter, and a
 #    posterior predictive check with new simulations on the held-out statistics. Then
-#    random-forest model choice among full, fluct and skip, first on the fitted statistics
+#    random-forest model choice among full, fluct, skip and dorm, first on the fitted statistics
 #    only (the clean test), then adding the held-out ones (exploratory: these statistics
 #    motivated the new models, so this second choice is not an independent test).
 # Inputs : data/derived/abc_simulator.rds, abc_observed_stats.csv, abc_observed_heldout.csv
@@ -25,7 +29,9 @@
 # ==============================================================================
 extra_prior <- list(
   fluct = list(fluct_sd = c(0, 40)),   # SD of the seasonal deviation of each pond's hydrology (0–100 scale; observed SD among ponds ≈ 22)
-  skip  = list(breed = c(0.3, 1))      # probability that a local population breeds in a season
+  skip  = list(breed = c(0.3, 1)),     # probability that a local population breeds in a season
+  dorm  = list(germination = c(0.05, 1),   # probability that an individual is active (breeds) in a season
+               survival = c(0.5, 1))       # survival of a dormant (non-breeding) individual over a season
 )
 n_table  <- 10000     # simulations per model, as in 16 and 18
 workers  <- 12
@@ -144,7 +150,8 @@ choose_on <- function(r, s, label) {
   tibble(contrast = paste(levels(droplevels(r$model)), collapse = " vs "), statistics = label,
          oob_error = unname(ch$error[1]), chosen = as.character(pr$model), probability = pr$probability)
 }
-contrasts <- list(levels(ref$model), c("full", "fluct"), c("full", "skip"), c("fluct", "skip"))
+contrasts <- list(levels(ref$model), c("full", "fluct"), c("full", "skip"), c("fluct", "skip"),
+                  c("full", "dorm"), c("skip", "dorm"))
 choice <- bind_rows(
   map(contrasts, \(k) choose_on(ref |> filter(model %in% k) |> mutate(model = droplevels(model)), stats, "fitted")),
   map(contrasts, \(k) choose_on(ref |> filter(model %in% k) |> mutate(model = droplevels(model)), all_stats,
@@ -157,3 +164,8 @@ stamp("✅ Done")
 #   fluct 0.044, skip 0.304 (predicted 0.41, 0.30–0.57, vs observed 0.33). breed 0.86 (0.67–0.98), R² 0.79; fluct_sd 17
 #   (1.7–38), R² −0.06. Choice on fitted statistics: full vs skip error 0.15, skip P = 0.87; full vs fluct error 0.48;
 #   three models error 0.42, skip P = 0.77. Possibly stale.
+# RUN LOG 2026-12-12 00:36 America/Campo_Grande: skip via observe_detection(step_availability); dorm added. Complete rows full
+#   6309, fluct 5853, skip 6384, dorm 9060. PPC traj_dir p: full 0.04, fluct 0.02, skip 0.21, dorm 0.10. breed 0.84
+#   (0.67–0.97), R² 0.75; germination and survival R² < 0.05. Fitted statistics: full vs skip error 0.15 (skip 0.86);
+#   skip vs dorm 0.12 (skip 0.75); full vs dorm 0.33 (dorm 0.69); four models 0.49 (skip 0.57). Supersedes the RUN LOG
+#   above. Possibly stale.

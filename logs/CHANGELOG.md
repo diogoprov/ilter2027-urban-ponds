@@ -114,3 +114,8 @@
 ## 2026-12-11 23:55 America/Campo_Grande — Niche versus fitness models (script 20)
 - `analysis/16_abc_setup.R`: simulator switches `flat_niche`, `equal_fitness`, `equal_comp` (neutral = all three); rerun, `abc_table.rds` byte-identical (MD5 6097d799…).
 - Added `analysis/20_abc_niche_fitness.R` → `data/derived/abc_table_nf_{niche_only,fitness_only,neutral}.rds`, `abc_nf_{coverage,choice,confusion}.csv`; log `logs/runs/20_abc_niche_fitness.log`.
+
+## 2026-12-12 00:50 America/Campo_Grande — step_availability from comdynamite; dormancy model
+- `renv.lock`: comdynamite v0.18.0 → main 7688be2 (0.18.0.9000; PR #283, `observe_detection(step_availability)`).
+- `analysis/16_abc_setup.R`: hand-made skip on `sim$history` replaced by `observe_detection(step_availability)` in `observe_survey()` (`breed` now travels in attr "obs"); optional `dormancy_control()` (germination, survival). Rerun; `abc_table.rds` byte-identical.
+- Archived to `archive/data_derived/2026-12-12_history_workaround/`: `abc_table_rev_skip.rds`, `abc_table_nf_{niche_only,fitness_only,neutral}.rds`, `abc_rev_*.csv`, `abc_nf_*.csv` (made with the workaround). 19 and 20 rerun; new `abc_table_rev_dorm.rds`.

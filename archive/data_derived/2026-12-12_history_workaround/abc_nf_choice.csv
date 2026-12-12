@@ -1,0 +1,11 @@
+contrast,statistics,oob_error,chosen,probability
+full vs niche_only vs fitness_only vs neutral,fitted,0.38242135578201153,niche_only,0.5772333333333335
+full vs niche_only,fitted,0.29630039875941516,niche_only,0.6233666666666664
+full vs fitness_only,fitted,0.09636685866194063,full,1
+niche_only vs fitness_only,fitted,0.04596809924678777,niche_only,1
+fitness_only vs neutral,fitted,0.21976074435090828,neutral,1
+full vs niche_only vs fitness_only vs neutral,fitted + held-out,0.3804275587062472,niche_only,0.6696333333333333
+full vs niche_only,fitted + held-out,0.2994018608772707,niche_only,0.5996
+full vs fitness_only,fitted + held-out,0.09559149313247674,full,1
+niche_only vs fitness_only,fitted + held-out,0.045081967213114756,niche_only,1
+fitness_only vs neutral,fitted + held-out,0.22053610988037217,neutral,1

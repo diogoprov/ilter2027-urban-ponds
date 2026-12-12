@@ -1,11 +1,11 @@
 contrast,statistics,oob_error,chosen,probability
-full vs niche_only vs fitness_only vs neutral,fitted,0.38242135578201153,niche_only,0.5772333333333335
-full vs niche_only,fitted,0.29630039875941516,niche_only,0.6233666666666664
-full vs fitness_only,fitted,0.09636685866194063,full,1
-niche_only vs fitness_only,fitted,0.04596809924678777,niche_only,1
-fitness_only vs neutral,fitted,0.21976074435090828,neutral,1
-full vs niche_only vs fitness_only vs neutral,fitted + held-out,0.3804275587062472,niche_only,0.6696333333333333
-full vs niche_only,fitted + held-out,0.2994018608772707,niche_only,0.5996
-full vs fitness_only,fitted + held-out,0.09559149313247674,full,1
-niche_only vs fitness_only,fitted + held-out,0.045081967213114756,niche_only,1
-fitness_only vs neutral,fitted + held-out,0.22053610988037217,neutral,1
+full vs niche_only vs fitness_only vs neutral,fitted,0.38428286410995344,niche_only,0.5293333333333332
+full vs niche_only,fitted,0.3029261804477943,niche_only,0.5564
+full vs fitness_only,fitted,0.09510086455331412,full,1
+niche_only vs fitness_only,fitted,0.045998669917978276,niche_only,1
+fitness_only vs neutral,fitted,0.21713589004655287,neutral,1
+full vs niche_only vs fitness_only vs neutral,fitted + held-out,0.38250942141432054,niche_only,0.6241
+full vs niche_only,fitted + held-out,0.30004433606739084,niche_only,0.5619666666666666
+full vs fitness_only,fitted + held-out,0.09521170472179118,full,1
+niche_only vs fitness_only,fitted + held-out,0.04699623143427178,niche_only,1
+fitness_only vs neutral,fitted + held-out,0.21591664819330525,neutral,0.998

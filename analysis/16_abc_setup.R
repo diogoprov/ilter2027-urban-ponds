@@ -308,7 +308,13 @@ simulate_ponds <- function(scenario, shared) {
   simulate_metacommunity(landscape, traits, alpha,
                          dispersal = disp, n_steps = length(z), env_time = env_time,
                          pool = shared$pool, record_steps = shared$rec_steps,
-                         extirpation = scenario$extirpation)
+                         extirpation = scenario$extirpation,
+                         # dormancy (19): each individual is active in a season with probability `germination` and
+                         # a dormant one survives with probability `survival` (comdynamite::dormancy_control, after
+                         # Wisnoski & Shoemaker 2022); only active individuals are counted. Off unless the scenario
+                         # carries germination (dormancy = NULL is the default of simulate_metacommunity).
+                         dormancy = if (!is.null(scenario$germination))
+                           dormancy_control(scenario$germination, survival = scenario$survival))
 }
 # Observation: k_max single visits of every pond and season with comdynamite::observe_detection()
 # (availability per visit, issue #270), then each pond keeps the number of visits it had in the field
@@ -316,6 +322,13 @@ simulate_ponds <- function(scenario, shared) {
 # statistics; the season record is the union of its visits, as 1 − (1 − a(1 − (1 − p)^N))^V.
 observe_survey <- function(sim, shared) {
   a <- attr(sim, "obs")
+  # reversible absence (19): each local population breeds (calls) in a recorded season with probability
+  # `breed`, once for all the visits of that season (comdynamite::observe_detection(step_availability),
+  # issue #282). observe_detection returns only the record over visits, so the season draw is made first,
+  # with perfect detection and counts (populations that skip are set to 0, the others keep their N), and
+  # the single visits are then observed on that. With breed = 1 nothing is drawn (tables of 16–18 unchanged).
+  if (a[["breed"]] < 1) sim <- observe_detection(sim, detection = 1, visits = 1, record = "counts",
+                                                 step_availability = a[["breed"]])
   vis <- replicate(shared$k_max, observe_detection(sim, detection = 10^a[["log_detect"]], visits = 1,
                                                    record = "presence", availability = a[["avail"]])$series,
                    simplify = "array")                            # sites × species × 3 seasons × k_max
@@ -345,11 +358,9 @@ summarise_ppc <- function(sim, shared) {
 # detection is an observation parameter: the simulator carries it to the summary as an attribute
 simulate <- function(scenario, shared) {
   sim <- simulate_ponds(scenario, shared)
-  # reversible absence (19): each local population breeds (calls) in a recorded season with probability
-  # `breed`, independently among seasons; it persists, but skips the pond that season. Off unless the
-  # scenario carries breed.
-  if (!is.null(scenario$breed)) sim$history[] <- sim$history * rbinom(length(sim$history), 1, scenario$breed)
-  attr(sim, "obs") <- c(log_detect = scenario$log_detect, avail = scenario$avail)
+  # breed (19): probability that a local population breeds in a season, an observation parameter like the
+  # other two (applied in observe_survey); 1, no skipping, unless the scenario carries breed
+  attr(sim, "obs") <- c(log_detect = scenario$log_detect, avail = scenario$avail, breed = scenario$breed %||% 1)
   sim
 }
 

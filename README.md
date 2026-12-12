@@ -64,15 +64,16 @@ ONI values from <https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt>, read
 18. `analysis/18_abc_model_choice.R` – ABC model choice (comdynamite::abc_choose) among full, static environment,
     no interspecific competition, and neutral models, with the confusion matrix and pairwise contrasts.
 19. `analysis/19_abc_reversible.R` – adds reversible processes to the full model: independent seasonal deviations
-    of each pond's hydrology (fluct) or a per-season breeding probability of each local population (skip; reversible
-    absence, comdynamite issue #282). Fit, PPC with 500 new simulations, and model choice. Skip fixes the
-    directionality misfit (PPC p 0.05 → 0.30) and is preferred over full on the fitted statistics (error 0.15,
-    P = 0.87); breed 0.86 (0.67–0.98); fluct is neither identifiable nor preferred.
+    of each pond's hydrology (fluct), a per-season breeding probability of each local population (skip; reversible
+    absence, comdynamite `observe_detection(step_availability)`, issue #282), or individual dormancy (dorm;
+    `dormancy_control`). Fit, PPC with 500 new simulations, and model choice. Skip fixes the directionality misfit
+    (PPC p 0.04 → 0.21) and is preferred over full (error 0.15, P = 0.86) and over dorm (error 0.12, P = 0.75);
+    breed 0.84 (0.67–0.97). Fluct and the dormancy parameters are not identifiable.
 20. `analysis/20_abc_niche_fitness.R` – niche versus fitness differences (all models with skip): full, niche_only
     (equal r_max and breadth), fitness_only (flat niches, unequal r_max, inter = intra competition), neutral. Niche
     differences are required (fitness_only and neutral miss richness and gamma; niche_only vs fitness_only error
     0.05, P = 1); fitness differences on top of niches are not resolvable (full vs niche_only error 0.30, niche_only
-    P = 0.62).
+    P = 0.56).
 
 Poster: `manuscript/poster/poster_ilter2027.typ` (A0 portrait, Typst), compiled from the project root with
 `quarto typst compile --root . manuscript/poster/poster_ilter2027.typ`; logos in `manuscript/poster/logos/`.

@@ -1,0 +1,13 @@
+contrast,statistics,oob_error,chosen,probability
+full vs fluct vs skip vs dorm,fitted,0.48675892704595936,skip,0.5366333333333332
+full vs fluct,fitted,0.47847257816504357,full,0.5477666666666665
+full vs skip,fitted,0.1532547411583803,skip,0.8613
+fluct vs skip,fitted,0.14847086963950112,skip,0.8151333333333333
+full vs dorm,fitted,0.3304288399111567,dorm,0.7182666666666667
+skip vs dorm,fitted,0.12463693832222791,skip,0.7426
+full vs fluct vs skip vs dorm,fitted + held-out (exploratory),0.48223133435844867,skip,0.6096333333333332
+full vs fluct,fitted + held-out (exploratory),0.4806936613702375,full,0.5186999999999999
+full vs skip,fitted + held-out (exploratory),0.1532547411583803,skip,0.8683666666666667
+fluct vs skip,fitted + held-out (exploratory),0.14599350760293867,skip,0.8765000000000001
+full vs dorm,fitted + held-out (exploratory),0.33102682385101656,dorm,0.748
+skip vs dorm,fitted + held-out (exploratory),0.12489321715359644,skip,0.7385000000000002

@@ -55,12 +55,12 @@ Pond key everywhere is `marcos` (Marcos Severgnini's pond numbering, P01–P26).
 | `abc_choice_error.csv` | 18 | out-of-bag error of the four-model choice |
 | `abc_choice_observed.csv` | 18 | model chosen for the observation, its posterior probability, and the votes per model |
 | `abc_choice_pairwise.csv` | 18 | each reduced model against full: out-of-bag error, chosen model, and its probability |
-| `abc_table_rev_{full,fluct,skip}.rds` | 19 | reference tables (10,000 each) with fitted and held-out statistics; fluct adds `fluct_sd`, skip adds `breed` |
+| `abc_table_rev_{full,fluct,skip,dorm}.rds` | 19 | reference tables (10,000 each) with fitted and held-out statistics; fluct adds `fluct_sd`, skip adds `breed`, dorm adds `germination` and `survival` |
 | `abc_rev_coverage.csv` | 19 | per model and statistic: observed value, 5/50/95% quantiles of the table, `share_below` |
 | `abc_rev_recovery.csv` | 19 | recovery (R², bias, coverage) of each parameter per model |
 | `abc_rev_posterior.csv` | 19 | posterior (estimate, 90% interval) per model and parameter, with recovery R² |
 | `abc_rev_ppc.csv` | 19 | posterior predictive check with new simulations per model; `held_out` marks traj_dir and D_18_23_sd |
-| `abc_rev_choice.csv` | 19 | model choice among full, fluct, skip: OOB error, chosen model, probability, on fitted statistics and (exploratory) with held-out ones |
+| `abc_rev_choice.csv` | 19 | model choice among full, fluct, skip, dorm: OOB error, chosen model, probability, on fitted statistics and (exploratory) with held-out ones |
 | `abc_table_nf_{niche_only,fitness_only,neutral}.rds` | 20 | reference tables (10,000 each, with `breed`); full is `abc_table_rev_skip.rds` |
 | `abc_nf_coverage.csv` | 20 | per model and statistic: `inside_99`, observed value inside the central 99% of that model's table |
 | `abc_nf_choice.csv` | 20 | niche/fitness model choice: contrast, statistic set, OOB error, chosen model, probability |
