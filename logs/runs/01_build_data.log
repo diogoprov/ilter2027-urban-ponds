@@ -1,0 +1,29 @@
+2026-12-13 17:28:46 -04 | 🗺️ Leandro ponds projected to EPSG: 32721 | x range 739824 758610 | y range 7719834 7749633 
+2026-12-13 17:28:46 -04 | 🔗 Crosswalk: 12 ponds in all 3 seasons; 18 Marcos-Leandro; 13 Carol-Marcos 
+2026-12-13 17:28:46 -04 | 📥 Carol Table S2: 835 individuals, 20 species; matches P/A file 
+2026-12-13 17:28:47 -04 | 📥 Carol visits: 60 pond visits, 834 individuals; P/A identical to presence_ausence.txt; pond × species counts that differ from Table S2: 1 
+# A tibble: 1 × 4
+  carol original    abund abund_s2
+  <chr> <chr>       <int>    <int>
+1 P3    R._diptycha     1        2
+2026-12-13 17:28:47 -04 | 📥 Leandro visits: 40 pond visits in 20 ponds; 1 species-visit records added from traits.txt; 6 measured records off the visit dates left out 
+2026-12-13 17:28:47 -04 | 📥 Marcos visits in season: 103 | NA cells: 0 | values: 0,1 
+2026-12-13 17:28:47 -04 | 📅 Marcos visits per pond: 2-7 
+2026-12-13 17:28:47 -04 | 🔢 abund_long: 697 rows; 2240 individuals 
+# A tibble: 3 × 5
+  season       n_ponds richness_mean richness_range gamma
+  <chr>          <int>         <dbl> <chr>          <lgl>
+1 2018-19           13          6.15 1-13           NA   
+2 2021-22_full      19         10.7  2-18           NA   
+3 2023-24           18          9.39 4-15           NA   
+# A tibble: 3 × 2
+  season       gamma
+  <chr>        <int>
+1 2018-19         19
+2 2021-22_full    26
+3 2023-24         25
+2026-12-13 17:28:52 -04 | 🎲 Saved 999 Marcos draws of 2 visits; mean richness 7.75 
+2026-12-13 17:28:52 -04 | 🏙️ Urban cover years available: 1985-2022 
+2026-12-13 17:28:52 -04 | 🏙️ NA urban cover values: 0 
+2026-12-13 17:28:52 -04 | 🌿 NA environment values: 0 
+2026-12-13 17:28:52 -04 | ✅ Done 

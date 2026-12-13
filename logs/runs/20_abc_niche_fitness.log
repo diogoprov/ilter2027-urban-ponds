@@ -1,9 +1,9 @@
 - The project is out-of-sync -- use `renv::status()` for details.
-2026-12-12 00:40:43 -04 | 💾 niche_only : 10000 simulations in 3.7 min 
-2026-12-12 00:43:48 -04 | 💾 fitness_only : 10000 simulations in 3.1 min 
-2026-12-12 00:46:56 -04 | 💾 neutral : 10000 simulations in 3.1 min 
-2026-12-12 00:46:57 -04 | ⚖️ Complete rows per model: full 6384 | niche_only 5638 | fitness_only 4511 | neutral 4615 
-2026-12-12 00:46:57 -04 | ⚖️ 4511 rows per model 
+2026-12-13 17:57:53 -04 | 💾 niche_only : 10000 simulations in 1.9 min 
+2026-12-13 17:59:31 -04 | 💾 fitness_only : 10000 simulations in 1.6 min 
+2026-12-13 18:01:15 -04 | 💾 neutral : 10000 simulations in 1.7 min 
+2026-12-13 18:01:15 -04 | ⚖️ Complete rows per model: full 6384 | niche_only 5638 | fitness_only 4511 | neutral 4615 
+2026-12-13 18:01:15 -04 | ⚖️ 4511 rows per model 
 # A tibble: 4 × 3
   model        n_outside outside                             
   <chr>            <int> <chr>                               
@@ -11,28 +11,39 @@
 2 full                 0 ""                                  
 3 neutral              6 "S_18, S_21, S_23, G_18, G_21, G_23"
 4 niche_only           0 ""                                  
+Mensagens de aviso:
+1: In lda.default(x, grouping, ...) : variables are collinear
+2: In lda.default(x, grouping, ...) : variables are collinear
+3: In lda.default(x, grouping, ...) : variables are collinear
+4: In lda.default(x, grouping, ...) : variables are collinear
+5: In lda.default(x, grouping, ...) : variables are collinear
+6: In lda.default(x, grouping, ...) : variables are collinear
+7: In lda.default(x, grouping, ...) : variables are collinear
+8: In lda.default(x, grouping, ...) : variables are collinear
+9: In lda.default(x, grouping, ...) : variables are collinear
+10: In lda.default(x, grouping, ...) : variables are collinear
 # A tibble: 10 × 5
    contrast                              statistics oob_error chosen probability
    <chr>                                 <chr>          <dbl> <chr>        <dbl>
- 1 full vs niche_only vs fitness_only v… fitted         0.384 niche…       0.529
- 2 full vs niche_only                    fitted         0.303 niche…       0.556
- 3 full vs fitness_only                  fitted         0.095 full         1    
- 4 niche_only vs fitness_only            fitted         0.046 niche…       1    
- 5 fitness_only vs neutral               fitted         0.217 neutr…       1    
- 6 full vs niche_only vs fitness_only v… fitted + …     0.383 niche…       0.624
- 7 full vs niche_only                    fitted + …     0.3   niche…       0.562
- 8 full vs fitness_only                  fitted + …     0.095 full         1    
+ 1 full vs niche_only vs fitness_only v… fitted         0.381 niche…       0.584
+ 2 full vs niche_only                    fitted         0.305 niche…       0.613
+ 3 full vs fitness_only                  fitted         0.096 full         1    
+ 4 niche_only vs fitness_only            fitted         0.047 niche…       1    
+ 5 fitness_only vs neutral               fitted         0.218 neutr…       1    
+ 6 full vs niche_only vs fitness_only v… fitted + …     0.382 niche…       0.658
+ 7 full vs niche_only                    fitted + …     0.306 niche…       0.603
+ 8 full vs fitness_only                  fitted + …     0.096 full         0.999
  9 niche_only vs fitness_only            fitted + …     0.047 niche…       1    
-10 fitness_only vs neutral               fitted + …     0.216 neutr…       0.998
+10 fitness_only vs neutral               fitted + …     0.219 neutr…       0.996
 # A tibble: 8 × 7
   true_model   fitness_only  full neutral niche_only contrast         statistics
   <chr>               <dbl> <dbl>   <dbl>      <dbl> <chr>            <chr>     
-1 fitness_only         3850    39     616          6 full vs niche_o… fitted    
-2 full                  458  1799    1038       1216 full vs niche_o… fitted    
-3 neutral              1311   535    2519        146 full vs niche_o… fitted    
-4 niche_only            177   879     513       2942 full vs niche_o… fitted    
-5 fitness_only         3824    32     652          3 full vs niche_o… fitted + …
-6 full                  454  1841    1035       1181 full vs niche_o… fitted + …
-7 neutral              1324   518    2544        125 full vs niche_o… fitted + …
-8 niche_only            186   860     532       2933 full vs niche_o… fitted + …
-2026-12-12 00:47:23 -04 | ✅ Done 
+1 fitness_only         3840    37     630          4 full vs niche_o… fitted    
+2 full                  461  1845    1010       1195 full vs niche_o… fitted    
+3 neutral              1329   494    2543        145 full vs niche_o… fitted    
+4 niche_only            178   881     507       2945 full vs niche_o… fitted    
+5 fitness_only         3843    35     631          2 full vs niche_o… fitted + …
+6 full                  445  1851    1017       1198 full vs niche_o… fitted + …
+7 neutral              1334   514    2542        121 full vs niche_o… fitted + …
+8 niche_only            190   898     511       2912 full vs niche_o… fitted + …
+2026-12-13 18:01:29 -04 | ✅ Done 

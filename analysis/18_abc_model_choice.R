@@ -116,3 +116,6 @@ write_csv(pairwise, file.path(der, "abc_choice_pairwise.csv"))
 #   Four models: OOB error 0.40 (full and static confused); chosen static, P = 0.61. Pairwise: full vs neutral error
 #   0.22, full chosen, P = 0.92; full vs no_comp error 0.13, no_comp chosen, P = 0.72; full vs static error 0.43
 #   (near 0.5: not resolvable), static P = 0.64. Possibly stale.
+# RUN LOG 2026-12-13 18:05 America/Campo_Grande: per-visit data. 6316 rows per model; neutral outside central 99% for S_21, S_23,
+#   G_18–G_23. Four models OOB 0.40 (static 0.61). full vs static 0.41 (static 0.67); full vs no_comp 0.13 (no_comp 0.70);
+#   full vs neutral 0.22 (full 0.94). Supersedes the RUN LOG above. Possibly stale.

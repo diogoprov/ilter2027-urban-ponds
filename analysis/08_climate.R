@@ -6,9 +6,11 @@
 #    Rain: CHIRPS v3 daily (DAILY_RNL, 0.05°) per pond from Google Earth Engine
 #    (00_fetch_chirps3_gee.py); NASA POWER PRECTOTCORR (city, 0.5°) is the fallback.
 #    Windows (from the survey records):
-#      2018-19  surveys 1 Oct – 31 Dec 2018 (3 visits; exact dates not in the files)
+#      2018-19  surveys 22 Oct – 21 Dec 2018 (Carol's visit dates, dados_coleta.xlsx)
 #      2021-22  surveys 22 Nov 2021 – 13 Apr 2022 (Marcos's visit dates)
-#      2023-24  surveys 19 Sep 2023 – 30 Apr 2024 (Leandro's dated records)
+#      2023-24  surveys 19 Sep 2023 – 21 Mar 2024 (Leandro's visit dates, species_CG.xlsx;
+#               until 2026-12-13 the window ran to 30 Apr 2024, from measured individuals
+#               that included a trip outside his two visits)
 #    Metrics per season: rainfall from September to the month in which the
 #    surveys ended (water that filled the ponds), rainfall in the 30 days before each visit,
 #    mean Tmax and RH in the survey window, and hot days (Tmax above the 90th
@@ -22,7 +24,7 @@
 #    pond-level part (section 4) is skipped and climate_ponds.csv is not written.
 # Inputs : data/raw/climate/{nasapower_daily_campo_grande_1991_2024.csv,
 #                            chirps3_daily_ponds_1991_2024.csv}
-#          data/derived/{crosswalk.csv, marcos_visits.csv, leandro_dated.csv,
+#          data/derived/{crosswalk.csv, carol_visits.csv, marcos_visits.csv, leandro_visits.csv,
 #                        temporal_beta_draws.csv}
 # Outputs: data/derived/climate_season.csv, climate_visits.csv, climate_ponds.csv
 # ==============================================================================
@@ -35,9 +37,9 @@ rain_source <- if (file.exists(here::here("data", "raw", "climate", "chirps3_dai
 pre_visit_days <- 30
 season_win <- tibble::tribble(
   ~season,   ~fill_start,  ~survey_start, ~survey_end,
-  "2018-19", "2018-09-01", "2018-10-01",  "2018-12-31",
+  "2018-19", "2018-09-01", "2018-10-22",  "2018-12-21",
   "2021-22", "2021-09-01", "2021-11-22",  "2022-04-13",
-  "2023-24", "2023-09-01", "2023-09-19",  "2024-04-30"
+  "2023-24", "2023-09-01", "2023-09-19",  "2024-03-21"
 )
 
 suppressPackageStartupMessages({
@@ -117,9 +119,11 @@ write_csv(season_clim, file.path(der, "climate_season.csv"))
 # 3. 📅 Rain in the 30 days before each dated visit ----
 # ==============================================================================
 visits <- bind_rows(
+  read_csv(file.path(der, "carol_visits.csv"), show_col_types = FALSE) |> distinct(marcos, date) |> mutate(season = "2018-19"),
   read_csv(file.path(der, "marcos_visits.csv"), show_col_types = FALSE) |> distinct(marcos, date) |> mutate(season = "2021-22"),
-  read_csv(file.path(der, "leandro_dated.csv"), show_col_types = FALSE) |> distinct(marcos, date) |> mutate(season = "2023-24")
+  read_csv(file.path(der, "leandro_visits.csv"), show_col_types = FALSE) |> distinct(marcos, date) |> mutate(season = "2023-24")
 ) |>
+  filter(!is.na(marcos)) |>
   left_join(select(xw, marcos, leandro), by = "marcos") |>
   filter(!is.na(leandro))
 visits <- visits |>

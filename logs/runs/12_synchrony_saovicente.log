@@ -1,0 +1,43 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+2026-12-13 17:37:09 -04 | 📥 Sampling nights: 79 | species: 28 | NA cells: 0 
+2026-12-13 17:37:09 -04 | 🗓️ Months sampled: 36 of 37 | missing: 2017-07-01 (left missing, not filled) 
+2026-12-13 17:37:09 -04 | 🔎 Species kept (>= 6 months): 16 of 28 | share of individuals kept: 0.974 
+2026-12-13 17:37:09 -04 | ✅ codyn vs own formulas (differences): VR 2.22e-15; phi -1.11e-16; gross -2.78e-17 
+2026-12-13 17:37:48 -04 | 📊 Results 
+# A tibble: 15 × 11
+   scale                   window              n_months n_species metric    
+   <chr>                   <chr>                  <dbl>     <dbl> <chr>     
+ 1 raw counts              Aug 2014 – Aug 2017       36        16 VR        
+ 2 raw counts              Aug 2014 – Aug 2017       36        16 phi_Loreau
+ 3 raw counts              Aug 2014 – Aug 2017       36        16 Gross     
+ 4 deseasonalized log(x+1) Aug 2014 – Aug 2017       36        16 VR        
+ 5 deseasonalized log(x+1) Aug 2014 – Aug 2017       36        16 phi_Loreau
+ 6 deseasonalized log(x+1) Aug 2014 – Aug 2017       36        16 Gross     
+ 7 deseasonalized log(x+1) Aug 2014 – Jul 2015       12        16 VR        
+ 8 deseasonalized log(x+1) Aug 2014 – Jul 2015       12        16 phi_Loreau
+ 9 deseasonalized log(x+1) Aug 2014 – Jul 2015       12        16 Gross     
+10 deseasonalized log(x+1) Aug 2015 – Jul 2016       12        16 VR        
+11 deseasonalized log(x+1) Aug 2015 – Jul 2016       12        16 phi_Loreau
+12 deseasonalized log(x+1) Aug 2015 – Jul 2016       12        16 Gross     
+13 deseasonalized log(x+1) Aug 2016 – Jul 2017       11        16 VR        
+14 deseasonalized log(x+1) Aug 2016 – Jul 2017       11        16 phi_Loreau
+15 deseasonalized log(x+1) Aug 2016 – Jul 2017       11        16 Gross     
+   observed null_median null_lo null_hi p_greater p_less
+      <dbl>       <dbl>   <dbl>   <dbl>     <dbl>  <dbl>
+ 1   1.99       0.93     0.505    1.82     0.0114  0.989
+ 2   0.234      0.11     0.06     0.217    0.0126  0.988
+ 3   0.177     -0.00259 -0.139    0.158    0.0139  0.986
+ 4   1.04       0.966    0.497    1.69     0.406   0.594
+ 5   0.0731     0.0674   0.0351   0.12     0.397   0.603
+ 6   0.0353     0.00242 -0.156    0.145    0.328   0.672
+ 7   1.08       0.932    0.332    2.06     0.369   0.631
+ 8   0.0746     0.0643   0.0232   0.14     0.365   0.635
+ 9   0.0457     0.00703 -0.239    0.202    0.361   0.639
+10   1.18       0.94     0.352    1.95     0.287   0.713
+11   0.0851     0.0687   0.0257   0.141    0.3     0.7  
+12   0.0344     0.00395 -0.227    0.2      0.388   0.612
+13   2.18       0.946    0.334    1.97     0.0118  0.988
+14   0.146      0.0629   0.0217   0.134    0.0121  0.988
+15   0.218      0.00951 -0.245    0.198    0.0141  0.986
+2026-12-13 17:37:48 -04 | 📊 Stability (mean/sd of monthly totals): 1.86 | mean species-level stability: 0.77 
+2026-12-13 17:37:49 -04 | 💾 Wrote synchrony_saovicente*.csv and fig9_synchrony_saovicente.{png,pdf} 

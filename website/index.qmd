@@ -15,7 +15,7 @@ Urban pond frog communities in Campo Grande, central Brazil, changed between sea
 
 ## Richness across seasons
 
-![Observed species richness in the same 12 ponds, shown on the map of Campo Grande; point size and colour scale with the number of species. Notice that most ponds gained species from 2018-19 to 2023-24 (median 6, 8, and 9 species per pond across the three seasons). The two largest gains (+8 species) were in ponds with no urban cover at the northern and southern edges of the city, and one pond lost six species, but gain was only weakly related to urban cover (Spearman ρ = −0.37, 12 ponds). These are raw counts at matched survey effort (2021-22 is the median over 999 effort-matched draws); the comparison at equal sample coverage is in the Figures page.](../figures/web/anim_richness.gif){fig-alt="Animated map of species richness in 12 ponds of Campo Grande across three seasons"}
+![Observed species richness in the same 12 ponds, shown on the map of Campo Grande; point size and colour scale with the number of species. Notice that most ponds gained species from 2018-19 to 2023-24 (median 6, 8, and 9 species per pond across the three seasons). The largest gain (+8 species) was in a pond with no urban cover at the southern edge of the city, and one pond lost six species, but gain was only weakly related to urban cover (Spearman ρ = −0.22, 12 ponds). These are raw counts at matched survey effort (2021-22 is the median over 999 effort-matched draws); the comparison at equal sample coverage is in the Figures page.](../figures/web/anim_richness.gif){fig-alt="Animated map of species richness in 12 ponds of Campo Grande across three seasons"}
 
 ## Take-home
 

@@ -1,8 +1,9 @@
-2026-12-11 21:30:56 -04 | 💾 static : 10000 simulations in 1.8 min 
-2026-12-11 21:33:31 -04 | 💾 no_comp : 10000 simulations in 2.6 min 
-2026-12-11 21:35:13 -04 | 💾 neutral : 10000 simulations in 1.7 min 
-2026-12-11 21:35:13 -04 | ⚖️ Complete rows per model: full 6924 | static 7299 | no_comp 7343 | neutral 6316 
-2026-12-11 21:35:13 -04 | ⚖️ 6316 rows per model 
+- The project is out-of-sync -- use `renv::status()` for details.
+2026-12-13 17:39:17 -04 | 💾 static : 10000 simulations in 2.3 min 
+2026-12-13 17:41:57 -04 | 💾 no_comp : 10000 simulations in 2.7 min 
+2026-12-13 17:43:47 -04 | 💾 neutral : 10000 simulations in 1.8 min 
+2026-12-13 17:43:47 -04 | ⚖️ Complete rows per model: full 6924 | static 7299 | no_comp 7343 | neutral 6316 
+2026-12-13 17:43:47 -04 | ⚖️ 6316 rows per model 
 # A tibble: 4 × 3
   model   outside                        n_outside
   <chr>   <chr>                              <int>
@@ -10,21 +11,27 @@
 2 neutral "S_21, S_23, G_18, G_21, G_23"         5
 3 no_comp ""                                     0
 4 static  ""                                     0
-2026-12-11 21:35:16 -04 | 🌲 Out-of-bag error: 
-[1] 0.4042115
-2026-12-11 21:35:16 -04 | 🌲 Confusion (rows: true model; columns: chosen): 
+Mensagen de aviso:
+In lda.default(x, grouping, ...) : variables are collinear
+2026-12-13 17:43:52 -04 | 🌲 Out-of-bag error: 
+[1] 0.3965722
+2026-12-13 17:43:52 -04 | 🌲 Confusion (rows: true model; columns: chosen): 
         full neutral no_comp static
-full    2192    1730     429   1965
-neutral  610    5145      50    511
-no_comp  371     469    5077    399
-static  1591    1636     451   2638
+full    2242    1743     430   1901
+neutral  559    5218      37    502
+no_comp  362     480    5074    400
+static  1503    1675     427   2711
   observation  model probability votes_full votes_neutral votes_no_comp
-1           1 static   0.6115333        135             0            75
+1           1 static   0.6140333        124             0           100
   votes_static
-1          290
+1          276
+Mensagens de aviso:
+1: In lda.default(x, grouping, ...) : variables are collinear
+2: In lda.default(x, grouping, ...) : variables are collinear
+3: In lda.default(x, grouping, ...) : variables are collinear
 # A tibble: 3 × 4
   contrast        oob_error chosen  probability
   <chr>               <dbl> <chr>         <dbl>
-1 full vs static      0.425 static        0.636
-2 full vs no_comp     0.127 no_comp       0.719
-3 full vs neutral     0.221 full          0.916
+1 full vs static      0.411 static        0.674
+2 full vs no_comp     0.129 no_comp       0.699
+3 full vs neutral     0.220 full          0.940

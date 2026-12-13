@@ -1,25 +1,25 @@
 true_model,fitness_only,full,neutral,niche_only,contrast,statistics
-fitness_only,3850,39,616,6,full vs niche_only vs fitness_only vs neutral,fitted
-full,458,1799,1038,1216,full vs niche_only vs fitness_only vs neutral,fitted
-neutral,1311,535,2519,146,full vs niche_only vs fitness_only vs neutral,fitted
-niche_only,177,879,513,2942,full vs niche_only vs fitness_only vs neutral,fitted
-full,NA,3165,NA,1346,full vs niche_only,fitted
-niche_only,NA,1387,NA,3124,full vs niche_only,fitted
-fitness_only,4322,189,NA,NA,full vs fitness_only,fitted
-full,669,3842,NA,NA,full vs fitness_only,fitted
-fitness_only,4449,NA,NA,62,niche_only vs fitness_only,fitted
-niche_only,353,NA,NA,4158,niche_only vs fitness_only,fitted
-fitness_only,3846,NA,665,NA,fitness_only vs neutral,fitted
-neutral,1294,NA,3217,NA,fitness_only vs neutral,fitted
-fitness_only,3824,32,652,3,full vs niche_only vs fitness_only vs neutral,fitted + held-out
-full,454,1841,1035,1181,full vs niche_only vs fitness_only vs neutral,fitted + held-out
-neutral,1324,518,2544,125,full vs niche_only vs fitness_only vs neutral,fitted + held-out
-niche_only,186,860,532,2933,full vs niche_only vs fitness_only vs neutral,fitted + held-out
-full,NA,3167,NA,1344,full vs niche_only,fitted + held-out
-niche_only,NA,1363,NA,3148,full vs niche_only,fitted + held-out
-fitness_only,4326,185,NA,NA,full vs fitness_only,fitted + held-out
-full,674,3837,NA,NA,full vs fitness_only,fitted + held-out
+fitness_only,3840,37,630,4,full vs niche_only vs fitness_only vs neutral,fitted
+full,461,1845,1010,1195,full vs niche_only vs fitness_only vs neutral,fitted
+neutral,1329,494,2543,145,full vs niche_only vs fitness_only vs neutral,fitted
+niche_only,178,881,507,2945,full vs niche_only vs fitness_only vs neutral,fitted
+full,NA,3160,NA,1351,full vs niche_only,fitted
+niche_only,NA,1403,NA,3108,full vs niche_only,fitted
+fitness_only,4323,188,NA,NA,full vs fitness_only,fitted
+full,676,3835,NA,NA,full vs fitness_only,fitted
+fitness_only,4452,NA,NA,59,niche_only vs fitness_only,fitted
+niche_only,363,NA,NA,4148,niche_only vs fitness_only,fitted
+fitness_only,3865,NA,646,NA,fitness_only vs neutral,fitted
+neutral,1320,NA,3191,NA,fitness_only vs neutral,fitted
+fitness_only,3843,35,631,2,full vs niche_only vs fitness_only vs neutral,fitted + held-out
+full,445,1851,1017,1198,full vs niche_only vs fitness_only vs neutral,fitted + held-out
+neutral,1334,514,2542,121,full vs niche_only vs fitness_only vs neutral,fitted + held-out
+niche_only,190,898,511,2912,full vs niche_only vs fitness_only vs neutral,fitted + held-out
+full,NA,3147,NA,1364,full vs niche_only,fitted + held-out
+niche_only,NA,1401,NA,3110,full vs niche_only,fitted + held-out
+fitness_only,4338,173,NA,NA,full vs fitness_only,fitted + held-out
+full,691,3820,NA,NA,full vs fitness_only,fitted + held-out
 fitness_only,4447,NA,NA,64,niche_only vs fitness_only,fitted + held-out
-niche_only,360,NA,NA,4151,niche_only vs fitness_only,fitted + held-out
-fitness_only,3870,NA,641,NA,fitness_only vs neutral,fitted + held-out
-neutral,1307,NA,3204,NA,fitness_only vs neutral,fitted + held-out
+niche_only,359,NA,NA,4152,niche_only vs fitness_only,fitted + held-out
+fitness_only,3871,NA,640,NA,fitness_only vs neutral,fitted + held-out
+neutral,1338,NA,3173,NA,fitness_only vs neutral,fitted + held-out

@@ -127,7 +127,7 @@ save_fig(p4, "fig4_D_vs_urban", 9, 3.6)
 # 5. 📏 Within-season baseline vs between-year change ----
 # ==============================================================================
 base <- read_csv(file.path(out, "phenology_baseline.csv"), show_col_types = FALSE) |>
-  filter(type != "2023-24 early vs late visit (dated records)") |>   # incomplete records; reported in text only
+  filter(type != "2023-24 early vs late visit") |>   # one visit vs one visit, not comparable with 2+2; reported in text only
   transmute(group = recode(type, "2021-22 random 2+2 visits" = "Same season,\nrandom visits",
                            "2021-22 first 2 vs last 2 visits" = "Same season,\nearly vs late"),
             marcos, D, kind = "Within 2021-22 (baseline)")

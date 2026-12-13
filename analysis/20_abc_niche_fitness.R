@@ -127,3 +127,6 @@ stamp("✅ Done")
 # RUN LOG 2026-12-12 00:47 America/Campo_Grande: rerun with step_availability. Rows 4511 each. Same coverage failures for
 #   fitness_only and neutral. full vs niche_only 0.30 (niche_only 0.56); full vs fitness_only 0.10 (full 1.0); niche_only vs
 #   fitness_only 0.05 (niche_only 1.0); fitness_only vs neutral 0.22 (neutral 1.0). Supersedes the RUN LOG above. Possibly stale.
+# RUN LOG 2026-12-13 18:05 America/Campo_Grande: per-visit data. 4511 rows per model; fitness_only and neutral outside for S and G of
+#   all seasons. full vs niche_only 0.31 (niche_only 0.61); full vs fitness_only 0.10 (full 1.0); niche_only vs fitness_only
+#   0.05 (niche_only 1.0); fitness_only vs neutral 0.22 (neutral 1.0). Supersedes the RUN LOG above. Possibly stale.

@@ -67,7 +67,7 @@
     #section[Diversity and homogenization][
       #fig("P4_diversity.png")
       #v(4mm)
-      Richness per pond increased at equal sample coverage (9 of 11 ponds; Chao et al. 2021), mostly through colonization by widespread species, whereas coverage-based beta diversity did not change (β#sub[C] = 1.94 in both seasons; Engel et al. 2021). Partitioning the change in spatial β (Tatsumi et al. 2021) showed that less urban ponds differentiated and then homogenized, while more urban ponds did not change.
+      At equal sample coverage, richness per pond increased in 8 of 11 ponds (Chao et al. 2021), mostly through colonization by widespread species, whereas coverage-based beta diversity did not decrease (β#sub[C] = 1.94 in 2018-19 and 2.08 in 2023-24; Engel et al. 2021). Partitioning the change in spatial β (Tatsumi et al. 2021) showed that less urban ponds differentiated and then homogenized, while more urban ponds did not change.
     ]
     #section[References, data, and software][
       #set text(size: 22pt)

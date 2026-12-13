@@ -169,3 +169,6 @@ stamp("✅ Done")
 #   (0.67–0.97), R² 0.75; germination and survival R² < 0.05. Fitted statistics: full vs skip error 0.15 (skip 0.86);
 #   skip vs dorm 0.12 (skip 0.75); full vs dorm 0.33 (dorm 0.69); four models 0.49 (skip 0.57). Supersedes the RUN LOG
 #   above. Possibly stale.
+# RUN LOG 2026-12-13 18:05 America/Campo_Grande: per-visit data. 5853 rows per model. PPC traj_dir p: full 0.068, fluct 0.069, skip
+#   0.25, dorm 0.17. breed 0.83 (0.65–0.97), R² 0.75. Fitted: full vs skip 0.15 (skip 0.89); skip vs dorm 0.12 (skip 0.68);
+#   full vs dorm 0.33 (dorm 0.79); full vs fluct 0.48; four models 0.49 (skip 0.65). Supersedes the RUN LOGs above. Possibly stale.

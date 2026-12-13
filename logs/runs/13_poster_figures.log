@@ -1,0 +1,13 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+2026-12-13 17:37:56 -04 | 🗺️ Ponds mapped: 20 | with urban cover: 18 | CRS: 31981 
+Mensagen de aviso:
+attribute variables are assumed to be spatially constant throughout all geometries 
+2026-12-13 17:37:56 -04 | 🗺️ Basemap: OpenStreetMap | tiles CRS: 31981 | cells: 561509 
+2026-12-13 17:38:01 -04 | 💾 P1_design (25 × 30 cm) 
+2026-12-13 17:38:02 -04 | 💾 P2_climate (25 × 17 cm) 
+2026-12-13 17:38:03 -04 | 💾 P3_baseline (25 × 18 cm) 
+2026-12-13 17:38:03 -04 | 💾 P4_diversity (25 × 18 cm) 
+2026-12-13 17:38:04 -04 | 💾 P5_drivers (25 × 15 cm) 
+2026-12-13 17:38:04 -04 | 💾 P6_synchrony (25 × 26 cm) 
+2026-12-13 17:38:05 -04 | 🔗 QR -> https://provetelab.org/ilter2027-urban-ponds/ 
+2026-12-13 17:38:05 -04 | ✅ Poster figures in /Users/diogoborgesprovete/Library/CloudStorage/Box-Box/Meus Artigos/2027 - ILTER poster beta temporal/figures/poster 

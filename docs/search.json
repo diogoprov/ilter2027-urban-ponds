@@ -11,14 +11,14 @@
     "href": "website/methods.html#spatial-null-model",
     "title": "Methods and code",
     "section": "Spatial null model",
-    "text": "Spatial null model\nTo check that the lack of association between temporal change and urban cover does not depend on how ponds are treated in space, we compared Spearman’s correlation between urban cover and three measures of change in the 12 ponds sampled in all seasons (Sørensen dissimilarity between 2018-19 and 2023-24, trajectory path length, and richness gain) with 999 spatial surrogates of urban cover that keep its spatial autocorrelation (env_surrogates() in the R package comdynamite, following Viladomat et al. 2014) and with 999 free permutations. Urban cover was not spatially structured among these ponds, and none of the correlations differed from either null (ρ = −0.37 to 0.13, p ≥ 0.12). Because this method was validated with hundreds of sites, with 12 ponds we interpret it as a robustness check rather than as a test with known error rates."
+    "text": "Spatial null model\nTo check that the lack of association between temporal change and urban cover does not depend on how ponds are treated in space, we compared Spearman’s correlation between urban cover and three measures of change in the 12 ponds sampled in all seasons (Sørensen dissimilarity between 2018-19 and 2023-24, trajectory path length, and richness gain) with 999 spatial surrogates of urban cover that keep its spatial autocorrelation (env_surrogates() in the R package comdynamite, following Viladomat et al. 2014) and with 999 free permutations. Urban cover was not spatially structured among these ponds, and none of the correlations differed from either null (ρ = −0.36 to 0.16, p ≥ 0.19). Because this method was validated with hundreds of sites, with 12 ponds we interpret it as a robustness check rather than as a test with known error rates."
   },
   {
     "objectID": "website/methods.html#references",
     "href": "website/methods.html#references",
     "title": "Methods and code",
     "section": "References",
-    "text": "References\n\nChao A, et al. (2021) Methods in Ecology and Evolution 12:1926. doi:10.1111/2041-210X.13682\nEngel T, et al. (2021) Ecosphere 12:e03745. doi:10.1002/ecs2.3745\nSevergnini MR, de Oliveira MM, Valério LM, Provete DB (2024) Ecology and Evolution 14:e70628. doi:10.1002/ece3.70628\nViladomat J, Mazumder R, McInturff A, McCauley DJ, Hastie T (2014) Biometrics 70:409–418. doi:10.1111/biom.12139\nTatsumi S, et al. (2021) Ecology Letters 24:1063. doi:10.1111/ele.13720\n\nMap tiles © OpenStreetMap contributors."
+    "text": "References\n\nChao A, et al. (2021) Methods in Ecology and Evolution 12:1926. doi:10.1111/2041-210X.13682\nEngel T, et al. (2021) Ecosphere 12:e03745. doi:10.1002/ecs2.3745\nSevergnini MR, de Oliveira MM, Valério LM, Provete DB (2024) Ecology and Evolution 14:e70628. doi:10.1002/ece3.70628\nTatsumi S, et al. (2021) Ecology Letters 24:1063. doi:10.1111/ele.13720\nViladomat J, Mazumder R, McInturff A, McCauley DJ, Hastie T (2014) Biometrics 70:409–418. doi:10.1111/biom.12139\n\nMap tiles © OpenStreetMap contributors."
   },
   {
     "objectID": "website/index.html",
@@ -39,7 +39,7 @@
     "href": "website/index.html#richness-across-seasons",
     "title": "Temporal beta diversity of pond anurans in a Neotropical city",
     "section": "Richness across seasons",
-    "text": "Richness across seasons\n\n\n\nObserved species richness in the same 12 ponds, shown on the map of Campo Grande; point size and colour scale with the number of species. Notice that most ponds gained species from 2018-19 to 2023-24 (median 6, 8, and 9 species per pond across the three seasons). The two largest gains (+8 species) were in ponds with no urban cover at the northern and southern edges of the city, and one pond lost six species, but gain was only weakly related to urban cover (Spearman ρ = −0.37, 12 ponds). These are raw counts at matched survey effort (2021-22 is the median over 999 effort-matched draws); the comparison at equal sample coverage is in the Figures page."
+    "text": "Richness across seasons\n\n\n\nObserved species richness in the same 12 ponds, shown on the map of Campo Grande; point size and colour scale with the number of species. Notice that most ponds gained species from 2018-19 to 2023-24 (median 6, 8, and 9 species per pond across the three seasons). The largest gain (+8 species) was in a pond with no urban cover at the southern edge of the city, and one pond lost six species, but gain was only weakly related to urban cover (Spearman ρ = −0.22, 12 ponds). These are raw counts at matched survey effort (2021-22 is the median over 999 effort-matched draws); the comparison at equal sample coverage is in the Figures page."
   },
   {
     "objectID": "website/index.html#take-home",

@@ -108,3 +108,6 @@ stamp("🔍 PPC (new simulations):", n_ppc, "draws | statistics with p < 0.05:",
 #   Posterior: avail 0.74 (0.50–0.97), log10 emigration −1.78 (−3.68 to −0.78), inter_max 0.12 (0.02–0.31),
 #   extirpation 0.073 (0.029–0.098). PPC: fitted statistics all p > 0.1; held-out traj_dir observed 0.33 vs predicted
 #   0.49 (0.36–0.68), p = 0.028 and 0.064 in two reruns (forests with 12 threads are not deterministic). Possibly stale.
+# RUN LOG 2026-12-13 18:05 America/Campo_Grande: per-visit data of 2018 and 2023-24. Recovery R²: avail 0.85, log_dispersal 0.60,
+#   inter_max 0.54, extirpation 0.41, log_detect 0.28; others ≤ 0.11. PPC: no statistic p < 0.05; traj_dir p 0.085.
+#   Supersedes the RUN LOGs above. Possibly stale.

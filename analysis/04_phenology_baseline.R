@@ -9,9 +9,10 @@
 #    Two baselines per pond:
 #      - random: two disjoint random pairs of visits (detection + phenology)
 #      - early vs late: the first two vs the last two visits (phenology-weighted)
-#    A third, for Leandro 2023-24: early (Sep–Oct 2023) vs late (Feb–Apr 2024)
-#    visit, from dated measured individuals only (incomplete, a lower bound).
-# Inputs : data/derived/{marcos_visits.csv, leandro_dated.csv, temporal_beta_draws.csv,
+#    A third, for Leandro 2023-24: early (Sep–Oct 2023) vs late (Feb–Mar 2024)
+#    visit, in the 10 ponds whose two visits fall in different windows (the other
+#    10 had both visits in Feb–Mar 2024); from his per-visit counts (species_CG.xlsx).
+# Inputs : data/derived/{marcos_visits.csv, leandro_visits.csv, temporal_beta_draws.csv,
 #                        crosswalk.csv}
 # Outputs: data/derived/phenology_baseline_draws.csv   pond x draw D (random)
 #          data/derived/phenology_baseline.csv         per pond and type
@@ -72,17 +73,19 @@ draws <- map_dfr(by_pond, \(v) {
 })
 write_csv(draws, file.path(der, "phenology_baseline_draws.csv"))
 
-# 3. 📅 Leandro early vs late visit (incomplete records) ----
+# 3. 📅 Leandro early vs late visit ----
 # ==============================================================================
-# Only measured individuals carry a date; presences without one are left out,
-# so D here is computed on a subset of detections (see logs/DECISIONS.md).
-leandro <- read_csv(file.path(der, "leandro_dated.csv"), show_col_types = FALSE) |>
+# Per-visit counts (species_CG.xlsx, 2026-12-13) replace the dated measured individuals used
+# before, which covered only part of the detections (see logs/DECISIONS.md, 2026-12-13).
+leandro <- read_csv(file.path(der, "leandro_visits.csv"), show_col_types = FALSE) |>
+  filter(!is.na(marcos)) |>
   mutate(window = if_else(date < leandro_split, "early", "late"))
+taxa_l <- sort(unique(c(taxa, na.omit(leandro$taxon))))   # Marcos's taxa plus any recorded only by Leandro
 leandro_d <- leandro |>
   group_by(marcos) |>
   filter(n_distinct(window) == 2) |>
-  group_modify(\(v, k) tibble(D = sor(taxa %in% v$taxon[v$window == "early"],
-                                      taxa %in% v$taxon[v$window == "late"]))) |>
+  group_modify(\(v, k) tibble(D = sor(taxa_l %in% v$taxon[v$window == "early"],
+                                      taxa_l %in% v$taxon[v$window == "late"]))) |>
   ungroup()
 stamp("📅 Leandro ponds with both windows:", nrow(leandro_d))
 
@@ -92,7 +95,7 @@ baseline <- bind_rows(
   draws |> group_by(marcos) |> summarise(D = median(D, na.rm = TRUE), n_na = sum(is.na(D))) |>
     mutate(type = "2021-22 random 2+2 visits"),
   draws |> distinct(marcos, D = D_early_late) |> mutate(type = "2021-22 first 2 vs last 2 visits"),
-  leandro_d |> mutate(type = "2023-24 early vs late visit (dated records)")
+  leandro_d |> mutate(type = "2023-24 early vs late visit")
 )
 write_csv(baseline, file.path(der, "phenology_baseline.csv"))
 

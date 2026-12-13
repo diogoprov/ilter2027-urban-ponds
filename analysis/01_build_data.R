@@ -4,12 +4,15 @@
 #    Grande for three breeding seasons (2018 Carol Ganci, 2021-22 Marcos
 #    Severgnini, 2023-24 Leandro Menezes), with a coordinate-based crosswalk
 #    of pond IDs and effort-matched resamples of Marcos's visits.
-# Inputs : data/raw/carol_2018/{presence_ausence.txt, coord_utm.txt,
+# Inputs : data/raw/carol_2018/{presence_ausence.txt, coord_utm.txt, dados_coleta.xlsx,
 #                                Supplementary_material_sugsDiogo.doc (Table S2)}
 #          data/raw/marcos_2021/{tabela_composiçao_doutorado.xlsx,
 #                                Tabela_composição_doc_Marcos+Leandro.xlsx}
-#          data/raw/leandro_2023/{abundance.txt, ponds_coord.txt, environment.txt,
+#          data/raw/leandro_2023/{species_CG.xlsx, ponds_coord.txt, environment.txt,
 #                                 traits.txt, urban_cover_annual.csv}
+#          (leandro_2023/abundance.txt is no longer read: its Campo Grande rows pool
+#          Leandro's 2023-24 visits with individuals measured in Nov 2021 – Mar 2023;
+#          see logs/DECISIONS.md, 2026-12-13)
 # Outputs: data/derived/crosswalk.csv          pond IDs across the 3 datasets
 #          data/derived/taxonomy.csv           original name -> harmonised taxon
 #          data/derived/pa_long.csv            pond x season x taxon (Carol,
@@ -20,8 +23,9 @@
 #                                              (Carol 2018 and Leandro 2023-24 only;
 #                                              Marcos recorded detections, not counts)
 #          data/derived/marcos_visits.csv      Marcos per-visit detections (0/1)
-#          data/derived/leandro_dated.csv      Leandro 2023-24 detections by date,
-#                                              from measured individuals (incomplete)
+#          data/derived/carol_visits.csv       Carol 2018 per-visit counts (all 20 ponds)
+#          data/derived/leandro_visits.csv     Leandro 2023-24 per-visit counts (all 20
+#                                              ponds, empty visits included)
 #          data/derived/pond_covariates.csv    urban cover per pond and year, and
 #                                              pond environment from Leandro
 # ==============================================================================
@@ -36,6 +40,8 @@ n_visits      <- 2     # Leandro surveyed each pond twice, so Marcos is
 n_draws       <- 999   # number of random visit subsets of Marcos
 season_start  <- as.Date("2021-07-01")  # Marcos 2021-22 breeding season only;
 season_end    <- as.Date("2022-06-30")  # his Nov-Dec 2022 visits are excluded
+leandro_start <- as.Date("2023-07-01")  # Leandro's measured individuals before this date
+                                        # are from 2021-23 surveys, not his 2023-24 season
 crs_utm       <- 32721 # WGS 84 / UTM 21S; Carol and Marcos coordinates are in it
 seed          <- 20261211  # fixes the visit resamples
 
@@ -184,20 +190,92 @@ stopifnot(all(carol_ab |> count(carol, wt = abund) |> arrange(match(carol, carol
           all(with(inner_join(carol_ab, carol, by = c("carol", "original")), (abund > 0) == (pa == 1))))
 stamp("📥 Carol Table S2:", sum(carol_ab$abund), "individuals,", n_distinct(carol_ab$original), "species; matches P/A file")
 
-# 4. 📥 Leandro 2023-24 (abundance, 2 visits) -> presence/absence ----
+# 3c. 📥 Carol 2018 per visit (one row per individual, sent by Carol on 2026-12-13) ----
+# The visit is the date. The `meses` column is a calendar label, not a visit number, and 8 rows of
+# pond 12 carry "outubro_2015" to "outubro_2022" with the date 2018-10-25 (an Excel fill series);
+# the date is used and the label ignored. Ponds 11 and 20 had their three visits on 17–21 Dec
+# 2018; Carol thinks they replaced ponds dropped from the original design (e-mail of 2026-12-13).
+carol_ind <- read_excel(file.path(raw, "carol_2018", "dados_coleta.xlsx"), sheet = "Dados brutos",
+                        range = cell_cols("A:H"), .name_repair = "minimal")
+names(carol_ind) <- c("label", "pond", "date", "time", "species", "crc", "humidity", "temperature")
+stopifnot(!anyNA(select(carol_ind, pond, date, species)))
+carol_visits <- carol_ind |>
+  mutate(carol = paste0("P", pond), date = as.Date(date),
+         # "dendropsophus_nanus" -> "D._nanus", the coding of presence_ausence.txt
+         original = paste0(toupper(str_sub(species, 1, 1)), "._", word(species, 2, sep = "_")),
+         original = recode(original, "E._helianneae" = "E._helienneae")) |>
+  count(carol, date, original, name = "abund")
+stopifnot(all(carol_visits$original %in% taxonomy$original[taxonomy$dataset == "carol"]),
+          all(format(carol_visits$date, "%Y") == "2018"))
+# Checks: the union of the visits equals the P/A file; the counts are compared with Table S2
+carol_pooled <- carol_visits |> group_by(carol, original) |> summarise(abund = sum(abund), .groups = "drop")
+stopifnot(nrow(anti_join(carol_pooled, filter(carol, pa == 1), by = c("carol", "original"))) == 0,
+          nrow(anti_join(filter(carol, pa == 1), carol_pooled, by = c("carol", "original"))) == 0)
+s2_diff <- full_join(carol_pooled, filter(carol_ab, abund > 0) |> select(carol, original, abund_s2 = abund),
+                     by = c("carol", "original")) |>
+  filter(is.na(abund) | is.na(abund_s2) | abund != abund_s2)
+stamp("📥 Carol visits:", nrow(distinct(carol_visits, carol, date)), "pond visits,", sum(carol_visits$abund),
+      "individuals; P/A identical to presence_ausence.txt; pond × species counts that differ from Table S2:", nrow(s2_diff))
+print(s2_diff)
+carol_visits <- carol_visits |>
+  left_join(filter(taxonomy, dataset == "carol") |> select(original, taxon), by = "original") |>
+  left_join(select(crosswalk, marcos, carol), by = "carol")
+write_csv(carol_visits, file.path(out, "carol_visits.csv"))
+
+# 4. 📥 Leandro 2023-24 (counts per visit, 2 visits) -> presence/absence ----
 # ==============================================================================
-leandro_ab <- read.delim(file.path(raw, "leandro_2023", "abundance.txt")) |>
-  filter(str_detect(local, "_cg$")) |>
-  rename(leandro = local) |>
-  pivot_longer(-leandro, names_to = "original", values_to = "abund")
-stopifnot(!anyNA(leandro_ab$abund))
-# Leandro already uses binomial names; only Elachistocleis is pooled
-leandro <- leandro_ab |>
-  mutate(taxon = if_else(str_starts(original, "Elachistocleis"), "Elachistocleis_spp", original),
-         pa = as.integer(abund > 0)) |>
-  filter(leandro %in% crosswalk$leandro)
+# species_CG.xlsx (sent by Leandro, 2026-12-13): one row per pond × visit × species, with counts.
+# `ausencia_spp_2Visita` holds the date of a visit with no record (P08_cg, and Marcos's P10 =
+# "shopping_CG"). Marcos's P10 is not one of Leandro's 20 ponds and has no environment or
+# urban-cover data, so it stays out (one individual of one species in two visits).
+# Two fixes, both checked against traits.txt (measured individuals with date):
+#   - "Leptodactylus_centralis" (P19_cg) is Physalaemus centralis, measured there on both dates;
+#   - a species measured on the date of a visit but not listed for it is added (Rhinella
+#     diptycha, P14_cg, 2024-03-13), with the number measured as a lower bound of its count.
+# Measured individuals from dates that are not one of the two visits (P06_cg 2023-10-30,
+# P20_cg 2024-04-17) are left out, so every pond keeps the two visits of the protocol.
+species_cg <- read_excel(file.path(raw, "leandro_2023", "species_CG.xlsx"), range = cell_cols("A:I"),
+                         na = c("", "NA"))
+stopifnot(!anyNA(select(species_cg, reference, date, species, abundance)), all(species_cg$abundance > 0))
+species_cg <- species_cg |> filter(!is.na(ID_Leandro))
+visit_dates <- bind_rows(
+  species_cg |> distinct(leandro = ID_Leandro, date = as.Date(date)),
+  species_cg |> filter(!is.na(ausencia_spp_2Visita)) |> distinct(leandro = ID_Leandro, date = as.Date(ausencia_spp_2Visita))
+) |> distinct()
+leandro_counts <- species_cg |>
+  transmute(leandro = ID_Leandro, date = as.Date(date),
+            original = recode(species, "Leptodactylus_centralis" = "Physalaemus_centralis"),
+            abund = abundance, count_source = "species_CG")
+measured <- read.delim(file.path(raw, "leandro_2023", "traits.txt")) |>
+  filter(region == "cg", as.Date(data) >= leandro_start) |>
+  count(leandro = local, date = as.Date(data), original = especie, name = "abund")
+added <- measured |>
+  semi_join(visit_dates, by = c("leandro", "date")) |>
+  anti_join(leandro_counts, by = c("leandro", "date", "original")) |>
+  mutate(count_source = "traits (measured individuals, lower bound)")
+off_visit <- measured |> anti_join(visit_dates, by = c("leandro", "date"))
+stamp("📥 Leandro visits:", nrow(visit_dates), "pond visits in", n_distinct(visit_dates$leandro), "ponds;",
+      nrow(added), "species-visit records added from traits.txt;", nrow(off_visit),
+      "measured records off the visit dates left out")
+stopifnot(all(count(visit_dates, leandro)$n == 2), n_distinct(visit_dates$leandro) == 20)
+# Leandro already uses binomial names; only Elachistocleis is pooled. Empty visits are kept as rows
+# with no taxon, so that the number of visits per pond is in the file.
+leandro_visits <- bind_rows(leandro_counts, added) |>
+  mutate(taxon = if_else(str_starts(original, "Elachistocleis"), "Elachistocleis_spp", original)) |>
+  right_join(visit_dates, by = c("leandro", "date")) |>
+  left_join(select(crosswalk, marcos, leandro), by = "leandro") |>
+  arrange(leandro, date, taxon)
+write_csv(leandro_visits, file.path(out, "leandro_visits.csv"))
+leandro <- leandro_visits |>
+  filter(!is.na(taxon), leandro %in% crosswalk$leandro) |>
+  group_by(leandro, original, taxon) |>
+  summarise(abund = sum(abund), .groups = "drop") |>
+  # surveyed and not recorded = 0, over the taxa Leandro recorded in Campo Grande in 2023-24 (as Carol's and
+  # Marcos's zeros cover their own species lists); abundance.txt also listed São José dos Campos species
+  complete(leandro, nesting(original, taxon), fill = list(abund = 0L)) |>
+  mutate(pa = as.integer(abund > 0))
 taxonomy <- bind_rows(taxonomy,
-  leandro |> filter(pa == 1) |> distinct(original, taxon) |> mutate(dataset = "leandro"))
+  leandro_visits |> filter(!is.na(taxon)) |> distinct(original, taxon) |> mutate(dataset = "leandro"))
 write_csv(taxonomy, file.path(out, "taxonomy.csv"))
 
 # 5. 📥 Marcos 2021-22 (per-visit detections) ----
@@ -258,19 +336,6 @@ stopifnot(all(abund_long |> mutate(pa = as.integer(abund > 0)) |>
 write_csv(abund_long, file.path(out, "abund_long.csv"))
 stamp("🔢 abund_long:", nrow(abund_long), "rows;", sum(abund_long$abund), "individuals")
 
-# Leandro's dated detections, 2023-24, from measured individuals only: a species
-# present in abundance.txt but never measured has no date (flag `undated`)
-leandro_dated <- read.delim(file.path(raw, "leandro_2023", "traits.txt")) |>
-  filter(region == "cg", as.Date(data) >= as.Date("2023-07-01")) |>
-  transmute(leandro = local, date = as.Date(data),
-            taxon = if_else(str_starts(especie, "Elachistocleis"), "Elachistocleis_spp", especie)) |>
-  distinct() |>
-  inner_join(select(crosswalk, marcos, leandro), by = "leandro")
-undated <- abund_long |> filter(season == "2023-24", abund > 0) |>
-  anti_join(leandro_dated, by = c("marcos", "taxon"))
-stamp("📅 Leandro dated detections:", nrow(distinct(leandro_dated, marcos, taxon)), "pond x taxon;",
-      nrow(undated), "presences without a dated record")
-write_csv(leandro_dated, file.path(out, "leandro_dated.csv"))
 pa_long |> filter(pa == 1) |> count(season, marcos) |> group_by(season) |>
   summarise(n_ponds = n(), richness_mean = mean(n), richness_range = paste(range(n), collapse = "-"), gamma = NA) |>
   print()
@@ -319,3 +384,6 @@ pond_cov <- left_join(pond_cov, env, by = "leandro")
 stamp("🌿 NA environment values:", sum(is.na(select(pond_cov, area:tvariance_temporal))))
 write_csv(pond_cov, file.path(out, "pond_covariates.csv"))
 stamp("✅ Done")
+# RUN LOG 2026-12-13 18:05 America/Campo_Grande: per-visit data of Carol (dados_coleta.xlsx) and Leandro (species_CG.xlsx). 60 Carol visits, 834
+#   individuals (P/A = presence_ausence.txt; Table S2 differs in 1 cell); 40 Leandro visits, 1 record added from traits,
+#   6 off-visit records left out. Richness 2018/2021/2023 6.15/10.7/9.39; gamma 19/26/25 (2023-24 was 27). Possibly stale.

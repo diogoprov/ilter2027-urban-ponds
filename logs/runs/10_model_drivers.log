@@ -1,11 +1,11 @@
 - The project is out-of-sync -- use `renv::status()` for details.
-2026-12-11 13:53:56 -04 | 🧮 Covariates screened: urb_2022, mean_heat, log_area, float_veg, fish_yes, rain_change 
-2026-12-11 13:53:56 -04 | 🧮 Fitting urb_2022 
-2026-12-11 13:54:05 -04 | 🧮 Fitting mean_heat 
-2026-12-11 13:54:10 -04 | 🧮 Fitting log_area 
-2026-12-11 13:54:15 -04 | 🧮 Fitting float_veg 
-2026-12-11 13:54:19 -04 | 🧮 Fitting fish_yes 
-2026-12-11 13:54:24 -04 | 🧮 Fitting rain_change 
+2026-12-13 17:36:16 -04 | 🧮 Covariates screened: urb_2022, mean_heat, log_area, float_veg, fish_yes, rain_change 
+2026-12-13 17:36:16 -04 | 🧮 Fitting urb_2022 
+2026-12-13 17:36:26 -04 | 🧮 Fitting mean_heat 
+2026-12-13 17:36:31 -04 | 🧮 Fitting log_area 
+2026-12-13 17:36:37 -04 | 🧮 Fitting float_veg 
+2026-12-13 17:36:42 -04 | 🧮 Fitting fish_yes 
+2026-12-13 17:36:48 -04 | 🧮 Fitting rain_change 
 Mensagens de aviso:
 1: E-BFMI not computed because it is undefined for posterior chains of length less than 3. 
 2: E-BFMI not computed because it is undefined for posterior chains of length less than 3. 
@@ -16,24 +16,24 @@ Mensagens de aviso:
 # A tibble: 6 × 5
   covariate   max_rhat min_bulk_ess min_tail_ess divergences
   <chr>          <dbl>        <dbl>        <dbl>       <dbl>
-1 fish_yes        1.01         787.        1110.           0
-2 float_veg       1.01         939.         941.           0
-3 log_area        1.01         933.         897.           0
-4 mean_heat       1.01         924.        1222.           0
-5 rain_change     1.00         929.        1178.           0
-6 urb_2022        1.01         822.         827.           0
-2026-12-11 13:54:31 -04 | 🖼️ PPC written: figures/si_ppcheck_drivers.png 
+1 fish_yes        1.01         881.        1033.           0
+2 float_veg       1.01         945.        1169.           0
+3 log_area        1.01         815.         828.           0
+4 mean_heat       1.01         724.         924.           0
+5 rain_change     1.01         904.         870.           0
+6 urb_2022        1.00         752.         795.           0
+2026-12-13 17:36:59 -04 | 🖼️ PPC written: figures/si_ppcheck_drivers.png 
 # A tibble: 6 × 5
   covariate   slope_median     lo    hi prob_positive
   <chr>              <dbl>  <dbl> <dbl>         <dbl>
-1 urb_2022          -0.073 -0.462 0.304         0.342
-2 mean_heat          0.078 -0.258 0.416         0.69 
-3 log_area          -0.021 -0.374 0.362         0.452
-4 float_veg          0.217 -0.11  0.552         0.91 
-5 fish_yes          -0.237 -0.553 0.058         0.053
-6 rain_change        0.073 -0.69  0.857         0.573
-2026-12-11 13:54:31 -04 | 🐸 Taxa in core ponds 2018/2023: 24 | without body size: 0 
-# A tibble: 24 × 5
+1 urb_2022          -0.068 -0.453 0.306         0.351
+2 mean_heat          0.084 -0.265 0.423         0.703
+3 log_area          -0.029 -0.378 0.345         0.43 
+4 float_veg          0.214 -0.119 0.546         0.91 
+5 fish_yes          -0.231 -0.55  0.073         0.063
+6 rain_change        0.042 -0.306 0.39          0.591
+2026-12-13 17:36:59 -04 | 🐸 Taxa in core ponds 2018/2023: 21 | without body size: 0 
+# A tibble: 21 × 5
    taxon                       `2018-19` `2023-24` occ_change svl_median_mm
    <chr>                           <dbl>     <dbl>      <dbl>         <dbl>
  1 Dendropsophus_minutus               3         8          5          21.9
@@ -47,18 +47,15 @@ Mensagens de aviso:
  9 Leptodactylus_podicipinus           7         9          2          35.1
 10 Physalaemus_albonotatus             4         6          2          26.4
 11 Physalaemus_nattereri               2         4          2          41.0
-12 Chiasmocleis_mehelyi                0         1          1          26.7
-13 Dendropsophus_elianeae              1         2          1          22.1
-14 Dermatonotus_muelleri               0         1          1          81.1
-15 Leptodactylus_syphax                0         1          1          64.7
-16 Physalaemus_centralis               0         1          1          32.9
-17 Scinax_nasicus                      1         2          1          33.5
-18 Elachistocleis_spp                  3         3          0          25.1
-19 Leptodactylus_macrosternum          6         6          0          77.7
-20 Rhinella_diptycha                   9         9          0         129. 
-21 Leptodactylus_labyrinthicus         4         3         -1         164. 
-22 Scinax_fuscomarginatus              6         5         -1          20.6
-23 Boana_raniceps                      7         5         -2          63.8
-24 Pseudis_platensis                   2         0         -2          42.3
-2026-12-11 13:54:31 -04 | 📏 Spearman occupancy change vs log SVL: rho = -0.35 | p = 0.091 | n = 24 
-2026-12-11 13:54:31 -04 | ✅ Done 
+12 Dendropsophus_elianeae              1         2          1          22.1
+13 Leptodactylus_syphax                0         1          1          64.7
+14 Scinax_nasicus                      1         2          1          33.5
+15 Leptodactylus_macrosternum          6         6          0          77.7
+16 Rhinella_diptycha                   9         9          0         129. 
+17 Elachistocleis_spp                  3         2         -1          25.1
+18 Scinax_fuscomarginatus              6         5         -1          20.6
+19 Boana_raniceps                      7         5         -2          63.8
+20 Leptodactylus_labyrinthicus         4         2         -2         164. 
+21 Pseudis_platensis                   2         0         -2          42.3
+2026-12-13 17:36:59 -04 | 📏 Spearman occupancy change vs log SVL: rho = -0.38 | p = 0.088 | n = 21 
+2026-12-13 17:36:59 -04 | ✅ Done 

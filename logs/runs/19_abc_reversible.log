@@ -1,109 +1,110 @@
 - The project is out-of-sync -- use `renv::status()` for details.
-2026-12-12 00:25:40 -04 | 📥 Observed held-out: traj_dir 0.333 | D_18_23_sd 0.188 
-2026-12-12 00:25:40 -04 | ♻️ full table read from disk 
-2026-12-12 00:25:40 -04 | ♻️ fluct table read from disk 
-2026-12-12 00:28:58 -04 | 💾 skip : 10000 simulations in 3.3 min 
-2026-12-12 00:28:58 -04 | ♻️ dorm table read from disk 
-2026-12-12 00:28:58 -04 | 📥 Complete rows: full 6309 | fluct 5853 | skip 6384 | dorm 9060 
+2026-12-13 17:44:04 -04 | 📥 Observed held-out: traj_dir 0.324 | D_18_23_sd 0.188 
+2026-12-13 17:46:14 -04 | 💾 full : 10000 simulations in 2.2 min 
+2026-12-13 17:48:05 -04 | 💾 fluct : 10000 simulations in 1.9 min 
+2026-12-13 17:49:53 -04 | 💾 skip : 10000 simulations in 1.8 min 
+2026-12-13 17:52:19 -04 | 💾 dorm : 10000 simulations in 2.4 min 
+2026-12-13 17:52:20 -04 | 📥 Complete rows: full 6309 | fluct 5853 | skip 6384 | dorm 9060 
 # A tibble: 20 × 7
    model statistic  observed   q05   q50   q95 share_below
    <chr> <chr>         <dbl> <dbl> <dbl> <dbl>       <dbl>
  1 full  D_18_21       0.425 0.061 0.28  0.742       0.718
- 2 full  D_21_23       0.241 0.078 0.334 0.816       0.353
- 3 full  D_18_23       0.426 0.11  0.431 0.887       0.491
- 4 full  traj_dir      0.333 0.287 0.472 0.778       0.094
- 5 full  D_18_23_sd    0.188 0.052 0.199 0.424       0.466
+ 2 full  D_21_23       0.244 0.078 0.334 0.816       0.359
+ 3 full  D_18_23       0.424 0.11  0.431 0.887       0.487
+ 4 full  traj_dir      0.324 0.287 0.472 0.778       0.084
+ 5 full  D_18_23_sd    0.188 0.052 0.199 0.424       0.464
  6 fluct D_18_21       0.425 0.063 0.278 0.738       0.715
- 7 fluct D_21_23       0.241 0.078 0.333 0.8         0.354
- 8 fluct D_18_23       0.426 0.111 0.427 0.867       0.499
- 9 fluct traj_dir      0.333 0.271 0.47  0.79        0.105
-10 fluct D_18_23_sd    0.188 0.058 0.203 0.434       0.455
+ 7 fluct D_21_23       0.244 0.078 0.333 0.8         0.359
+ 8 fluct D_18_23       0.424 0.111 0.427 0.867       0.496
+ 9 fluct traj_dir      0.324 0.271 0.47  0.79        0.094
+10 fluct D_18_23_sd    0.188 0.058 0.203 0.434       0.453
 11 skip  D_18_21       0.425 0.203 0.584 0.911       0.263
-12 skip  D_21_23       0.241 0.228 0.63  0.922       0.057
-13 skip  D_18_23       0.426 0.271 0.678 1           0.161
-14 skip  traj_dir      0.333 0.25  0.379 0.566       0.235
-15 skip  D_18_23_sd    0.188 0     0.236 0.434       0.328
+12 skip  D_21_23       0.244 0.228 0.63  0.922       0.06 
+13 skip  D_18_23       0.424 0.271 0.678 1           0.161
+14 skip  traj_dir      0.324 0.25  0.379 0.566       0.202
+15 skip  D_18_23_sd    0.188 0     0.236 0.434       0.326
 16 dorm  D_18_21       0.425 0.056 0.24  0.721       0.743
-17 dorm  D_21_23       0.241 0.076 0.34  0.813       0.354
-18 dorm  D_18_23       0.426 0.086 0.394 0.875       0.538
-19 dorm  traj_dir      0.333 0.24  0.445 0.704       0.143
-20 dorm  D_18_23_sd    0.188 0.051 0.176 0.386       0.537
-2026-12-12 00:30:28 -04 | 🌲 full | new parameter:   R²  | PPC p traj_dir: 0.04 | fitted statistics with p < 0.05:  
-2026-12-12 00:31:57 -04 | 🌲 fluct | new parameter: fluct_sd 19.952 R² -0.06 | PPC p traj_dir: 0.024 | fitted statistics with p < 0.05:  
-2026-12-12 00:33:35 -04 | 🌲 skip | new parameter: breed 0.835 R² 0.75 | PPC p traj_dir: 0.212 | fitted statistics with p < 0.05:  
-2026-12-12 00:36:13 -04 | 🌲 dorm | new parameter: germination 0.552 R² -0.08 survival 0.747 R² 0.04 | PPC p traj_dir: 0.096 | fitted statistics with p < 0.05:  
+17 dorm  D_21_23       0.244 0.076 0.34  0.813       0.358
+18 dorm  D_18_23       0.424 0.086 0.394 0.875       0.536
+19 dorm  traj_dir      0.324 0.24  0.445 0.704       0.127
+20 dorm  D_18_23_sd    0.188 0.051 0.176 0.386       0.535
+2026-12-13 17:53:01 -04 | 🌲 full | new parameter:   R²  | PPC p traj_dir: 0.068 | fitted statistics with p < 0.05:  
+2026-12-13 17:53:42 -04 | 🌲 fluct | new parameter: fluct_sd 21.912 R² -0.01 | PPC p traj_dir: 0.069 | fitted statistics with p < 0.05:  
+2026-12-13 17:54:26 -04 | 🌲 skip | new parameter: breed 0.827 R² 0.75 | PPC p traj_dir: 0.249 | fitted statistics with p < 0.05:  
+2026-12-13 17:55:37 -04 | 🌲 dorm | new parameter: germination 0.568 R² -0.09 survival 0.817 R² 0.06 | PPC p traj_dir: 0.165 | fitted statistics with p < 0.05: D_18_21 
 # A tibble: 44 × 6
    model parameter     estimate     low   high     r2
    <chr> <chr>            <dbl>   <dbl>  <dbl>  <dbl>
- 1 full  log_dispersal   -1.82   -3.36  -0.848  0.481
- 2 full  log_kernel       0.483  -0.255  1.2    0.041
- 3 full  sigma_mean      55.4    16.8   94.8    0.138
- 4 full  lambda           0.46    0.033  0.976 -0.068
- 5 full  inter_max        0.087   0.01   0.25   0.469
- 6 full  clim_effect      4.56  -21.6   26.7    0.029
- 7 full  b_size          -0.134  -0.954  0.891 -0.096
- 8 full  log_detect      -1.48   -1.90  -0.431  0.275
- 9 full  avail            0.778   0.511  0.97   0.849
-10 full  extirpation      0.076   0.025  0.099  0.378
-11 fluct log_dispersal   -2.10   -3.69  -0.937  0.448
-12 fluct log_kernel       0.544  -0.196  1.24  -0.05 
-13 fluct sigma_mean      60.9    22.3   97.2    0.101
-14 fluct lambda           0.563   0.056  0.969 -0.094
-15 fluct inter_max        0.07    0.015  0.222  0.669
-16 fluct clim_effect      2.08  -23.7   26.8    0.077
-17 fluct b_size          -0.061  -0.913  0.971 -0.074
-18 fluct log_detect      -1.46   -1.87  -0.716  0.311
-19 fluct avail            0.742   0.526  0.962  0.798
-20 fluct extirpation      0.077   0.021  0.097  0.331
-21 fluct fluct_sd        20.0     2.08  38.8   -0.055
-22 skip  log_dispersal   -1.90   -3.38  -0.738  0.375
-23 skip  log_kernel       0.513  -0.235  1.24  -0.008
-24 skip  sigma_mean      55.0    20.7   91.7    0.15 
-25 skip  lambda           0.436   0.03   0.962 -0.045
-26 skip  inter_max        0.096   0.009  0.256  0.544
-27 skip  clim_effect      3.78  -26.4   26.1    0.038
-28 skip  b_size           0.027  -0.908  0.902 -0.088
-29 skip  log_detect      -1.46   -1.85  -0.42   0.17 
-30 skip  avail            0.773   0.499  0.993  0.832
-31 skip  extirpation      0.042   0.003  0.093  0.064
-32 skip  breed            0.835   0.666  0.968  0.752
-33 dorm  log_dispersal   -2.49   -3.87  -0.937  0.41 
-34 dorm  log_kernel       0.496  -0.26   1.23   0.021
-35 dorm  sigma_mean      43.4    13.2   93.9    0.345
-36 dorm  lambda           0.509   0.035  0.941 -0.066
-37 dorm  inter_max        0.143   0.025  0.523  0.697
-38 dorm  clim_effect     -1.63  -27.7   27.1   -0.031
-39 dorm  b_size           0.035  -0.902  0.875 -0.068
-40 dorm  log_detect      -1.45   -1.83  -0.204  0.291
-41 dorm  avail            0.771   0.469  0.966  0.866
-42 dorm  extirpation      0.063   0.01   0.097  0.314
-43 dorm  germination      0.552   0.119  0.963 -0.078
-44 dorm  survival         0.747   0.531  0.992  0.04 
+ 1 full  log_dispersal   -1.71   -3.39  -0.836  0.473
+ 2 full  log_kernel       0.484  -0.255  1.17   0.046
+ 3 full  sigma_mean      52.5    11.6   94.4    0.135
+ 4 full  lambda           0.511   0.065  0.973 -0.108
+ 5 full  inter_max        0.1     0.01   0.31   0.464
+ 6 full  clim_effect     10.2   -22.6   27.7    0.024
+ 7 full  b_size          -0.105  -0.943  0.873 -0.107
+ 8 full  log_detect      -1.50   -1.90  -0.703  0.282
+ 9 full  avail            0.87    0.581  0.985  0.846
+10 full  extirpation      0.082   0.03   0.098  0.366
+11 fluct log_dispersal   -1.93   -3.54  -0.972  0.44 
+12 fluct log_kernel       0.74   -0.162  1.27  -0.023
+13 fluct sigma_mean      57.5    23.9   95.4    0.077
+14 fluct lambda           0.505   0.022  0.966 -0.082
+15 fluct inter_max        0.076   0.009  0.219  0.679
+16 fluct clim_effect     10.3   -20.4   28.1    0.074
+17 fluct b_size          -0.073  -0.94   0.94  -0.062
+18 fluct log_detect      -1.42   -1.86  -0.64   0.31 
+19 fluct avail            0.815   0.575  0.988  0.807
+20 fluct extirpation      0.081   0.033  0.098  0.339
+21 fluct fluct_sd        21.9     1.21  38.6   -0.012
+22 skip  log_dispersal   -1.78   -3.38  -0.776  0.377
+23 skip  log_kernel       0.709  -0.21   1.26  -0.012
+24 skip  sigma_mean      55.5    18.5   93.6    0.147
+25 skip  lambda           0.42    0.025  0.984 -0.058
+26 skip  inter_max        0.112   0.012  0.314  0.556
+27 skip  clim_effect      3.93  -25.0   26.5    0.038
+28 skip  b_size           0.06   -0.886  0.92  -0.069
+29 skip  log_detect      -1.41   -1.82  -0.45   0.182
+30 skip  avail            0.872   0.586  0.998  0.848
+31 skip  extirpation      0.047   0.003  0.095  0.059
+32 skip  breed            0.827   0.654  0.972  0.746
+33 dorm  log_dispersal   -2.13   -3.86  -0.822  0.407
+34 dorm  log_kernel       0.563  -0.236  1.23  -0.007
+35 dorm  sigma_mean      43.1    12.3   93.8    0.361
+36 dorm  lambda           0.461   0.035  0.941 -0.047
+37 dorm  inter_max        0.172   0.023  0.552  0.693
+38 dorm  clim_effect     -0.112 -25.1   27.8   -0.028
+39 dorm  b_size           0.093  -0.934  0.93  -0.117
+40 dorm  log_detect      -1.47   -1.79  -0.421  0.306
+41 dorm  avail            0.871   0.562  0.991  0.869
+42 dorm  extirpation      0.064   0.009  0.097  0.318
+43 dorm  germination      0.568   0.096  0.969 -0.09 
+44 dorm  survival         0.817   0.525  0.992  0.062
 # A tibble: 8 × 7
   model statistic  observed median   low  high     p
   <chr> <chr>         <dbl>  <dbl> <dbl> <dbl> <dbl>
-1 full  traj_dir      0.333  0.498 0.362 0.677 0.04 
-2 full  D_18_23_sd    0.188  0.14  0.081 0.255 0.444
-3 fluct traj_dir      0.333  0.51  0.366 0.673 0.024
-4 fluct D_18_23_sd    0.188  0.141 0.077 0.274 0.5  
-5 skip  traj_dir      0.333  0.41  0.308 0.566 0.212
-6 skip  D_18_23_sd    0.188  0.152 0.08  0.263 0.556
-7 dorm  traj_dir      0.333  0.471 0.335 0.65  0.096
-8 dorm  D_18_23_sd    0.188  0.138 0.079 0.28  0.4  
-2026-12-12 00:36:14 -04 | ⚖️ 5853 rows per model 
+1 full  traj_dir      0.324  0.51  0.363 0.697 0.068
+2 full  D_18_23_sd    0.188  0.141 0.073 0.274 0.448
+3 fluct traj_dir      0.324  0.498 0.347 0.721 0.069
+4 fluct D_18_23_sd    0.188  0.145 0.075 0.324 0.524
+5 skip  traj_dir      0.324  0.405 0.288 0.571 0.249
+6 skip  D_18_23_sd    0.188  0.154 0.079 0.291 0.608
+7 dorm  traj_dir      0.324  0.458 0.299 0.653 0.165
+8 dorm  D_18_23_sd    0.188  0.129 0.073 0.279 0.377
+2026-12-13 17:55:37 -04 | ⚖️ 5853 rows per model 
+Houve 12 avisos (use warnings() para vê-los)
 # A tibble: 12 × 5
    contrast                      statistics         oob_error chosen probability
    <chr>                         <chr>                  <dbl> <chr>        <dbl>
- 1 full vs fluct vs skip vs dorm fitted                 0.488 skip         0.565
- 2 full vs fluct                 fitted                 0.473 full         0.498
- 3 full vs skip                  fitted                 0.152 skip         0.86 
- 4 fluct vs skip                 fitted                 0.148 skip         0.817
- 5 full vs dorm                  fitted                 0.335 dorm         0.692
- 6 skip vs dorm                  fitted                 0.124 skip         0.746
- 7 full vs fluct vs skip vs dorm fitted + held-out…     0.482 skip         0.589
- 8 full vs fluct                 fitted + held-out…     0.478 full         0.573
- 9 full vs skip                  fitted + held-out…     0.153 skip         0.916
-10 fluct vs skip                 fitted + held-out…     0.149 skip         0.898
-11 full vs dorm                  fitted + held-out…     0.334 dorm         0.761
-12 skip vs dorm                  fitted + held-out…     0.124 skip         0.749
-2026-12-12 00:36:59 -04 | ✅ Done 
+ 1 full vs fluct vs skip vs dorm fitted                 0.488 skip         0.651
+ 2 full vs fluct                 fitted                 0.478 full         0.617
+ 3 full vs skip                  fitted                 0.148 skip         0.893
+ 4 fluct vs skip                 fitted                 0.147 skip         0.863
+ 5 full vs dorm                  fitted                 0.334 dorm         0.787
+ 6 skip vs dorm                  fitted                 0.123 skip         0.684
+ 7 full vs fluct vs skip vs dorm fitted + held-out…     0.481 skip         0.694
+ 8 full vs fluct                 fitted + held-out…     0.477 full         0.514
+ 9 full vs skip                  fitted + held-out…     0.15  skip         0.913
+10 fluct vs skip                 fitted + held-out…     0.146 skip         0.936
+11 full vs dorm                  fitted + held-out…     0.332 dorm         0.807
+12 skip vs dorm                  fitted + held-out…     0.122 skip         0.728
+2026-12-13 17:55:59 -04 | ✅ Done 

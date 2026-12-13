@@ -1,0 +1,25 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+2026-12-13 17:32:59 -04 | 🐸 Core ponds: 12 
+# A tibble: 3 × 6
+  season  alpha            gamma               beta.SOR         beta.SIM        
+  <chr>   <chr>            <chr>               <chr>            <chr>           
+1 2018-19 6.42 [6.42–6.42] 19.00 [19.00–19.00] 0.81 [0.81–0.81] 0.66 [0.66–0.66]
+2 2021-22 8.00 [6.92–8.92] 24.00 [23.00–26.00] 0.82 [0.80–0.83] 0.74 [0.69–0.77]
+3 2023-24 8.75 [8.75–8.75] 20.00 [20.00–20.00] 0.77 [0.77–0.77] 0.65 [0.65–0.65]
+  beta.SNE        
+  <chr>           
+1 0.15 [0.15–0.15]
+2 0.08 [0.05–0.12]
+3 0.11 [0.11–0.11]
+# A tibble: 1 × 5
+  R2_season share_p_season_05 p_season_median share_p_disp_05 p_disp_median
+      <dbl>             <dbl>           <dbl>           <dbl>         <dbl>
+1    0.0539             0.492           0.051               0          0.19
+# A tibble: 3 × 2
+  season  dispersion         
+  <fct>   <chr>              
+1 2018-19 0.421 [0.421–0.421]
+2 2021-22 0.413 [0.385–0.445]
+3 2023-24 0.338 [0.338–0.338]
+2026-12-13 17:33:10 -04 | 🗺️ PCoA on draw 223 | variance explained: 22.2, 11.8 
+2026-12-13 17:33:10 -04 | ✅ Done 

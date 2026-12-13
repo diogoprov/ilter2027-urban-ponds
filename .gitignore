@@ -27,3 +27,6 @@ data/raw/climate/chirps3_parts/
 data/derived/basemap_tiles/
 # Quarto build cache
 .quarto/
+
+# correspondence with personal e-mail addresses: kept local, never published
+data/raw/carol_2018/email_*.pdf
